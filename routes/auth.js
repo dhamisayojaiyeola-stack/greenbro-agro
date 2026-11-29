@@ -5,6 +5,7 @@ const jwt = require("jsonwebtoken");
 const crypto = require("crypto");
 const { OAuth2Client } = require("google-auth-library");
 const User = require("../models/User");
+const userAuth = require("../middleware/userAuth");
 
 const googleClient = new OAuth2Client(
     process.env.GOOGLE_CLIENT_ID,
@@ -249,6 +250,60 @@ res.status(200).json({
 
         res.status(500).json({
             message: "Login failed. Please try again."
+        });
+    }
+});
+
+// UPDATE CUSTOMER PROFILE
+router.put("/profile", userAuth, async (req, res) => {
+    try {
+        const { fullName, phone } = req.body;
+
+        if (!fullName || !fullName.trim()) {
+            return res.status(400).json({
+                message: "Full name is required."
+            });
+        }
+
+        const updateData = {
+            fullName: fullName.trim()
+        };
+
+        const updateOptions = {
+            $set: updateData
+        };
+
+        if (phone && phone.trim()) {
+            updateOptions.$set.phone = phone.trim();
+        } else {
+            updateOptions.$unset = { phone: 1 };
+        }
+
+        const updatedUser = await User.findByIdAndUpdate(
+            req.user._id,
+            updateOptions,
+            {
+                new: true,
+                runValidators: true
+            }
+        ).select("-password");
+
+        res.status(200).json({
+            message: "Profile updated successfully.",
+            user: updatedUser
+        });
+
+    } catch (error) {
+        if (error.code === 11000) {
+            return res.status(409).json({
+                message: "This phone number is already registered to another account."
+            });
+        }
+
+        console.error("Profile update error:", error.message);
+
+        res.status(500).json({
+            message: "Unable to update profile. Please try again."
         });
     }
 });
