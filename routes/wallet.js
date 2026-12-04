@@ -4,7 +4,7 @@ const router = express.Router();
 
 const Wallet = require("../models/Wallet");
 const WalletTransaction = require("../models/WalletTransaction");
-const userAuth = require("../middleware/userauth");
+const userAuth = require("../middleware/userAuth");
 
 // GET CUSTOMER WALLET
 router.get("/", userAuth, async (req, res) => {
