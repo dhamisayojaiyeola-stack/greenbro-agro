@@ -1,0 +1,373 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Wallet | GREENBRO AGRO</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="customer-dashboard">
+
+    <aside class="dashboard-sidebar">
+
+        <div class="dashboard-logo">
+            <a href="dashboard.html">
+                <img src="image/logo.png" alt="GREENBRO AGRO">
+            </a>
+        </div>
+
+        <div class="sidebar-menu">
+
+            <p class="menu-heading">MAIN MENU</p>
+
+            <a href="dashboard.html" class="sidebar-link">
+                <span>⌂</span> Home
+            </a>
+
+            <a href="wallet.html" class="sidebar-link active">
+                <span>▣</span> My Wallet
+            </a>
+
+            <a href="shop.html" class="sidebar-link">
+                <span>▤</span> List of Items
+            </a>
+
+            <a href="cart.html" class="sidebar-link">
+                <span>🛒</span> My Cart
+                (<span class="cart-count">0</span>)
+            </a>
+
+            <a href="orders.html" class="sidebar-link">
+                <span>▣</span> My Orders
+            </a>
+
+            <a href="contributions.html" class="sidebar-link">
+                <span>◉</span> My Contributions
+            </a>
+
+            <p class="menu-heading account-heading">ACCOUNT</p>
+
+            <a href="profile.html" class="sidebar-link">
+                <span>♙</span> My Profile
+            </a>
+
+            <a href="delivery-details.html" class="sidebar-link">
+                <span>⌖</span> Delivery Details
+            </a>
+
+            <a href="settings.html" class="sidebar-link">
+                <span>⚙</span> Settings
+            </a>
+
+        </div>
+
+        <button id="logoutButton" class="sidebar-logout">
+            ⇥ Logout
+        </button>
+
+    </aside>
+
+    <main class="dashboard-main">
+
+        <header class="dashboard-topbar">
+            <div>
+                <h2>My Wallet</h2>
+                <p>Manage your GREENBRO AGRO wallet.</p>
+            </div>
+
+            <div class="dashboard-user">
+                <span id="topCustomerName">Customer</span>
+            </div>
+        </header>
+
+        <section class="dashboard-welcome">
+            <h1>My Wallet</h1>
+            <p>View your balance and manage your wallet transactions.</p>
+        </section>
+
+        <section class="wallet-container">
+
+            <div class="wallet-balance-card">
+                <p>Available Balance</p>
+
+                <h1 id="walletBalance">Not connected yet</h1>
+
+                <p id="walletMessage">
+                    Your wallet balance will appear here.
+                </p>
+
+<div class="wallet-actions">
+
+    <button type="button" id="fund-wallet">
+        + Fund Wallet
+    </button>
+
+    <button type="button" id="withdraw-wallet">
+        Withdraw
+    </button>
+
+</div>
+            </div>
+
+        </section>
+
+        
+<section class="wallet-transactions">
+
+    <div class="wallet-section-heading">
+        <h2>Transaction History</h2>
+        <p>Keep track of your wallet activities.</p>
+    </div>
+
+    <div class="wallet-table-container">
+
+        <table class="wallet-table">
+            <thead>
+                <tr>
+                    <th>Description</th>
+                    <th>Transaction ID</th>
+                    <th>Date</th>
+                    <th>Amount</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody id="walletTransactions">
+                <tr>
+                    <td colspan="5">
+                        No transactions yet.
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+    </div>
+
+</section>
+
+    </main>
+
+    <nav class="mobile-dashboard-nav">
+
+        <a href="dashboard.html" class="mobile-nav-link">
+            <span>⌂</span> Home
+        </a>
+
+        <a href="wallet.html" class="mobile-nav-link active">
+            <span>▣</span> Wallet
+        </a>
+
+        <a href="shop.html" class="mobile-nav-link">
+            <span>▤</span> Shop
+        </a>
+
+        <a href="orders.html" class="mobile-nav-link">
+            <span>▣</span> Orders
+        </a>
+
+        <a href="profile.html" class="mobile-nav-link">
+            <span>♙</span> Profile
+        </a>
+
+    </nav>
+
+
+
+<script>
+    const token = localStorage.getItem("greenbroToken");
+    const savedUser = localStorage.getItem("greenbroUser");
+
+    const API_BASE =
+        window.location.hostname === "localhost" ||
+        window.location.hostname === "127.0.0.1"
+            ? "http://localhost:5000"
+            : "https://greenbro-agro.onrender.com";
+
+    const balanceElement = document.getElementById("walletBalance");
+    const messageElement = document.getElementById("walletMessage");
+    const transactionsElement =
+        document.getElementById("walletTransactions");
+
+    const currencyFormatter = new Intl.NumberFormat("en-NG", {
+        style: "currency",
+        currency: "NGN"
+    });
+
+    // CHECK CUSTOMER LOGIN
+    if (!token || !savedUser) {
+        window.location.href = "login.html";
+    } else {
+        try {
+            const user = JSON.parse(savedUser);
+
+            if (user.role === "admin") {
+                window.location.href = "admin-dashboard.html";
+            } else {
+                const firstName =
+                    (user.fullName || "Customer").split(" ")[0];
+
+                document.getElementById("topCustomerName").textContent =
+                    firstName;
+
+                loadWallet();
+            }
+
+        } catch (error) {
+            localStorage.removeItem("greenbroToken");
+            localStorage.removeItem("greenbroUser");
+
+            window.location.href = "login.html";
+        }
+    }
+
+    // LOAD WALLET BALANCE
+    async function loadWallet() {
+        balanceElement.textContent = "Loading...";
+        messageElement.textContent = "Fetching your wallet balance...";
+
+        try {
+            const response = await fetch(`${API_BASE}/api/wallet`, {
+                headers: {
+                    "Authorization": `Bearer ${token}`
+                }
+            });
+
+            if (response.status === 401) {
+                localStorage.removeItem("greenbroToken");
+                localStorage.removeItem("greenbroUser");
+                window.location.href = "login.html";
+                return;
+            }
+
+            const data = await response.json();
+
+            if (!response.ok || !data.success) {
+                throw new Error(data.message || "Unable to load wallet.");
+            }
+
+            balanceElement.textContent =
+                currencyFormatter.format(data.wallet.balance);
+
+            messageElement.textContent =
+                data.wallet.status === "active"
+                    ? "Your wallet is active."
+                    : "Your wallet is currently suspended.";
+
+            loadTransactions();
+
+        } catch (error) {
+            console.error("Wallet error:", error);
+
+            balanceElement.textContent = "Unavailable";
+            messageElement.textContent =
+                "Unable to load your wallet. Please try again.";
+        }
+    }
+
+    // LOAD TRANSACTION HISTORY
+    async function loadTransactions() {
+        try {
+            const response = await fetch(
+                `${API_BASE}/api/wallet/transactions`,
+                {
+                    headers: {
+                        "Authorization": `Bearer ${token}`
+                    }
+                }
+            );
+
+            const data = await response.json();
+
+            if (!response.ok || !data.success) {
+                throw new Error(
+                    data.message || "Unable to load transactions."
+                );
+            }
+
+            transactionsElement.innerHTML = "";
+
+            if (data.transactions.length === 0) {
+                transactionsElement.innerHTML = `
+                    <tr>
+                        <td colspan="5">No transactions yet.</td>
+                    </tr>
+                `;
+                return;
+            }
+
+            data.transactions.forEach(transaction => {
+                const row = document.createElement("tr");
+
+                const date = new Date(transaction.createdAt);
+
+                const formattedDate = isNaN(date.getTime())
+                    ? "N/A"
+                    : date.toLocaleDateString("en-NG");
+
+                const amount = Number(transaction.amount) || 0;
+
+                const isOutgoing = [
+                    "purchase",
+                    "contribution"
+                ].includes(transaction.type);
+
+                const sign = isOutgoing ? "-" : "+";
+
+                const description = document.createElement("td");
+                description.textContent = transaction.description;
+
+                const reference = document.createElement("td");
+                reference.textContent = transaction.reference;
+
+                const dateCell = document.createElement("td");
+                dateCell.textContent = formattedDate;
+
+                const amountCell = document.createElement("td");
+                amountCell.textContent =
+                    sign + currencyFormatter.format(amount);
+
+                const statusCell = document.createElement("td");
+                statusCell.textContent = transaction.status;
+
+                row.append(
+                    description,
+                    reference,
+                    dateCell,
+                    amountCell,
+                    statusCell
+                );
+
+                transactionsElement.appendChild(row);
+            });
+
+        } catch (error) {
+            console.error("Transaction error:", error);
+
+            transactionsElement.innerHTML = `
+                <tr>
+                    <td colspan="5">
+                        Unable to load transaction history.
+                    </td>
+                </tr>
+            `;
+        }
+    }
+
+    // CUSTOMER LOGOUT
+    document.getElementById("logoutButton").addEventListener(
+        "click",
+        function() {
+            localStorage.removeItem("greenbroToken");
+            localStorage.removeItem("greenbroUser");
+
+            window.location.href = "login.html";
+        }
+    );
+</script>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
