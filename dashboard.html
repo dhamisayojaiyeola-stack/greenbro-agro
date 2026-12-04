@@ -10,69 +10,73 @@
 
 <body class="customer-dashboard">
 
-    
-<aside class="dashboard-sidebar">
+    <!-- SIDEBAR -->
+    <aside class="dashboard-sidebar">
 
-    <div class="dashboard-logo">
-        <a href="dashboard.html">
-            <img src="image/logo.png" alt="GREENBRO AGRO">
-        </a>
-    </div>
+        <div class="dashboard-logo">
+            <a href="dashboard.html">
+                <img src="image/logo.png" alt="GREENBRO AGRO">
+            </a>
+        </div>
 
-    <div class="sidebar-menu">
+        <div class="sidebar-menu">
 
-        <p class="menu-heading">MAIN MENU</p>
+            <p class="menu-heading">MAIN MENU</p>
 
-        <a href="dashboard.html" class="sidebar-link active">
-            <span>⌂</span> Home
-        </a>
+            <a href="dashboard.html" class="sidebar-link active">
+                <span>⌂</span> Home
+            </a>
 
-        <a href="wallet.html" class="sidebar-link">
-            <span>▣</span> My Wallet
-        </a>
+            <a href="wallet.html" class="sidebar-link">
+                <span>▣</span> My Wallet
+            </a>
 
-        <a href="shop.html" class="sidebar-link">
-            <span>▤</span> List of Items
-        </a>
+            <a href="shop.html" class="sidebar-link">
+                <span>▤</span> List of Items
+            </a>
 
-        <a href="cart.html" class="sidebar-link">
-    <span>🛒</span> My Cart
-    (<span class="cart-count">0</span>)
-    </a>
+            <a href="cart.html" class="sidebar-link">
+                <span>🛒</span> My Cart
+                (<span class="cart-count">0</span>)
+            </a>
 
-        <a href="orders.html" class="sidebar-link">
-            <span>▣</span> My Orders
-        </a>
+            <a href="orders.html" class="sidebar-link">
+                <span>▣</span> My Orders
+            </a>
 
-        <a href="contributions.html" class="sidebar-link">
-            <span>◉</span> My Contributions
-        </a>
+            <a href="contributions.html" class="sidebar-link">
+                <span>◉</span> My Contributions
+            </a>
 
-        <p class="menu-heading account-heading">ACCOUNT</p>
+            <p class="menu-heading account-heading">ACCOUNT</p>
 
-        <a href="profile.html" class="sidebar-link">
-            <span>♙</span> My Profile
-        </a>
+            <a href="profile.html" class="sidebar-link">
+                <span>♙</span> My Profile
+            </a>
 
-        <a href="delivery-details.html" class="sidebar-link">
-            <span>⌖</span> Delivery Details
-        </a>
+            <a href="delivery-details.html" class="sidebar-link">
+                <span>⌖</span> Delivery Details
+            </a>
 
-        <a href="settings.html" class="sidebar-link">
-            <span>⚙</span> Settings
-        </a>
+            <a href="settings.html" class="sidebar-link">
+                <span>⚙</span> Settings
+            </a>
 
-    </div>
+        </div>
 
-    <button id="logoutButton" class="sidebar-logout">
-        ⇥ Logout
-    </button>
+        <button id="logoutButton" class="sidebar-logout">
+            ⇥ Logout
+        </button>
 
-</aside>
+    </aside>
 
+
+    <!-- MAIN DASHBOARD -->
     <main class="dashboard-main">
 
+        <!-- TOP BAR -->
         <header class="dashboard-topbar">
+
             <div>
                 <h2>Dashboard</h2>
                 <p>Welcome to your GREENBRO AGRO account.</p>
@@ -81,35 +85,75 @@
             <div class="dashboard-user">
                 <span id="topCustomerName">Customer</span>
             </div>
+
         </header>
 
+
+        <!-- WELCOME -->
         <section class="dashboard-welcome">
+
             <h1>Hello, <span id="customerName">Customer</span>!</h1>
+
             <p>Welcome back. What would you like to do today?</p>
+
         </section>
 
+
+        <!-- SUMMARY CARDS -->
         <section class="dashboard-summary">
 
             <div class="dashboard-card">
+
                 <h3>My Orders</h3>
+
                 <p>0</p>
+
                 <a href="orders.html">View Orders →</a>
+
             </div>
 
+
             <div class="dashboard-card">
+
                 <h3>Active Contributions</h3>
+
                 <p>0</p>
-                <a href="contributions.html">View Contributions →</a>
+
+                <a href="contributions.html">
+                    View Contributions →
+                </a>
+
             </div>
 
+
             <div class="dashboard-card">
+
                 <h3>Total Contributions</h3>
+
                 <p>₦0.00</p>
-                <a href="contributions.html">Payment History →</a>
+
+                <a href="contributions.html">
+                    Payment History →
+                </a>
+
+            </div>
+
+
+            <!-- WALLET SUMMARY -->
+            <div class="dashboard-card wallet-dashboard-card">
+
+                <h3>My Wallet</h3>
+
+                <p id="dashboardWalletBalance">Loading...</p>
+
+                <a href="wallet.html">View Wallet →</a>
+
             </div>
 
         </section>
 
+
+        <!-- QUICK ACTIONS -->
         <section class="dashboard-section">
 
             <h2>Quick Actions</h2>
@@ -117,23 +161,42 @@
             <div class="dashboard-actions">
 
                 <a href="shop.html" class="dashboard-action">
+
                     <h3>Shop Foodstuffs</h3>
+
                     <p>Explore available food products.</p>
+
                 </a>
+
 
                 <a href="contributions.html" class="dashboard-action">
+
                     <h3>Start a Contribution</h3>
-                    <p>Plan and gradually pay for your foodstuff package.</p>
+
+                    <p>
+                        Plan and gradually pay for your foodstuff package.
+                    </p>
+
                 </a>
+
 
                 <a href="orders.html" class="dashboard-action">
+
                     <h3>Track My Orders</h3>
-                    <p>Check your purchases and delivery status.</p>
+
+                    <p>
+                        Check your purchases and delivery status.
+                    </p>
+
                 </a>
 
+
                 <a href="profile.html" class="dashboard-action">
+
                     <h3>My Profile</h3>
+
                     <p>Manage your personal information.</p>
+
                 </a>
 
             </div>
@@ -142,77 +205,158 @@
 
     </main>
 
-   <nav class="mobile-dashboard-nav">
 
-    <a href="dashboard.html" class="mobile-nav-link active">
-        <span>⌂</span> Home
-    </a>
+    <!-- MOBILE NAVIGATION -->
+    <nav class="mobile-dashboard-nav">
 
-    <a href="shop.html" class="mobile-nav-link">
-        <span>▤</span> Shop
-    </a>
+        <a href="dashboard.html" class="mobile-nav-link active">
+            <span>⌂</span> Home
+        </a>
 
-    <a href="cart.html" class="mobile-nav-link">
-        <span>🛒</span> Cart
-    </a>
+        <a href="wallet.html" class="mobile-nav-link">
+            <span>▣</span> Wallet
+        </a>
 
-    <a href="orders.html" class="mobile-nav-link">
-        <span>▣</span> Orders
-    </a>
+        <a href="shop.html" class="mobile-nav-link">
+            <span>▤</span> Shop
+        </a>
 
-    <a href="profile.html" class="mobile-nav-link">
-        <span>♙</span> Profile
-    </a>
+        <a href="orders.html" class="mobile-nav-link">
+            <span>▣</span> Orders
+        </a>
 
-</nav>
+        <a href="profile.html" class="mobile-nav-link">
+            <span>♙</span> Profile
+        </a>
 
-    
-<script>
-    const token = localStorage.getItem("greenbroToken");
-    const savedUser = localStorage.getItem("greenbroUser");
+    </nav>
 
-    if (!token || !savedUser) {
 
-        window.location.href = "login.html";
+    <!-- DASHBOARD SCRIPT -->
+    <script>
 
-    } else {
+        const token = localStorage.getItem("greenbroToken");
+        const savedUser = localStorage.getItem("greenbroUser");
 
-        try {
-            const user = JSON.parse(savedUser);
+        const API_BASE =
+            window.location.hostname === "localhost" ||
+            window.location.hostname === "127.0.0.1"
+                ? "http://localhost:5000"
+                : "https://greenbro-agro.onrender.com";
 
-            if (user.role === "admin") {
 
-                window.location.href = "admin-dashboard.html";
-
-            } else {
-
-                const firstName = user.fullName.split(" ")[0];
-
-                document.getElementById("customerName").textContent = firstName;
-                document.getElementById("topCustomerName").textContent = firstName;
-
-            }
-
-        } catch (error) {
-
-            localStorage.removeItem("greenbroToken");
-            localStorage.removeItem("greenbroUser");
+        // CHECK CUSTOMER LOGIN
+        if (!token || !savedUser) {
 
             window.location.href = "login.html";
 
+        } else {
+
+            try {
+
+                const user = JSON.parse(savedUser);
+
+                if (user.role === "admin") {
+
+                    window.location.href = "admin-dashboard.html";
+
+                } else {
+
+                    const firstName =
+                        (user.fullName || "Customer").split(" ")[0];
+
+                    document.getElementById("customerName").textContent =
+                        firstName;
+
+                    document.getElementById("topCustomerName").textContent =
+                        firstName;
+
+                    loadDashboardWallet();
+
+                }
+
+            } catch (error) {
+
+                localStorage.removeItem("greenbroToken");
+                localStorage.removeItem("greenbroUser");
+
+                window.location.href = "login.html";
+
+            }
+
         }
-    }
 
-    // CUSTOMER LOGOUT
-    document.getElementById("logoutButton").addEventListener("click", function() {
 
-        localStorage.removeItem("greenbroToken");
-        localStorage.removeItem("greenbroUser");
+        // LOAD CUSTOMER WALLET BALANCE
+        async function loadDashboardWallet() {
 
-        window.location.href = "login.html";
+            const balanceElement =
+                document.getElementById("dashboardWalletBalance");
 
-    });
-</script>
-<script src="script.js"></script>
+            try {
+
+                const response = await fetch(
+                    `${API_BASE}/api/wallet`,
+                    {
+                        headers: {
+                            "Authorization": `Bearer ${token}`
+                        }
+                    }
+                );
+
+                if (response.status === 401) {
+
+                    localStorage.removeItem("greenbroToken");
+                    localStorage.removeItem("greenbroUser");
+
+                    window.location.href = "login.html";
+                    return;
+
+                }
+
+                const data = await response.json();
+
+                if (!response.ok || !data.success) {
+
+                    throw new Error(
+                        data.message || "Unable to retrieve wallet."
+                    );
+
+                }
+
+                balanceElement.textContent =
+                    new Intl.NumberFormat("en-NG", {
+                        style: "currency",
+                        currency: "NGN"
+                    }).format(data.wallet.balance);
+
+            } catch (error) {
+
+                console.error("Dashboard wallet error:", error);
+
+                balanceElement.textContent = "Unavailable";
+
+            }
+
+        }
+
+
+        // CUSTOMER LOGOUT
+        document.getElementById("logoutButton").addEventListener(
+            "click",
+            function() {
+
+                localStorage.removeItem("greenbroToken");
+                localStorage.removeItem("greenbroUser");
+
+                window.location.href = "login.html";
+
+            }
+        );
+
+    </script>
+
+    <script src="script.js"></script>
+
 </body>
 </html>
