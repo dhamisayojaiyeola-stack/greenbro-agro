@@ -19,18 +19,29 @@
             <img src="image/logo.png" alt="GREENBRO AGRO Logo">
         </a>
 
-        <nav class="landing-nav-links">
-            <a href="index.html" class="current">Home</a>
-            <a href="about.html">About Us</a>
-            <a href="#services">Our Services</a>
-            <a href="contact.html">Contact Us</a>
-        </nav>
+      <button class="landing-menu-toggle"
+        id="landingMenuToggle"
+        type="button"
+        aria-label="Open navigation menu"
+        aria-expanded="false">
+    ☰
+</button>
 
-        <div class="landing-nav-actions">
-            <a href="login.html" class="landing-login">Login</a>
-            <a href="register.html" class="landing-signup">Create Account</a>
-        </div>
+<div class="landing-navigation" id="landingNavigation">
 
+    <nav class="landing-nav-links">
+        <a href="index.html" class="current">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="#services">Our Services</a>
+        <a href="contact.html">Contact Us</a>
+    </nav>
+
+    <div class="landing-nav-actions">
+        <a href="login.html" class="landing-login">Login</a>
+        <a href="register.html" class="landing-signup">Create Account</a>
+    </div>
+
+</div>
     </header>
 
 
@@ -276,6 +287,32 @@
         </div>
 
     </footer>
+<script>
+    const menuToggle = document.getElementById("landingMenuToggle");
+    const navigation = document.getElementById("landingNavigation");
 
+    menuToggle.addEventListener("click", function () {
+        navigation.classList.toggle("active");
+
+        const isOpen = navigation.classList.contains("active");
+
+        menuToggle.innerHTML = isOpen ? "&times;" : "☰";
+        menuToggle.setAttribute("aria-expanded", isOpen);
+        menuToggle.setAttribute(
+            "aria-label",
+            isOpen ? "Close navigation menu" : "Open navigation menu"
+        );
+    });
+
+    // Close menu after selecting a navigation link
+    document.querySelectorAll(".landing-nav-links a").forEach(function (link) {
+        link.addEventListener("click", function () {
+            navigation.classList.remove("active");
+            menuToggle.innerHTML = "☰";
+            menuToggle.setAttribute("aria-expanded", "false");
+            menuToggle.setAttribute("aria-label", "Open navigation menu");
+        });
+    });
+</script>
 </body>
 </html>

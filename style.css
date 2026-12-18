@@ -2695,6 +2695,25 @@ button {
     background: #104c28;
 }
 
+/* LANDING PAGE NAVIGATION WRAPPER */
+
+.landing-navigation {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex: 1;
+    gap: 30px;
+}
+
+.landing-menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    color: #176b38;
+    font-size: 28px;
+    cursor: pointer;
+    padding: 5px;
+}
 
 /* HERO */
 
@@ -3073,21 +3092,6 @@ button {
 
 @media (max-width: 950px) {
 
-    .landing-navbar {
-        flex-wrap: wrap;
-        justify-content: center;
-    }
-
-    .landing-nav-links {
-    order: 3;
-    width: 100%;
-    justify-content: center;
-    flex-wrap: wrap;
-    column-gap: 20px;
-    row-gap: 12px;
-    padding: 10px 0;
-}
-
     .landing-service-grid {
         grid-template-columns: repeat(2, 1fr);
     }
@@ -3098,38 +3102,133 @@ button {
 }
 
 @media (max-width: 650px) {
+    /* ABOUT US MOBILE NAVIGATION */
 
-    .landing-navbar {
-        padding: 15px 5%;
-        gap: 12px;
-    }
+.navbar {
+    position: relative;
+    padding: 12px 5%;
+    gap: 10px;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+}
 
-    .landing-logo img {
-        width: 135px;
-        height: 55px;
-    }
+.logo img {
+    width: 135px;
+    height: 55px;
+}
 
-    .landing-nav-actions {
-        gap: 5px;
-    }
+.navbar .landing-menu-toggle {
+    display: block;
+    margin-left: auto;
+}
 
-    .landing-login {
-        padding: 10px;
-        font-size: 13px;
-    }
+.navbar .landing-navigation {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background: #ffffff;
+    padding: 20px 6%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 20px;
+    box-shadow: 0 8px 15px rgba(0,0,0,0.08);
+}
 
-    .landing-signup {
-        padding: 11px 13px;
-        font-size: 12px;
-    }
+.navbar .landing-navigation.active {
+    display: flex;
+}
 
-    .landing-nav-links {
-        gap: 17px;
-    }
+.navbar .nav-links {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+}
 
-    .landing-nav-links a {
-        font-size: 12px;
-    }
+.navbar .nav-links a {
+    font-size: 14px;
+}
+
+.navbar .nav-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+}
+
+.navbar .login-btn,
+.navbar .cart-btn {
+    width: 100%;
+    text-align: center;
+}
+
+   /* MOBILE NAVIGATION */
+
+.landing-navbar {
+    padding: 12px 5%;
+    gap: 10px;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+}
+
+.landing-logo img {
+    width: 135px;
+    height: 55px;
+}
+
+.landing-menu-toggle {
+    display: block;
+    margin-left: auto;
+}
+
+.landing-navigation {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background: #ffffff;
+    padding: 20px 6%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 20px;
+    box-shadow: 0 8px 15px rgba(0,0,0,0.08);
+}
+
+.landing-navigation.active {
+    display: flex;
+}
+
+.landing-nav-links {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+    padding: 0;
+}
+
+.landing-nav-links a {
+    font-size: 14px;
+}
+
+.landing-nav-actions {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    margin-left: 0;
+}
+
+.landing-login,
+.landing-signup {
+    text-align: center;
+    padding: 12px 15px;
+    font-size: 14px;
+}
 
     .landing-hero {
         min-height: 530px;

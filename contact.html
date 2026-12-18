@@ -11,28 +11,39 @@
 <body>
 
     <!-- NAVIGATION BAR -->
-    <header class="navbar">
-        <div class="logo">
-            <a href="index.html">
-                <img src="image/logo.png" alt="GREENBRO AGRO Logo">
-            </a>
-        </div>
+   <header class="navbar">
+
+    <div class="logo">
+        <a href="index.html">
+            <img src="image/logo.png" alt="GREENBRO AGRO Logo">
+        </a>
+    </div>
+
+    <button class="landing-menu-toggle"
+            id="contactMenuToggle"
+            type="button"
+            aria-label="Open navigation menu"
+            aria-expanded="false">
+        ☰
+    </button>
+
+    <div class="landing-navigation" id="contactNavigation">
 
         <nav class="nav-links">
             <a href="index.html">Home</a>
-            <a href="shop.html">Shop</a>
-            <a href="categories.html">Categories</a>
             <a href="about.html">About Us</a>
-            <a href="contact.html">Contact</a>
+            <a href="index.html#services">Our Services</a>
+            <a href="contact.html" class="current">Contact Us</a>
         </nav>
 
         <div class="nav-actions">
-            <button class="login-btn">Login</button>
-            <a href="cart.html" class="cart-btn">
-                Cart (<span id="cart-count">0</span>)
-            </a>
+            <a href="login.html" class="landing-login">Login</a>
+            <a href="register.html" class="landing-signup">Create Account</a>
         </div>
-    </header>
+
+    </div>
+
+</header>
 
     <!-- CONTACT HERO -->
     <section class="contact-hero">
@@ -82,5 +93,33 @@
     </section>
 
     <script src="script.js"></script>
+
+    <script>
+    const contactMenuToggle = document.getElementById("contactMenuToggle");
+    const contactNavigation = document.getElementById("contactNavigation");
+
+    contactMenuToggle.addEventListener("click", function () {
+        contactNavigation.classList.toggle("active");
+
+        const isOpen = contactNavigation.classList.contains("active");
+
+        contactMenuToggle.innerHTML = isOpen ? "&times;" : "☰";
+        contactMenuToggle.setAttribute("aria-expanded", isOpen);
+        contactMenuToggle.setAttribute(
+            "aria-label",
+            isOpen ? "Close navigation menu" : "Open navigation menu"
+        );
+    });
+
+    document.querySelectorAll("#contactNavigation .nav-links a").forEach(function (link) {
+        link.addEventListener("click", function () {
+            contactNavigation.classList.remove("active");
+            contactMenuToggle.innerHTML = "☰";
+            contactMenuToggle.setAttribute("aria-expanded", "false");
+            contactMenuToggle.setAttribute("aria-label", "Open navigation menu");
+        });
+    });
+</script>
+
 </body>
 </html>

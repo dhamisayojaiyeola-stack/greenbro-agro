@@ -12,21 +12,30 @@
 
 <body>
 
-    <header class="navbar">
+   <header class="navbar">
 
-        <div class="logo">
-            <a href="index.html">
-                <img src="image/logo.png" alt="GREENBRO AGRO Logo">
-            </a>
-        </div>
+    <div class="logo">
+        <a href="index.html">
+            <img src="image/logo.png" alt="GREENBRO AGRO Logo">
+        </a>
+    </div>
 
-        <nav class="nav-links">
-            <a href="index.html">Home</a>
-            <a href="shop.html">Shop</a>
-            <a href="categories.html">Categories</a>
-            <a href="about.html">About Us</a>
-            <a href="contact.html">Contact</a>
-        </nav>
+    <button class="landing-menu-toggle"
+            id="aboutMenuToggle"
+            type="button"
+            aria-label="Open navigation menu"
+            aria-expanded="false">
+        ☰
+    </button>
+
+    <div class="landing-navigation" id="aboutNavigation">
+
+       <nav class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="about.html" class="current">About Us</a>
+    <a href="index.html#services">Our Services</a>
+    <a href="contact.html">Contact Us</a>
+</nav>
 
         <div class="nav-actions">
             <button class="login-btn">Login</button>
@@ -35,7 +44,9 @@
             </a>
         </div>
 
-    </header>
+    </div>
+
+</header>
 
     <section class="about-hero">
         <div>
@@ -82,6 +93,31 @@
     </section>
 
     <script src="script.js"></script>
+<script>
+    const aboutMenuToggle = document.getElementById("aboutMenuToggle");
+    const aboutNavigation = document.getElementById("aboutNavigation");
 
+    aboutMenuToggle.addEventListener("click", function () {
+        aboutNavigation.classList.toggle("active");
+
+        const isOpen = aboutNavigation.classList.contains("active");
+
+        aboutMenuToggle.innerHTML = isOpen ? "&times;" : "☰";
+        aboutMenuToggle.setAttribute("aria-expanded", isOpen);
+        aboutMenuToggle.setAttribute(
+            "aria-label",
+            isOpen ? "Close navigation menu" : "Open navigation menu"
+        );
+    });
+
+    document.querySelectorAll("#aboutNavigation .nav-links a").forEach(function (link) {
+        link.addEventListener("click", function () {
+            aboutNavigation.classList.remove("active");
+            aboutMenuToggle.innerHTML = "☰";
+            aboutMenuToggle.setAttribute("aria-expanded", "false");
+            aboutMenuToggle.setAttribute("aria-label", "Open navigation menu");
+        });
+    });
+</script>
 </body>
 </html>
