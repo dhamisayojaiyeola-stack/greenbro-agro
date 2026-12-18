@@ -1,0 +1,2391 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Contribution Packages | GREENBRO AGRO</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .contribution-section {
+            background: #fff;
+            padding: 24px;
+            border-radius: 12px;
+            border: 1px solid #e1e9df;
+            margin-bottom: 25px;
+        }
+
+        .contribution-section h2 {
+            color: #174d2b;
+            margin-bottom: 18px;
+        }
+
+        .contribution-form {
+            display: none;
+        }
+
+        .contribution-form.active {
+            display: block;
+        }
+
+        .contribution-form label {
+            display: block;
+            margin: 14px 0 7px;
+            font-weight: 600;
+        }
+
+        .contribution-form input,
+        .contribution-form select,
+        .contribution-form textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccd8ce;
+            border-radius: 7px;
+            box-sizing: border-box;
+            font-family: inherit;
+        }
+
+        .package-image-upload {
+            margin-top: 8px;
+            padding: 18px;
+            background: #f5f9f5;
+            border: 1px dashed #9bb9a0;
+            border-radius: 9px;
+        }
+
+        .package-image-upload input {
+            background: #fff;
+            cursor: pointer;
+        }
+
+        .package-image-upload small {
+            display: block;
+            margin-top: 10px;
+            color: #647568;
+            line-height: 1.6;
+        }
+
+        #packageImagePreviewContainer {
+            margin-top: 15px;
+        }
+
+        #packageImagePreview {
+            display: block;
+            width: 100%;
+            max-height: 260px;
+            object-fit: cover;
+            border-radius: 9px;
+            border: 1px solid #dce7dd;
+        }
+
+        .contribution-item-row {
+            display: grid;
+            grid-template-columns: 1.5fr 1.3fr 0.7fr auto;
+            gap: 10px;
+            margin-bottom: 12px;
+            align-items: end;
+            padding: 12px;
+            background: #f8fbf8;
+            border: 1px solid #e1e9df;
+            border-radius: 8px;
+        }
+
+        .contribution-item-row label {
+            font-size: 13px;
+            margin-top: 0;
+        }
+
+        .contribution-item-row input {
+            min-width: 0;
+        }
+
+        .contribution-item-row .remove-item {
+            background: #a83232;
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        .contribution-primary-button {
+            background: #176b35;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 7px;
+            cursor: pointer;
+            margin-top: 12px;
+        }
+
+        .contribution-primary-button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .contribution-secondary-button {
+            background: #e8eee9;
+            color: #174d2b;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 7px;
+            cursor: pointer;
+            margin-top: 12px;
+        }
+
+        .package-price-preview {
+            background: #f0f7f1;
+            padding: 18px;
+            border-radius: 9px;
+            margin-top: 20px;
+            line-height: 1.9;
+        }
+
+        .package-price-preview strong {
+            color: #174d2b;
+        }
+
+        .package-price-preview .grand-total {
+            border-top: 1px solid #cbdacb;
+            padding-top: 10px;
+            margin-top: 8px;
+            font-size: 17px;
+        }
+
+        .package-price-preview .monthly-total {
+            font-size: 16px;
+        }
+
+        .package-help-text {
+            color: #647568;
+            font-size: 13px;
+            line-height: 1.6;
+            margin-top: 7px;
+        }
+
+        #contributionMessage {
+            margin-top: 15px;
+            font-weight: 600;
+        }
+
+        /* PACKAGE TABLE */
+
+        .package-table-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .package-search {
+            max-width: 320px;
+            width: 100%;
+            padding: 11px 13px;
+            border: 1px solid #ccd8ce;
+            border-radius: 7px;
+            box-sizing: border-box;
+        }
+
+        .package-table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        .package-table {
+            width: 100%;
+            min-width: 850px;
+            border-collapse: collapse;
+        }
+
+        .package-table th,
+        .package-table td {
+            padding: 15px 13px;
+            text-align: left;
+            border-bottom: 1px solid #e8eee9;
+            white-space: nowrap;
+        }
+
+        .package-table th {
+            background: #f1f6f2;
+            color: #174d2b;
+            font-size: 13px;
+        }
+
+        .package-table td {
+            font-size: 14px;
+        }
+
+        .package-table tbody tr:hover {
+            background: #f8fbf8;
+        }
+
+        .package-name-cell {
+            font-weight: 600;
+            color: #174d2b;
+        }
+
+        .package-status {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            text-transform: capitalize;
+        }
+
+        .status-active {
+            background: #d9f3df;
+            color: #176b35;
+        }
+
+        .status-closed {
+            background: #ffe5e5;
+            color: #a83232;
+        }
+
+        .status-draft,
+        .status-inactive {
+            background: #eeeeee;
+            color: #555;
+        }
+
+        .view-package-button {
+            background: #176b35;
+            color: white;
+            border: none;
+            padding: 9px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .view-package-button:hover {
+            background: #105329;
+        }
+
+        .empty-package-message {
+            padding: 25px;
+            text-align: center;
+            color: #666;
+        }
+
+        /* DETAILS MODAL */
+
+        .package-modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.55);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            z-index: 9999;
+            box-sizing: border-box;
+        }
+
+        .package-modal-overlay.active {
+            display: flex;
+        }
+
+        .package-modal {
+            background: white;
+            width: 100%;
+            max-width: 750px;
+            max-height: 90vh;
+            overflow-y: auto;
+            border-radius: 12px;
+            padding: 25px;
+            box-sizing: border-box;
+        }
+
+        .package-modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 15px;
+            border-bottom: 1px solid #e1e9df;
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+        }
+
+        .package-modal-header h2 {
+            color: #174d2b;
+            margin: 0;
+        }
+
+        .close-package-modal {
+            background: #eeeeee;
+            border: none;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            font-size: 22px;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .package-detail-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-bottom: 22px;
+        }
+
+        .package-detail-box {
+            background: #f5f8f5;
+            padding: 14px;
+            border-radius: 8px;
+        }
+
+        .package-detail-box small {
+            display: block;
+            color: #666;
+            margin-bottom: 7px;
+        }
+
+        .package-detail-box strong {
+            color: #174d2b;
+        }
+
+        .package-modal h3 {
+            color: #174d2b;
+            margin: 22px 0 12px;
+        }
+
+        .package-detail-items {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        .package-detail-items table {
+            width: 100%;
+            min-width: 400px;
+            border-collapse: collapse;
+        }
+
+        .package-detail-items th,
+        .package-detail-items td {
+            padding: 12px 10px;
+            text-align: left;
+            border-bottom: 1px solid #e8eee9;
+            font-size: 13px;
+        }
+
+        .package-detail-items th {
+            background: #f1f6f2;
+            color: #174d2b;
+        }
+
+        .package-detail-totals {
+            background: #f0f7f1;
+            padding: 16px;
+            border-radius: 8px;
+            margin-top: 18px;
+            line-height: 2;
+        }
+
+        .package-detail-totals p {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            margin: 0;
+        }
+
+        .package-detail-totals .grand-total {
+            border-top: 1px solid #cbdacb;
+            padding-top: 10px;
+            margin-top: 8px;
+            font-size: 17px;
+            color: #174d2b;
+        }
+
+        .package-modal-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 25px;
+            border-top: 1px solid #e1e9df;
+            padding-top: 18px;
+        }
+
+        .package-modal-actions button {
+            padding: 11px 17px;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        .edit-package-button {
+            background: #e5eee7;
+            color: #174d2b;
+        }
+
+        .status-package-button {
+            background: #176b35;
+            color: white;
+        }
+
+        @media (max-width: 650px) {
+            .contribution-section {
+                padding: 15px;
+            }
+
+            .contribution-item-row {
+                grid-template-columns: 1fr;
+            }
+
+            .contribution-item-row .remove-item {
+                width: 100%;
+            }
+
+            .package-detail-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .package-modal {
+                padding: 17px;
+            }
+
+            .package-search {
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body class="admin-dashboard">
+
+    <!-- ADMIN SIDEBAR -->
+    <aside class="dashboard-sidebar">
+
+        <div class="dashboard-logo">
+            <a href="admin-dashboard.html">
+                <img src="image/logo.png" alt="GREENBRO AGRO Logo">
+            </a>
+        </div>
+
+        <nav class="sidebar-nav">
+
+            <a href="admin-dashboard.html" class="sidebar-link">
+                <span class="sidebar-icon">⌂</span>
+                <span>Home</span>
+            </a>
+
+            <div class="sidebar-menu-group">
+
+                <button type="button"
+                    class="sidebar-dropdown-toggle"
+                    data-menu="shopSubmenu"
+                    aria-expanded="false">
+
+                    <span class="sidebar-menu-title">
+                        <span class="sidebar-icon">▤</span>
+                        <span>Manage Shop</span>
+                    </span>
+
+                    <span class="sidebar-arrow">⌄</span>
+                </button>
+
+                <div class="sidebar-submenu" id="shopSubmenu">
+
+                    <a href="admin-products.html" class="sidebar-sublink">
+                        Manage Products
+                    </a>
+
+                    <a href="admin-orders.html" class="sidebar-sublink">
+                        Manage Orders
+                    </a>
+
+                </div>
+            </div>
+
+            <div class="sidebar-menu-group">
+
+                <button type="button"
+                    class="sidebar-dropdown-toggle open"
+                    data-menu="contributionSubmenu"
+                    aria-expanded="true">
+
+                    <span class="sidebar-menu-title">
+                        <span class="sidebar-icon">▣</span>
+                        <span>Manage Contribution</span>
+                    </span>
+
+                    <span class="sidebar-arrow">⌄</span>
+                </button>
+
+                <div class="sidebar-submenu show" id="contributionSubmenu">
+
+                    <a href="admin-contribution-packages.html"
+                        class="sidebar-sublink active">
+                        Manage Contribution Packages
+                    </a>
+
+                    <a href="admin-contribution-orders.html"
+                        class="sidebar-sublink">
+                        Manage Contribution Orders
+                    </a>
+
+                </div>
+                        </div>
+
+            <!-- MANAGE LOCATION REQUESTS -->
+            <a href="admin-location-requests.html"
+               class="sidebar-link">
+
+                <span class="sidebar-icon">⌖</span>
+                <span>Manage Location Requests</span>
+            </a>
+
+            <!-- CUSTOMERS -->
+            <a href="admin-customers.html" class="sidebar-link">
+                <span class="sidebar-icon">♙</span>
+                <span>Customers</span>
+            </a>
+
+            <a href="admin-delivery-locations.html" class="sidebar-link">
+                <span class="sidebar-icon">⌖</span>
+                <span>Delivery Locations</span>
+            </a>
+
+            <a href="admin-management.html"
+                id="adminManagementLink"
+                class="sidebar-link"
+                style="display: none;">
+
+                <span class="sidebar-icon">♙</span>
+                <span>Admin Management</span>
+            </a>
+
+            <a href="index.html" class="sidebar-link">
+                <span class="sidebar-icon">↗</span>
+                <span>View Website</span>
+            </a>
+
+        </nav>
+
+        <button type="button" id="logoutButton">Logout</button>
+
+    </aside>
+
+
+    <main class="dashboard-main">
+
+        <header class="dashboard-header">
+            <h1>Manage Contribution Packages</h1>
+            <p>Create, edit and manage GREENBRO AGRO contribution packages.</p>
+        </header>
+
+        <section class="dashboard-content">
+
+            <div class="contribution-section">
+
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:15px; flex-wrap:wrap;">
+
+                    <div>
+                        <h2>Contribution Packages</h2>
+                        <p>Create packages by manually entering their food items and costs.</p>
+                    </div>
+
+                    <button type="button"
+                        class="contribution-primary-button"
+                        id="showPackageForm">
+                        + Create New Package
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- CREATE / EDIT FORM -->
+
+            <div class="contribution-section contribution-form"
+                id="packageFormContainer">
+
+                <h2 id="packageFormTitle">Create Contribution Package</h2>
+
+                <form id="packageForm">
+
+                    <label for="packageName">Package Name</label>
+                    <input type="text"
+                        id="packageName"
+                        required
+                        placeholder="e.g. GREENBRO Family Package">
+
+                    <label for="packageDescription">Package Description</label>
+                    <textarea id="packageDescription"
+                        rows="3"
+                        placeholder="Describe this contribution package"></textarea>
+
+
+                    <!-- PACKAGE BANNER -->
+
+                    <label for="packageImage">Package Banner (Optional)</label>
+
+                    <div class="package-image-upload">
+
+                        <input
+                            type="file"
+                            id="packageImage"
+                            accept="image/jpeg,image/png,image/webp"
+                        >
+
+                        <small>
+                            Upload a landscape banner. JPG, PNG or WEBP only.
+                            Maximum size: 5MB.
+                        </small>
+
+                        <div id="packageImagePreviewContainer" style="display:none;">
+
+                            <img
+                                id="packageImagePreview"
+                                src=""
+                                alt="Package banner preview"
+                            >
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- FOOD ITEMS -->
+
+                    <h3 style="margin-top:25px; color:#174d2b;">
+                        Food Items
+                    </h3>
+
+                    <p class="package-help-text">
+                        Enter each food item manually. You do not need to select
+                        anything from the Shop inventory.
+                    </p>
+
+                    <div id="packageItemsContainer"></div>
+
+                    <button type="button"
+                        class="contribution-secondary-button"
+                        id="addPackageItem">
+                        + Add Food Item
+                    </button>
+
+
+                    <!-- PACKAGE COSTS -->
+
+                    <h3 style="margin-top:25px; color:#174d2b;">
+                        Package Cost Breakdown
+                    </h3>
+
+                    <label for="foodItemsTotal">
+                        Food Items Grand Total (₦)
+                    </label>
+
+                    <input type="number"
+                        id="foodItemsTotal"
+                        min="0.01"
+                        step="0.01"
+                        placeholder="Enter the total cost of all food items"
+                        required>
+
+                    <p class="package-help-text">
+                        Enter the combined cost of all the food items in this package.
+                        Individual item prices will not be displayed.
+                    </p>
+
+                    <label for="adminCost">Admin Charge (₦)</label>
+
+                    <input type="number"
+                        id="adminCost"
+                        min="0"
+                        step="0.01"
+                        value="0"
+                        required>
+
+
+                    <!-- DURATION -->
+
+                    <h3 style="margin-top:25px; color:#174d2b;">
+                        Contribution Duration
+                    </h3>
+
+                    <label for="contributionDuration">
+                        Duration (Months)
+                    </label>
+
+                    <input type="number"
+                        id="contributionDuration"
+                        min="1"
+                        step="1"
+                        value="12"
+                        required>
+
+
+                    <!-- DATES -->
+
+                    <label for="packageStartDate">Package Start Date</label>
+
+                    <input type="date" id="packageStartDate">
+
+                    <label for="packageClosingDate">Package Closing Date</label>
+
+                    <input type="date" id="packageClosingDate">
+
+
+                    <!-- STATUS -->
+
+                    <label for="packageStatus">Package Status</label>
+
+                    <select id="packageStatus">
+                        <option value="draft">Draft</option>
+                        <option value="active">Active</option>
+                        <option value="closed">Closed</option>
+                        <option value="inactive">Inactive</option>
+                    </select>
+
+
+                    <!-- PRICE PREVIEW -->
+
+                    <div class="package-price-preview">
+
+                        <p>
+                            Food Items Grand Total:
+                            <strong id="previewFoodTotal">₦0</strong>
+                        </p>
+
+                        <p>
+                            Admin Charge:
+                            <strong id="previewAdminCost">₦0</strong>
+                        </p>
+
+                        <p class="grand-total">
+                            Grand Total:
+                            <strong id="previewTotalPrice">₦0</strong>
+                        </p>
+
+                        <p class="monthly-total">
+                            Monthly Contribution:
+                            <strong id="previewMonthlyAmount">₦0</strong>
+                        </p>
+
+                    </div>
+
+
+                    <button type="submit"
+                        class="contribution-primary-button"
+                        id="savePackageButton">
+                        Save Package
+                    </button>
+
+                    <button type="button"
+                        class="contribution-secondary-button"
+                        id="cancelPackageForm">
+                        Cancel
+                    </button>
+
+                    <p id="contributionMessage"></p>
+
+                </form>
+
+            </div>
+
+
+            <!-- PACKAGE TABLE -->
+
+            <div class="contribution-section">
+
+                <div class="package-table-header">
+
+                    <div>
+                        <h2>All Contribution Packages</h2>
+                        <p>View and manage all your contribution packages.</p>
+                    </div>
+
+                    <input type="search"
+                        id="packageSearch"
+                        class="package-search"
+                        placeholder="Search package name...">
+
+                </div>
+
+                <div class="package-table-wrapper">
+
+                    <table class="package-table">
+
+                        <thead>
+                            <tr>
+                                <th>Package Name</th>
+                                <th>Food Items</th>
+                                <th>Grand Total</th>
+                                <th>Duration</th>
+                                <th>Monthly Contribution</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="contributionPackageList">
+
+                            <tr>
+                                <td colspan="7" class="empty-package-message">
+                                    Loading contribution packages...
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- VIEW DETAILS MODAL -->
+
+    <div class="package-modal-overlay" id="packageDetailsModal">
+
+        <div class="package-modal">
+
+            <div class="package-modal-header">
+
+                <div>
+                    <h2 id="detailPackageName">Package Details</h2>
+                    <p id="detailPackageDescription"></p>
+                </div>
+
+                <button type="button"
+                    class="close-package-modal"
+                    id="closePackageModal">
+                    &times;
+                </button>
+
+            </div>
+
+
+            <div class="package-detail-grid">
+
+                <div class="package-detail-box">
+                    <small>Package Status</small>
+                    <strong id="detailPackageStatus"></strong>
+                </div>
+
+                <div class="package-detail-box">
+                    <small>Contribution Duration</small>
+                    <strong id="detailDuration"></strong>
+                </div>
+
+                <div class="package-detail-box">
+                    <small>Start Date</small>
+                    <strong id="detailStartDate"></strong>
+                </div>
+
+                <div class="package-detail-box">
+                    <small>Closing Date</small>
+                    <strong id="detailClosingDate"></strong>
+                </div>
+
+            </div>
+
+
+            <h3>Package Food Items</h3>
+
+            <div class="package-detail-items">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Food Item</th>
+                            <th>Size / Unit</th>
+                            <th>Quantity</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="detailItemsList"></tbody>
+
+                </table>
+
+            </div>
+
+
+            <div class="package-detail-totals">
+
+                <p>
+                    <span>Food Items Grand Total</span>
+                    <strong id="detailFoodTotal"></strong>
+                </p>
+
+                <p>
+                    <span>Admin Charge</span>
+                    <strong id="detailAdminCost"></strong>
+                </p>
+
+                <p class="grand-total">
+                    <span>Grand Total</span>
+                    <strong id="detailTotalPrice"></strong>
+                </p>
+
+                <p>
+                    <span>Monthly Contribution</span>
+                    <strong id="detailMonthlyAmount"></strong>
+                </p>
+
+            </div>
+
+
+            <div class="package-modal-actions">
+
+                <button type="button"
+                    class="edit-package-button"
+                    id="modalEditPackage">
+                    Edit Package
+                </button>
+
+                <button type="button"
+                    class="status-package-button"
+                    id="modalChangeStatus">
+                    Close Package
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <script>
+
+        // =====================================
+        // 1. AUTHENTICATION
+        // =====================================
+
+        const token = localStorage.getItem("greenbroToken");
+        const savedUser = localStorage.getItem("greenbroUser");
+
+        let user = null;
+        let authorized = false;
+
+        if (!token || !savedUser) {
+
+            window.location.href = "login.html";
+
+        } else {
+
+            try {
+
+                user = JSON.parse(savedUser);
+
+                if (["admin", "superadmin"].includes(user.role)) {
+                    authorized = true;
+                } else {
+                    window.location.href = "dashboard.html";
+                }
+
+            } catch (error) {
+
+                localStorage.removeItem("greenbroToken");
+                localStorage.removeItem("greenbroUser");
+
+                window.location.href = "login.html";
+
+            }
+
+        }
+
+
+        if (user && user.role === "superadmin") {
+
+            document.getElementById("adminManagementLink").style.display = "block";
+
+        }
+
+
+        // =====================================
+        // 2. LOGOUT
+        // =====================================
+
+        document.getElementById("logoutButton").addEventListener("click", function () {
+
+            localStorage.removeItem("greenbroToken");
+            localStorage.removeItem("greenbroUser");
+
+            window.location.href = "login.html";
+
+        });
+
+
+        // =====================================
+        // 3. API CONNECTION
+        // =====================================
+
+        const API_BASE =
+            window.location.hostname === "localhost" ||
+            window.location.hostname === "127.0.0.1"
+                ? "http://localhost:5000"
+                : "";
+
+        const PACKAGE_API = API_BASE + "/api/contribution-packages";
+
+
+        // =====================================
+        // 4. PAGE ELEMENTS
+        // =====================================
+
+        const packageForm = document.getElementById("packageForm");
+
+        const packageFormContainer = document.getElementById("packageFormContainer");
+
+        const packageItemsContainer = document.getElementById("packageItemsContainer");
+
+        const packageList = document.getElementById("contributionPackageList");
+
+        const contributionMessage = document.getElementById("contributionMessage");
+
+        const savePackageButton = document.getElementById("savePackageButton");
+
+        const packageDetailsModal = document.getElementById("packageDetailsModal");
+
+        let allPackages = [];
+        let editingPackageId = null;
+        let selectedPackage = null;
+
+
+        // =====================================
+        // 5. PACKAGE IMAGE VARIABLES
+        // =====================================
+
+        const packageImageInput = document.getElementById("packageImage");
+
+        const packageImagePreview = document.getElementById("packageImagePreview");
+
+        const packageImagePreviewContainer =
+            document.getElementById("packageImagePreviewContainer");
+
+        let selectedPackageImage = null;
+
+        let currentPackageImageUrl = "";
+
+        let currentPackageImagePublicId = "";
+
+
+        packageImageInput.addEventListener("change", function () {
+
+            const file = this.files[0];
+
+            if (!file) return;
+
+            const allowedTypes = [
+                "image/jpeg",
+                "image/png",
+                "image/webp"
+            ];
+
+            if (!allowedTypes.includes(file.type)) {
+
+                alert("Only JPG, PNG and WEBP images are allowed.");
+
+                this.value = "";
+
+                selectedPackageImage = null;
+
+                return;
+
+            }
+
+            if (file.size > 5 * 1024 * 1024) {
+
+                alert("Image size must not exceed 5MB.");
+
+                this.value = "";
+
+                selectedPackageImage = null;
+
+                return;
+
+            }
+
+            selectedPackageImage = file;
+
+            const reader = new FileReader();
+
+            reader.onload = function (event) {
+
+                packageImagePreview.src = event.target.result;
+
+                packageImagePreviewContainer.style.display = "block";
+
+            };
+
+            reader.readAsDataURL(file);
+
+        });
+
+
+        // =====================================
+        // 6. HELPER FUNCTIONS
+        // =====================================
+
+        function escapeHTML(value) {
+
+            return String(value ?? "").replace(/[&<>"']/g, function (char) {
+
+                return {
+                    "&": "&amp;",
+                    "<": "&lt;",
+                    ">": "&gt;",
+                    '"': "&quot;",
+                    "'": "&#039;"
+                }[char];
+
+            });
+
+        }
+
+
+        function formatMoney(value) {
+
+            return "₦" + Number(value || 0).toLocaleString("en-NG");
+
+        }
+
+
+        function formatDate(value) {
+
+            return value
+                ? new Date(value).toLocaleDateString("en-NG")
+                : "Not set";
+
+        }
+
+
+        // Supports both new manual items and old Easter package items.
+        function getItemName(item) {
+
+            if (item.itemName) {
+                return item.itemName;
+            }
+
+            if (item.product && typeof item.product === "object") {
+                return item.product.name || item.productName || "Food Item";
+            }
+
+            return item.productName || "Food Item";
+
+        }
+
+
+        function getItemUnit(item) {
+
+            if (item.unit) {
+                return item.unit;
+            }
+
+            return [
+                item.variantSize,
+                item.variantUnit
+            ].filter(Boolean).join(" ");
+
+        }
+
+
+        // =====================================
+        // 7. CREATE MANUAL FOOD ITEM ROW
+        // =====================================
+
+        function createPackageItemRow(item = {}) {
+
+            const row = document.createElement("div");
+
+            row.className = "contribution-item-row";
+
+
+            // FOOD ITEM NAME
+
+            const nameGroup = document.createElement("div");
+
+            const nameLabel = document.createElement("label");
+
+            nameLabel.textContent = "Food Item Name";
+
+            const nameInput = document.createElement("input");
+
+            nameInput.type = "text";
+
+            nameInput.className = "package-item-name";
+
+            nameInput.placeholder = "e.g. Rice";
+
+            nameInput.value = getItemName(item) === "Food Item"
+                ? ""
+                : getItemName(item);
+
+            nameInput.required = true;
+
+
+            // SIZE / UNIT
+
+            const unitGroup = document.createElement("div");
+
+            const unitLabel = document.createElement("label");
+
+            unitLabel.textContent = "Size / Unit";
+
+            const unitInput = document.createElement("input");
+
+            unitInput.type = "text";
+
+            unitInput.className = "package-item-unit";
+
+            unitInput.placeholder = "e.g. 50kg, 10 litres, carton";
+
+            unitInput.value = getItemUnit(item);
+
+            unitInput.required = true;
+
+
+            // QUANTITY
+
+            const quantityGroup = document.createElement("div");
+
+            const quantityLabel = document.createElement("label");
+
+            quantityLabel.textContent = "Quantity";
+
+            const quantityInput = document.createElement("input");
+
+            quantityInput.type = "number";
+
+            quantityInput.className = "package-quantity";
+
+            quantityInput.min = "0.01";
+
+            quantityInput.step = "0.01";
+
+            quantityInput.value = item.quantity || 1;
+
+            quantityInput.required = true;
+
+
+            // REMOVE BUTTON
+
+            const removeButton = document.createElement("button");
+
+            removeButton.type = "button";
+
+            removeButton.className = "remove-item";
+
+            removeButton.textContent = "Remove";
+
+
+            nameGroup.append(nameLabel, nameInput);
+
+            unitGroup.append(unitLabel, unitInput);
+
+            quantityGroup.append(quantityLabel, quantityInput);
+
+
+            row.append(
+                nameGroup,
+                unitGroup,
+                quantityGroup,
+                removeButton
+            );
+
+
+            removeButton.addEventListener("click", function () {
+
+                row.remove();
+
+            });
+
+
+            return row;
+
+        }
+
+
+        // =====================================
+        // 8. ADD FOOD ITEM
+        // =====================================
+
+        document.getElementById("addPackageItem").addEventListener("click", function () {
+
+            packageItemsContainer.appendChild(createPackageItemRow());
+
+        });
+
+
+        // =====================================
+        // 9. GET FOOD ITEMS
+        // =====================================
+
+        function getSelectedItems() {
+
+            const rows = packageItemsContainer.querySelectorAll(
+                ".contribution-item-row"
+            );
+
+            const items = [];
+
+            rows.forEach(function (row) {
+
+                const itemName = row.querySelector(
+                    ".package-item-name"
+                ).value.trim();
+
+                const unit = row.querySelector(
+                    ".package-item-unit"
+                ).value.trim();
+
+                const quantity = Number(
+                    row.querySelector(".package-quantity").value
+                );
+
+                items.push({
+                    itemName: itemName,
+                    unit: unit,
+                    quantity: quantity
+                });
+
+            });
+
+            return items;
+
+        }
+
+
+        // =====================================
+        // 10. PACKAGE PRICE PREVIEW
+        // =====================================
+
+        function updatePricePreview() {
+
+            const foodTotal = Number(
+                document.getElementById("foodItemsTotal").value || 0
+            );
+
+            const adminCost = Number(
+                document.getElementById("adminCost").value || 0
+            );
+
+            const duration = Number(
+                document.getElementById("contributionDuration").value || 0
+            );
+
+            const total = foodTotal + adminCost;
+
+            const monthly = duration > 0
+                ? Math.ceil(total / duration)
+                : 0;
+
+
+            document.getElementById("previewFoodTotal").textContent =
+                formatMoney(foodTotal);
+
+            document.getElementById("previewAdminCost").textContent =
+                formatMoney(adminCost);
+
+            document.getElementById("previewTotalPrice").textContent =
+                formatMoney(total);
+
+            document.getElementById("previewMonthlyAmount").textContent =
+                formatMoney(monthly);
+
+        }
+
+
+        document.getElementById("foodItemsTotal").addEventListener(
+            "input",
+            updatePricePreview
+        );
+
+        document.getElementById("adminCost").addEventListener(
+            "input",
+            updatePricePreview
+        );
+
+        document.getElementById("contributionDuration").addEventListener(
+            "input",
+            updatePricePreview
+        );
+
+
+        // =====================================
+        // 11. RESET FORM
+        // =====================================
+
+        function resetPackageForm() {
+
+            packageForm.reset();
+
+            editingPackageId = null;
+
+            selectedPackageImage = null;
+
+            currentPackageImageUrl = "";
+
+            currentPackageImagePublicId = "";
+
+
+            packageImageInput.value = "";
+
+            packageImagePreview.src = "";
+
+            packageImagePreviewContainer.style.display = "none";
+
+
+            packageItemsContainer.innerHTML = "";
+
+            packageItemsContainer.appendChild(createPackageItemRow());
+
+
+            document.getElementById("foodItemsTotal").value = "";
+
+            document.getElementById("adminCost").value = 0;
+
+            document.getElementById("contributionDuration").value = 12;
+
+            document.getElementById("packageStatus").value = "draft";
+
+
+            document.getElementById("packageFormTitle").textContent =
+                "Create Contribution Package";
+
+            savePackageButton.textContent = "Save Package";
+
+            savePackageButton.disabled = false;
+
+
+            contributionMessage.textContent = "";
+
+            contributionMessage.style.color = "";
+
+
+            updatePricePreview();
+
+        }
+
+
+        // =====================================
+        // 12. SHOW FORM
+        // =====================================
+
+        document.getElementById("showPackageForm").addEventListener(
+            "click",
+            function () {
+
+                resetPackageForm();
+
+                packageFormContainer.classList.add("active");
+
+                window.scrollTo({
+                    top: 0,
+                    behavior: "smooth"
+                });
+
+            }
+        );
+
+
+        // =====================================
+        // 13. CANCEL FORM
+        // =====================================
+
+        document.getElementById("cancelPackageForm").addEventListener(
+            "click",
+            function () {
+
+                resetPackageForm();
+
+                packageFormContainer.classList.remove("active");
+
+            }
+        );
+
+
+        // =====================================
+        // 14. RENDER PACKAGE TABLE
+        // =====================================
+
+        function renderPackageTable(packages) {
+
+            packageList.innerHTML = "";
+
+            if (!packages.length) {
+
+                packageList.innerHTML = `
+                    <tr>
+                        <td colspan="7" class="empty-package-message">
+                            No contribution packages found.
+                        </td>
+                    </tr>
+                `;
+
+                return;
+
+            }
+
+
+            packages.forEach(function (pkg) {
+
+                const row = document.createElement("tr");
+
+                row.innerHTML = `
+
+                    <td class="package-name-cell">
+                        ${escapeHTML(pkg.name)}
+                    </td>
+
+                    <td>
+                        ${(pkg.items || []).length} items
+                    </td>
+
+                    <td>
+                        ${formatMoney(pkg.totalPrice)}
+                    </td>
+
+                    <td>
+                        ${Number(pkg.contributionDuration)} months
+                    </td>
+
+                    <td>
+                        ${formatMoney(pkg.monthlyContribution)}
+                    </td>
+
+                    <td>
+                        <span class="package-status status-${escapeHTML(pkg.status)}">
+                            ${escapeHTML(pkg.status)}
+                        </span>
+                    </td>
+
+                    <td>
+                        <button type="button" class="view-package-button">
+                            View Details
+                        </button>
+                    </td>
+
+                `;
+
+
+                row.querySelector(".view-package-button").addEventListener(
+                    "click",
+                    function () {
+                        showPackageDetails(pkg);
+                    }
+                );
+
+
+                packageList.appendChild(row);
+
+            });
+
+        }
+
+
+        // =====================================
+        // 15. SEARCH PACKAGES
+        // =====================================
+
+        document.getElementById("packageSearch").addEventListener(
+            "input",
+            function () {
+
+                const searchValue = this.value.trim().toLowerCase();
+
+                const filteredPackages = allPackages.filter(pkg =>
+                    String(pkg.name || "").toLowerCase().includes(searchValue)
+                );
+
+                renderPackageTable(filteredPackages);
+
+            }
+        );
+
+
+        // =====================================
+        // 16. LOAD CONTRIBUTION PACKAGES
+        // =====================================
+
+        async function loadContributionPackages() {
+
+            try {
+
+                packageList.innerHTML = `
+                    <tr>
+                        <td colspan="7" class="empty-package-message">
+                            Loading contribution packages...
+                        </td>
+                    </tr>
+                `;
+
+
+                const response = await fetch(
+                    PACKAGE_API + "/admin/all",
+                    {
+                        headers: {
+                            Authorization: "Bearer " + token
+                        }
+                    }
+                );
+
+
+                const data = await response.json();
+
+
+                if (!response.ok) {
+
+                    throw new Error(
+                        data.message || "Unable to load packages."
+                    );
+
+                }
+
+
+                allPackages = Array.isArray(data) ? data : [];
+
+                renderPackageTable(allPackages);
+
+
+            } catch (error) {
+
+                console.error(
+                    "Load contribution packages error:",
+                    error
+                );
+
+                packageList.innerHTML = `
+                    <tr>
+                        <td colspan="7" class="empty-package-message">
+                            ${escapeHTML(error.message)}
+                        </td>
+                    </tr>
+                `;
+
+            }
+
+        }
+
+
+        // =====================================
+        // 17. VIEW PACKAGE DETAILS
+        // =====================================
+
+        function showPackageDetails(pkg) {
+
+            selectedPackage = pkg;
+
+
+            document.getElementById("detailPackageName").textContent =
+                pkg.name || "Package Details";
+
+            document.getElementById("detailPackageDescription").textContent =
+                pkg.description || "No description provided.";
+
+
+            document.getElementById("detailPackageStatus").innerHTML = `
+                <span class="package-status status-${escapeHTML(pkg.status)}">
+                    ${escapeHTML(pkg.status)}
+                </span>
+            `;
+
+
+            document.getElementById("detailDuration").textContent =
+                Number(pkg.contributionDuration) + " months";
+
+            document.getElementById("detailStartDate").textContent =
+                formatDate(pkg.startDate);
+
+            document.getElementById("detailClosingDate").textContent =
+                formatDate(pkg.closingDate);
+
+
+            const itemsList = document.getElementById("detailItemsList");
+
+            itemsList.innerHTML = "";
+
+
+            (pkg.items || []).forEach(function (item) {
+
+                const row = document.createElement("tr");
+
+                row.innerHTML = `
+
+                    <td>${escapeHTML(getItemName(item))}</td>
+
+                    <td>${escapeHTML(getItemUnit(item) || "Not specified")}</td>
+
+                    <td>${Number(item.quantity || 0)}</td>
+
+                `;
+
+                itemsList.appendChild(row);
+
+            });
+
+
+            if (!(pkg.items || []).length) {
+
+                itemsList.innerHTML = `
+                    <tr>
+                        <td colspan="3">No food items found.</td>
+                    </tr>
+                `;
+
+            }
+
+
+            document.getElementById("detailFoodTotal").textContent =
+                formatMoney(pkg.foodItemsTotal);
+
+            document.getElementById("detailAdminCost").textContent =
+                formatMoney(pkg.adminCost);
+
+            document.getElementById("detailTotalPrice").textContent =
+                formatMoney(pkg.totalPrice);
+
+            document.getElementById("detailMonthlyAmount").textContent =
+                formatMoney(pkg.monthlyContribution);
+
+
+            document.getElementById("modalChangeStatus").textContent =
+                pkg.status === "closed"
+                    ? "Reopen Package"
+                    : "Close Package";
+
+
+            packageDetailsModal.classList.add("active");
+
+        }
+
+
+        // =====================================
+        // 18. CLOSE DETAILS MODAL
+        // =====================================
+
+        function closePackageDetails() {
+
+            packageDetailsModal.classList.remove("active");
+
+            selectedPackage = null;
+
+        }
+
+
+        document.getElementById("closePackageModal").addEventListener(
+            "click",
+            closePackageDetails
+        );
+
+
+        packageDetailsModal.addEventListener("click", function (event) {
+
+            if (event.target === packageDetailsModal) {
+                closePackageDetails();
+            }
+
+        });
+
+
+        document.addEventListener("keydown", function (event) {
+
+            if (event.key === "Escape") {
+                closePackageDetails();
+            }
+
+        });
+
+
+        // =====================================
+        // 19. EDIT PACKAGE
+        // =====================================
+
+        function editPackage(pkg) {
+
+            editingPackageId = pkg._id;
+
+
+            document.getElementById("packageName").value =
+                pkg.name || "";
+
+            document.getElementById("packageDescription").value =
+                pkg.description || "";
+
+
+            // EXISTING PACKAGE BANNER
+
+            selectedPackageImage = null;
+
+            currentPackageImageUrl = pkg.imageUrl || "";
+
+            currentPackageImagePublicId = pkg.imagePublicId || "";
+
+            packageImageInput.value = "";
+
+
+            if (currentPackageImageUrl) {
+
+                packageImagePreview.src = currentPackageImageUrl;
+
+                packageImagePreviewContainer.style.display = "block";
+
+            } else {
+
+                packageImagePreview.src = "";
+
+                packageImagePreviewContainer.style.display = "none";
+
+            }
+
+
+            // PACKAGE COSTS
+
+            document.getElementById("foodItemsTotal").value =
+                pkg.foodItemsTotal ?? "";
+
+            document.getElementById("adminCost").value =
+                pkg.adminCost ?? 0;
+
+
+            // DURATION
+
+            document.getElementById("contributionDuration").value =
+                pkg.contributionDuration || 12;
+
+
+            // DATES
+
+            document.getElementById("packageStartDate").value =
+                pkg.startDate
+                    ? String(pkg.startDate).slice(0, 10)
+                    : "";
+
+            document.getElementById("packageClosingDate").value =
+                pkg.closingDate
+                    ? String(pkg.closingDate).slice(0, 10)
+                    : "";
+
+
+            document.getElementById("packageStatus").value =
+                pkg.status || "draft";
+
+
+            // REBUILD FOOD ITEMS
+
+            packageItemsContainer.innerHTML = "";
+
+
+            (pkg.items || []).forEach(function (item) {
+
+                packageItemsContainer.appendChild(
+                    createPackageItemRow(item)
+                );
+
+            });
+
+
+            if (!(pkg.items || []).length) {
+
+                packageItemsContainer.appendChild(
+                    createPackageItemRow()
+                );
+
+            }
+
+
+            document.getElementById("packageFormTitle").textContent =
+                "Edit Contribution Package";
+
+            savePackageButton.textContent = "Update Package";
+
+            contributionMessage.textContent = "";
+
+
+            packageFormContainer.classList.add("active");
+
+
+            updatePricePreview();
+
+
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+
+        }
+
+
+        document.getElementById("modalEditPackage").addEventListener(
+            "click",
+            function () {
+
+                if (!selectedPackage) return;
+
+                const pkg = selectedPackage;
+
+                closePackageDetails();
+
+                editPackage(pkg);
+
+            }
+        );
+
+
+        // =====================================
+        // 20. CLOSE OR REOPEN PACKAGE
+        // =====================================
+
+        async function changePackageStatus(pkg) {
+
+            const newStatus =
+                pkg.status === "closed"
+                    ? "active"
+                    : "closed";
+
+
+            const actionText =
+                newStatus === "closed"
+                    ? "close"
+                    : "reopen";
+
+
+            const confirmed = confirm(
+                `Are you sure you want to ${actionText} "${pkg.name}"?`
+            );
+
+
+            if (!confirmed) return;
+
+
+            try {
+
+                const response = await fetch(
+                    PACKAGE_API + "/" + pkg._id + "/status",
+                    {
+                        method: "PATCH",
+
+                        headers: {
+                            "Content-Type": "application/json",
+                            Authorization: "Bearer " + token
+                        },
+
+                        body: JSON.stringify({
+                            status: newStatus
+                        })
+                    }
+                );
+
+
+                const data = await response.json();
+
+
+                if (!response.ok) {
+
+                    throw new Error(
+                        data.message || "Unable to change package status."
+                    );
+
+                }
+
+
+                alert(data.message);
+
+                closePackageDetails();
+
+                await loadContributionPackages();
+
+
+            } catch (error) {
+
+                console.error(
+                    "Change package status error:",
+                    error
+                );
+
+                alert(error.message);
+
+            }
+
+        }
+
+
+        document.getElementById("modalChangeStatus").addEventListener(
+            "click",
+            function () {
+
+                if (selectedPackage) {
+                    changePackageStatus(selectedPackage);
+                }
+
+            }
+        );
+
+
+        // =====================================
+        // 21. SAVE OR UPDATE PACKAGE
+        // =====================================
+
+        packageForm.addEventListener("submit", async function (event) {
+
+            event.preventDefault();
+
+
+            const items = getSelectedItems();
+
+
+            // CHECK FOOD ITEMS
+
+            if (items.length === 0) {
+
+                alert("Please add at least one food item.");
+
+                return;
+
+            }
+
+
+            const invalidItem = items.find(item =>
+                !item.itemName ||
+                !item.unit ||
+                !Number.isFinite(item.quantity) ||
+                item.quantity <= 0
+            );
+
+
+            if (invalidItem) {
+
+                alert(
+                    "Please enter the food item name, size/unit and a valid quantity for every item."
+                );
+
+                return;
+
+            }
+
+
+            // CHECK FOOD ITEMS TOTAL
+
+            const foodItemsTotal = Number(
+                document.getElementById("foodItemsTotal").value
+            );
+
+
+            if (
+                !Number.isFinite(foodItemsTotal) ||
+                foodItemsTotal <= 0
+            ) {
+
+                alert("Please enter a valid Food Items Grand Total.");
+
+                return;
+
+            }
+
+
+            // CHECK ADMIN COST
+
+            const adminCost = Number(
+                document.getElementById("adminCost").value
+            );
+
+
+            if (
+                !Number.isFinite(adminCost) ||
+                adminCost < 0
+            ) {
+
+                alert("Please enter a valid admin charge.");
+
+                return;
+
+            }
+
+
+            // CHECK DURATION
+
+            const duration = Number(
+                document.getElementById("contributionDuration").value
+            );
+
+
+            if (
+                !Number.isInteger(duration) ||
+                duration < 1
+            ) {
+
+                alert("Please enter a valid contribution duration in months.");
+
+                return;
+
+            }
+
+
+            // CHECK DATE ORDER
+
+            const startDate =
+                document.getElementById("packageStartDate").value;
+
+            const closingDate =
+                document.getElementById("packageClosingDate").value;
+
+
+            if (
+                startDate &&
+                closingDate &&
+                new Date(closingDate) < new Date(startDate)
+            ) {
+
+                alert("The closing date cannot be earlier than the start date.");
+
+                return;
+
+            }
+
+
+            // CALCULATE PACKAGE TOTAL
+
+            const totalPrice = foodItemsTotal + adminCost;
+
+            const monthlyContribution = Math.ceil(
+                totalPrice / duration
+            );
+
+
+            // PACKAGE DATA
+
+            const packageData = {
+
+                name: document.getElementById("packageName").value.trim(),
+
+                description: document.getElementById("packageDescription").value.trim(),
+
+                imageUrl: currentPackageImageUrl,
+
+                imagePublicId: currentPackageImagePublicId,
+
+                items: items,
+
+                foodItemsTotal: foodItemsTotal,
+
+                adminCost: adminCost,
+
+                totalPrice: totalPrice,
+
+                contributionDuration: duration,
+
+                monthlyContribution: monthlyContribution,
+
+                startDate: startDate || null,
+
+                closingDate: closingDate || null,
+
+                status: document.getElementById("packageStatus").value
+
+            };
+
+
+            try {
+
+                savePackageButton.disabled = true;
+
+                savePackageButton.textContent = "Saving...";
+
+
+                // UPLOAD NEW BANNER IF SELECTED
+
+                if (selectedPackageImage) {
+
+                    savePackageButton.textContent = "Uploading Banner...";
+
+
+                    const formData = new FormData();
+
+                    formData.append(
+                        "packageImage",
+                        selectedPackageImage
+                    );
+
+
+                    const uploadResponse = await fetch(
+                        PACKAGE_API + "/upload-image",
+                        {
+                            method: "POST",
+
+                            headers: {
+                                Authorization: "Bearer " + token
+                            },
+
+                            body: formData
+                        }
+                    );
+
+
+                    const uploadData = await uploadResponse.json();
+
+
+                    if (!uploadResponse.ok) {
+
+                        throw new Error(
+                            uploadData.message ||
+                            "Unable to upload package banner."
+                        );
+
+                    }
+
+
+                    packageData.imageUrl = uploadData.imageUrl;
+
+                    packageData.imagePublicId = uploadData.imagePublicId;
+
+                }
+
+
+                // SAVE PACKAGE
+
+                savePackageButton.textContent = "Saving Package...";
+
+
+                const response = await fetch(
+                    editingPackageId
+                        ? PACKAGE_API + "/" + editingPackageId
+                        : PACKAGE_API,
+                    {
+                        method: editingPackageId ? "PUT" : "POST",
+
+                        headers: {
+                            "Content-Type": "application/json",
+                            Authorization: "Bearer " + token
+                        },
+
+                        body: JSON.stringify(packageData)
+                    }
+                );
+
+
+                const data = await response.json();
+
+
+                if (!response.ok) {
+
+                    throw new Error(
+                        data.message ||
+                        "Unable to save contribution package."
+                    );
+
+                }
+
+
+                alert(data.message || "Package saved successfully.");
+
+
+                resetPackageForm();
+
+                packageFormContainer.classList.remove("active");
+
+                await loadContributionPackages();
+
+
+            } catch (error) {
+
+                console.error(
+                    "Save contribution package error:",
+                    error
+                );
+
+                contributionMessage.textContent = error.message;
+
+                contributionMessage.style.color = "red";
+
+
+            } finally {
+
+                savePackageButton.disabled = false;
+
+                savePackageButton.textContent =
+                    editingPackageId
+                        ? "Update Package"
+                        : "Save Package";
+
+            }
+
+        });
+
+
+        // =====================================
+        // 22. INITIAL PAGE LOAD
+        // =====================================
+
+        async function initializePage() {
+
+            if (!authorized) return;
+
+            resetPackageForm();
+
+            await loadContributionPackages();
+
+        }
+
+
+        initializePage();
+
+    </script>
+
+
+    <!-- ADMIN SIDEBAR DROPDOWN -->
+
+    <script>
+
+        document.querySelectorAll(".sidebar-dropdown-toggle").forEach(button => {
+
+            button.addEventListener("click", function () {
+
+                const menuId = this.getAttribute("data-menu");
+
+                const submenu = document.getElementById(menuId);
+
+                if (!submenu) return;
+
+
+                const shouldOpen = !submenu.classList.contains("show");
+
+
+                document.querySelectorAll(".sidebar-submenu").forEach(menu => {
+                    menu.classList.remove("show");
+                });
+
+
+                document.querySelectorAll(".sidebar-dropdown-toggle").forEach(toggle => {
+
+                    toggle.classList.remove("open");
+
+                    toggle.setAttribute("aria-expanded", "false");
+
+                });
+
+
+                if (shouldOpen) {
+
+                    submenu.classList.add("show");
+
+                    this.classList.add("open");
+
+                    this.setAttribute("aria-expanded", "true");
+
+                }
+
+            });
+
+        });
+
+    </script>
+
+
+    <script src="admin-permissions.js"></script>
+
+</body>
+</html>

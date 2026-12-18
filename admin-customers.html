@@ -1,0 +1,906 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Management | GREENBRO AGRO</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .admin-customers-page .customer-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin-bottom: 25px;
+        }
+
+        .admin-customers-page .customer-stat,
+        .admin-customers-page .customers-panel {
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 22px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+        }
+
+        .admin-customers-page .customer-stat h3 {
+            color: #647568;
+            font-size: 14px;
+            margin-bottom: 12px;
+        }
+
+        .admin-customers-page .customer-stat p {
+            color: #174D2A;
+            font-size: 27px;
+            font-weight: 700;
+        }
+
+        .admin-customers-page .customers-toolbar {
+            display: flex;
+            gap: 12px;
+            margin: 22px 0;
+            flex-wrap: wrap;
+        }
+
+        .admin-customers-page .customers-toolbar input,
+        .admin-customers-page .customers-toolbar select {
+            padding: 12px 14px;
+            border: 1px solid #dce5d9;
+            border-radius: 8px;
+            font: inherit;
+        }
+
+        .admin-customers-page .customers-toolbar input {
+            flex: 1;
+            min-width: 220px;
+        }
+
+        .admin-customers-page .customer-table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        .admin-customers-page .customer-table {
+            width: 100%;
+            min-width: 800px;
+            border-collapse: collapse;
+        }
+
+        .admin-customers-page .customer-table th {
+            background: #f1f7f1;
+            color: #245c35;
+            padding: 15px;
+            text-align: left;
+            font-size: 13px;
+        }
+
+        .admin-customers-page .customer-table td {
+            padding: 15px;
+            border-bottom: 1px solid #edf0eb;
+            color: #444;
+            font-size: 13px;
+        }
+
+        .admin-customers-page .customer-status {
+            display: inline-block;
+            padding: 6px 11px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .admin-customers-page .customer-status.active {
+            background: #e5f5e9;
+            color: #23743a;
+        }
+
+        .admin-customers-page .customer-status.inactive {
+            background: #fde8e7;
+            color: #b42318;
+        }
+
+        .admin-customers-page .customer-action {
+            padding: 8px 12px;
+            border-radius: 6px;
+            margin: 3px;
+            font-size: 12px;
+            cursor: pointer;
+        }
+
+        .admin-customers-page .view-customer-btn {
+            background: #e8f2eb;
+            color: #176b38;
+        }
+
+        .admin-customers-page .toggle-customer-btn {
+            background: #174D2A;
+            color: #ffffff;
+        }
+
+        .admin-customers-page .customer-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: rgba(0,0,0,0.55);
+            padding: 20px;
+            overflow-y: auto;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .admin-customers-page .customer-modal.active {
+            display: flex;
+        }
+
+        .admin-customers-page .customer-modal-content {
+            background: #ffffff;
+            width: 100%;
+            max-width: 650px;
+            padding: 28px;
+            border-radius: 13px;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .admin-customers-page .customer-modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            padding-bottom: 18px;
+            border-bottom: 1px solid #e9eee6;
+            margin-bottom: 20px;
+        }
+
+        .admin-customers-page .customer-modal-header h2 {
+            color: #174D2A;
+            font-size: 20px;
+        }
+
+        .admin-customers-page .customer-modal-close {
+            background: #f1f3ef;
+            border-radius: 50%;
+            padding: 8px 13px;
+            font-size: 20px;
+        }
+
+        .admin-customers-page .customer-detail-section {
+            margin-bottom: 22px;
+        }
+
+        .admin-customers-page .customer-detail-section h3 {
+            color: #245c35;
+            margin-bottom: 12px;
+            font-size: 15px;
+        }
+
+        .admin-customers-page .customer-detail-section p {
+            color: #555;
+            font-size: 14px;
+            line-height: 1.8;
+            overflow-wrap: anywhere;
+        }
+
+        @media (max-width: 800px) {
+            .admin-customers-page .customer-stats {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .admin-customers-page .customers-panel {
+                padding: 15px;
+            }
+
+            .admin-customers-page .customers-toolbar {
+                flex-direction: column;
+            }
+
+            .admin-customers-page .customers-toolbar input,
+            .admin-customers-page .customers-toolbar select {
+                width: 100%;
+            }
+
+            .admin-customers-page .customer-modal-content {
+                padding: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body class="admin-dashboard admin-customers-page">
+
+    <!-- ADMIN SIDEBAR -->
+
+    <aside class="dashboard-sidebar">
+
+        <div class="dashboard-logo">
+            <a href="admin-dashboard.html">
+                <img src="image/logo.png" alt="GREENBRO AGRO Logo">
+            </a>
+        </div>
+
+        <nav class="sidebar-nav">
+
+            <a href="admin-dashboard.html" class="sidebar-link">
+                <span class="sidebar-icon">⌂</span>
+                <span>Home</span>
+            </a>
+
+            <div class="sidebar-menu-group">
+
+                <button type="button"
+                    class="sidebar-dropdown-toggle"
+                    data-menu="shopSubmenu"
+                    aria-expanded="false">
+
+                    <span class="sidebar-menu-title">
+                        <span class="sidebar-icon">▤</span>
+                        <span>Manage Shop</span>
+                    </span>
+
+                    <span class="sidebar-arrow">⌄</span>
+                </button>
+
+                <div class="sidebar-submenu" id="shopSubmenu">
+
+                    <a href="admin-products.html" class="sidebar-sublink">
+                        Manage Products
+                    </a>
+
+                    <a href="admin-orders.html" class="sidebar-sublink">
+                        Manage Orders
+                    </a>
+
+                </div>
+            </div>
+
+            <div class="sidebar-menu-group">
+
+                <button type="button"
+                    class="sidebar-dropdown-toggle"
+                    data-menu="contributionSubmenu"
+                    aria-expanded="false">
+
+                    <span class="sidebar-menu-title">
+                        <span class="sidebar-icon">▣</span>
+                        <span>Manage Contribution</span>
+                    </span>
+
+                    <span class="sidebar-arrow">⌄</span>
+                </button>
+
+                <div class="sidebar-submenu" id="contributionSubmenu">
+
+                    <a href="admin-contribution-packages.html"
+                       class="sidebar-sublink">
+                        Manage Contribution Packages
+                    </a>
+
+                    <a href="admin-contribution-orders.html"
+                       class="sidebar-sublink">
+                        Manage Contribution Orders
+                    </a>
+
+                </div>
+                       </div>
+
+            <!-- MANAGE LOCATION REQUESTS -->
+            <a href="admin-location-requests.html"
+               class="sidebar-link">
+
+                <span class="sidebar-icon">⌖</span>
+                <span>Manage Location Requests</span>
+            </a>
+
+            <a href="admin-customers.html" class="sidebar-link active">
+                <span class="sidebar-icon">♙</span>
+                <span>Customers</span>
+            </a>
+
+            <a href="admin-delivery-locations.html" class="sidebar-link">
+                <span class="sidebar-icon">⌖</span>
+                <span>Delivery Locations</span>
+            </a>
+
+            <a href="admin-management.html"
+               class="sidebar-link"
+               id="adminManagementLink">
+                <span class="sidebar-icon">♙</span>
+                <span>Admin Management</span>
+            </a>
+
+            <a href="index.html" class="sidebar-link">
+                <span class="sidebar-icon">↗</span>
+                <span>View Website</span>
+            </a>
+
+        </nav>
+
+        <button type="button" id="logoutButton">Logout</button>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="dashboard-main">
+
+        <header class="dashboard-topbar">
+
+            <div>
+                <h2>Customer Management</h2>
+                <p>View and manage GREENBRO AGRO customer accounts.</p>
+            </div>
+
+        </header>
+
+
+        <!-- CUSTOMER STATISTICS -->
+
+        <section class="customer-stats">
+
+            <div class="customer-stat">
+                <h3>Total Customers</h3>
+                <p id="totalCustomers">0</p>
+            </div>
+
+            <div class="customer-stat">
+                <h3>Active Customers</h3>
+                <p id="activeCustomers">0</p>
+            </div>
+
+            <div class="customer-stat">
+                <h3>Inactive Customers</h3>
+                <p id="inactiveCustomers">0</p>
+            </div>
+
+        </section>
+
+
+        <!-- CUSTOMER LIST -->
+
+        <section class="customers-panel">
+
+            <h2>All Customers</h2>
+
+            <p id="customersMessage"></p>
+
+            <div class="customers-toolbar">
+
+                <input
+                    type="search"
+                    id="customerSearch"
+                    placeholder="Search by name, email or phone..."
+                >
+
+                <select id="customerStatusFilter">
+                    <option value="all">All Customers</option>
+                    <option value="active">Active Customers</option>
+                    <option value="inactive">Inactive Customers</option>
+                </select>
+
+            </div>
+
+            <div class="customer-table-wrapper">
+
+                <table class="customer-table">
+
+                    <thead>
+                        <tr>
+                            <th>Customer</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>Date Joined</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="customerTableBody">
+                        <tr>
+                            <td colspan="6">Loading customers...</td>
+                        </tr>
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- CUSTOMER DETAILS MODAL -->
+
+    <div class="customer-modal" id="customerModal">
+
+        <div class="customer-modal-content">
+
+            <div class="customer-modal-header">
+
+                <h2>Customer Details</h2>
+
+                <button type="button"
+                    class="customer-modal-close"
+                    id="closeCustomerModal">
+                    &times;
+                </button>
+
+            </div>
+
+            <div id="customerDetailsContent">
+                Loading customer details...
+            </div>
+
+        </div>
+
+    </div>
+
+
+<script>
+
+const API_BASE =
+    (window.location.hostname === "localhost" ||
+     window.location.hostname === "127.0.0.1")
+        ? "http://localhost:5000"
+        : "";
+
+const token = localStorage.getItem("greenbroToken");
+
+const customerTableBody =
+    document.getElementById("customerTableBody");
+
+let allCustomers = [];
+
+
+// ==========================================
+// HELPER FUNCTIONS
+// ==========================================
+
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, character => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[character]);
+}
+
+function formatDate(date) {
+    if (!date) return "Not available";
+
+    return new Date(date).toLocaleDateString("en-NG", {
+        day: "numeric",
+        month: "short",
+        year: "numeric"
+    });
+}
+
+function showCustomerMessage(message, isError = false) {
+    const element = document.getElementById("customersMessage");
+
+    element.textContent = message;
+    element.style.color = isError ? "#b42318" : "#287a3d";
+}
+
+
+// ==========================================
+// API REQUEST
+// ==========================================
+
+async function customerRequest(url, options = {}) {
+
+    const response = await fetch(API_BASE + url, {
+        ...options,
+
+        headers: {
+            Authorization: "Bearer " + token,
+            ...(options.body ? { "Content-Type": "application/json" } : {}),
+            ...(options.headers || {})
+        }
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+        throw new Error(data.message || "Something went wrong.");
+    }
+
+    return data;
+}
+
+
+// ==========================================
+// UPDATE CUSTOMER STATISTICS
+// ==========================================
+
+function updateCustomerStats() {
+
+    const total = allCustomers.length;
+
+    const active = allCustomers.filter(
+        customer => customer.isActive !== false
+    ).length;
+
+    const inactive = total - active;
+
+    document.getElementById("totalCustomers").textContent = total;
+    document.getElementById("activeCustomers").textContent = active;
+    document.getElementById("inactiveCustomers").textContent = inactive;
+
+}
+
+
+// ==========================================
+// DISPLAY CUSTOMERS
+// ==========================================
+
+function displayCustomers() {
+
+    const search = document.getElementById("customerSearch")
+        .value.trim().toLowerCase();
+
+    const statusFilter = document.getElementById("customerStatusFilter")
+        .value;
+
+    const filteredCustomers = allCustomers.filter(customer => {
+
+        const matchesSearch = [
+            customer.fullName,
+            customer.email,
+            customer.phone
+        ].some(value =>
+            String(value || "").toLowerCase().includes(search)
+        );
+
+        const isActive = customer.isActive !== false;
+
+        const matchesStatus =
+            statusFilter === "all" ||
+            (statusFilter === "active" && isActive) ||
+            (statusFilter === "inactive" && !isActive);
+
+        return matchesSearch && matchesStatus;
+
+    });
+
+
+    if (filteredCustomers.length === 0) {
+
+        customerTableBody.innerHTML = `
+            <tr>
+                <td colspan="6">No customers match your search.</td>
+            </tr>
+        `;
+
+        return;
+    }
+
+
+    customerTableBody.innerHTML = filteredCustomers.map(customer => {
+
+        const isActive = customer.isActive !== false;
+
+        return `
+
+            <tr>
+
+                <td>${escapeHTML(customer.fullName)}</td>
+
+                <td>${escapeHTML(customer.email)}</td>
+
+                <td>${escapeHTML(customer.phone || "Not provided")}</td>
+
+                <td>${formatDate(customer.createdAt)}</td>
+
+                <td>
+                    <span class="customer-status ${isActive ? "active" : "inactive"}">
+                        ${isActive ? "Active" : "Inactive"}
+                    </span>
+                </td>
+
+                <td>
+
+                    <button type="button"
+                        class="customer-action view-customer-btn"
+                        data-action="view"
+                        data-id="${escapeHTML(customer._id)}">
+                        View
+                    </button>
+
+                    <button type="button"
+                        class="customer-action toggle-customer-btn"
+                        data-action="status"
+                        data-id="${escapeHTML(customer._id)}"
+                        data-active="${isActive}">
+                        ${isActive ? "Deactivate" : "Activate"}
+                    </button>
+
+                </td>
+
+            </tr>
+
+        `;
+
+    }).join("");
+
+}
+
+
+// ==========================================
+// LOAD ALL CUSTOMERS
+// ==========================================
+
+async function loadCustomers() {
+
+    try {
+
+        customerTableBody.innerHTML = `
+            <tr>
+                <td colspan="6">Loading customers...</td>
+            </tr>
+        `;
+
+        const data = await customerRequest("/api/admin-customers");
+
+        allCustomers = data.customers || [];
+
+        updateCustomerStats();
+
+        displayCustomers();
+
+    } catch (error) {
+
+        console.error("Load customers error:", error);
+
+        customerTableBody.innerHTML = `
+            <tr>
+                <td colspan="6">Unable to load customers.</td>
+            </tr>
+        `;
+
+        showCustomerMessage(error.message, true);
+
+    }
+
+}
+
+
+// ==========================================
+// VIEW CUSTOMER DETAILS
+// ==========================================
+
+async function viewCustomer(customerId) {
+
+    const modal = document.getElementById("customerModal");
+    const content = document.getElementById("customerDetailsContent");
+
+    modal.classList.add("active");
+
+    content.textContent = "Loading customer details...";
+
+    try {
+
+        const data = await customerRequest(
+            `/api/admin-customers/${customerId}`
+        );
+
+        const customer = data.customer;
+        const delivery = customer.deliveryDetails || {};
+
+        content.innerHTML = `
+
+            <div class="customer-detail-section">
+
+                <h3>Personal Information</h3>
+
+                <p><strong>Name:</strong> ${escapeHTML(customer.fullName)}</p>
+
+                <p><strong>Email:</strong> ${escapeHTML(customer.email)}</p>
+
+                <p><strong>Phone:</strong> ${escapeHTML(customer.phone || "Not provided")}</p>
+
+                <p><strong>Joined:</strong> ${formatDate(customer.createdAt)}</p>
+
+                <p><strong>Verification:</strong> ${customer.isVerified ? "Verified" : "Not verified"}</p>
+
+                <p><strong>Account Status:</strong> ${customer.isActive === false ? "Inactive" : "Active"}</p>
+
+            </div>
+
+            <div class="customer-detail-section">
+
+                <h3>Delivery Information</h3>
+
+                <p><strong>Recipient:</strong> ${escapeHTML(delivery.recipientName || "Not provided")}</p>
+
+                <p><strong>Delivery Phone:</strong> ${escapeHTML(delivery.deliveryPhone || "Not provided")}</p>
+
+                <p><strong>State:</strong> ${escapeHTML(delivery.state || "Not provided")}</p>
+
+                <p><strong>LGA:</strong> ${escapeHTML(delivery.lga || "Not provided")}</p>
+
+                <p><strong>Address:</strong> ${escapeHTML(delivery.address || "Not provided")}</p>
+
+                <p><strong>Landmark:</strong> ${escapeHTML(delivery.landmark || "Not provided")}</p>
+
+            </div>
+
+        `;
+
+    } catch (error) {
+
+        content.textContent = error.message;
+
+    }
+
+}
+
+
+// ==========================================
+// CUSTOMER TABLE ACTIONS
+// ==========================================
+
+customerTableBody.addEventListener("click", async event => {
+
+    const button = event.target.closest("button[data-action]");
+
+    if (!button) return;
+
+    const customerId = button.dataset.id;
+    const action = button.dataset.action;
+
+    try {
+
+        if (action === "view") {
+
+            await viewCustomer(customerId);
+
+            return;
+
+        }
+
+        if (action === "status") {
+
+            const currentlyActive = button.dataset.active === "true";
+
+            const actionText = currentlyActive
+                ? "deactivate"
+                : "activate";
+
+            const confirmed = confirm(
+                `Are you sure you want to ${actionText} this customer account?`
+            );
+
+            if (!confirmed) return;
+
+            const data = await customerRequest(
+                `/api/admin-customers/${customerId}/status`,
+                {
+                    method: "PATCH",
+                    body: JSON.stringify({
+                        isActive: !currentlyActive
+                    })
+                }
+            );
+
+            showCustomerMessage(data.message);
+
+            await loadCustomers();
+
+        }
+
+    } catch (error) {
+
+        showCustomerMessage(error.message, true);
+
+    }
+
+});
+
+
+// ==========================================
+// SEARCH AND FILTER
+// ==========================================
+
+document.getElementById("customerSearch")
+    .addEventListener("input", displayCustomers);
+
+document.getElementById("customerStatusFilter")
+    .addEventListener("change", displayCustomers);
+
+
+// ==========================================
+// CUSTOMER MODAL
+// ==========================================
+
+document.getElementById("closeCustomerModal")
+    .addEventListener("click", () => {
+        document.getElementById("customerModal")
+            .classList.remove("active");
+    });
+
+document.getElementById("customerModal")
+    .addEventListener("click", event => {
+
+        if (event.target.id === "customerModal") {
+            event.currentTarget.classList.remove("active");
+        }
+
+    });
+
+
+// ==========================================
+// LOGOUT
+// ==========================================
+
+document.getElementById("logoutButton").addEventListener("click", () => {
+
+    localStorage.removeItem("greenbroToken");
+    localStorage.removeItem("greenbroUser");
+
+    window.location.href = "login.html";
+
+});
+
+
+// ==========================================
+// SIDEBAR DROPDOWNS
+// ==========================================
+
+document.querySelectorAll(".sidebar-dropdown-toggle").forEach(button => {
+
+    button.addEventListener("click", function () {
+
+        const menuId = this.getAttribute("data-menu");
+        const submenu = document.getElementById(menuId);
+
+        if (!submenu) return;
+
+        const shouldOpen = !submenu.classList.contains("show");
+
+        document.querySelectorAll(".sidebar-submenu").forEach(menu => {
+            menu.classList.remove("show");
+        });
+
+        document.querySelectorAll(".sidebar-dropdown-toggle").forEach(toggle => {
+            toggle.classList.remove("open");
+            toggle.setAttribute("aria-expanded", "false");
+        });
+
+        if (shouldOpen) {
+            submenu.classList.add("show");
+            this.classList.add("open");
+            this.setAttribute("aria-expanded", "true");
+        }
+
+    });
+
+});
+
+
+// ==========================================
+// INITIALIZE PAGE
+// ==========================================
+
+if (!token) {
+
+    window.location.href = "login.html";
+
+} else {
+
+    loadCustomers();
+
+}
+
+</script>
+
+<script src="admin-permissions.js"></script>
+
+</body>
+</html>

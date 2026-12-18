@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>More | GREENBRO AGRO</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="customer-dashboard more-page">
+
+    <main class="dashboard-main">
+
+        <header class="dashboard-topbar">
+            <h2>More</h2>
+            <p>Manage your account and other activities.</p>
+        </header>
+
+        <section class="more-page-content">
+
+          <div class="more-menu-list">
+
+    <a href="contributions.html" class="more-menu-item">
+        <span class="more-menu-icon">◉</span>
+        <div>
+            <h3>My Contributions</h3>
+            <p>Manage your foodstuff contributions.</p>
+        </div>
+        <span class="more-menu-arrow">›</span>
+    </a>
+
+    <a href="cart.html" class="more-menu-item">
+        <span class="more-menu-icon">🛒</span>
+        <div>
+            <h3>My Cart</h3>
+            <p>View items you've selected for purchase.</p>
+        </div>
+        <span class="more-menu-arrow">›</span>
+    </a>
+
+    <a href="profile.html" class="more-menu-item">
+        <span class="more-menu-icon">♙</span>
+        <div>
+            <h3>My Profile</h3>
+            <p>View and update your personal information.</p>
+        </div>
+        <span class="more-menu-arrow">›</span>
+    </a>
+
+    <a href="delivery-details.html" class="more-menu-item">
+        <span class="more-menu-icon">⌖</span>
+        <div>
+            <h3>Delivery Details</h3>
+            <p>Manage your delivery address.</p>
+        </div>
+        <span class="more-menu-arrow">›</span>
+    </a>
+
+    <a href="settings.html" class="more-menu-item">
+        <span class="more-menu-icon">⚙</span>
+        <div>
+            <h3>Settings</h3>
+            <p>Manage your account preferences.</p>
+        </div>
+        <span class="more-menu-arrow">›</span>
+    </a>
+
+    <button type="button" id="moreLogoutButton" class="more-menu-item more-logout">
+        <span class="more-menu-icon">⇥</span>
+        <div>
+            <h3>Logout</h3>
+            <p>Sign out of your account.</p>
+        </div>
+        <span class="more-menu-arrow">›</span>
+    </button>
+
+</div>
+
+        </section>
+
+    </main>
+<!-- MOBILE BOTTOM NAVIGATION -->
+<nav class="mobile-dashboard-nav">
+
+    <a href="dashboard.html" class="mobile-nav-link">
+        <span>⌂</span> Home
+    </a>
+
+    <a href="shop.html" class="mobile-nav-link">
+        <span>▤</span> Shop
+    </a>
+
+    <a href="orders.html" class="mobile-nav-link">
+        <span>▣</span> Orders
+    </a>
+
+    <a href="wallet.html" class="mobile-nav-link">
+        <span>▣</span> Wallet
+    </a>
+
+    <a href="more.html" class="mobile-nav-link active">
+        <span>☰</span> More
+    </a>
+
+</nav>
+
+<script>
+    const token = localStorage.getItem("greenbroToken");
+    const savedUser = localStorage.getItem("greenbroUser");
+
+    if (!token || !savedUser) {
+        window.location.href = "login.html";
+    }
+
+    document.getElementById("moreLogoutButton").addEventListener("click", function () {
+
+        localStorage.removeItem("greenbroToken");
+        localStorage.removeItem("greenbroUser");
+
+        window.location.href = "login.html";
+
+    });
+</script>
+
+</body>
+</html>

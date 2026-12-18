@@ -1,0 +1,606 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Management | GREENBRO AGRO</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="admin-dashboard admin-management-page">
+
+
+<!-- ADMIN SIDEBAR -->
+<aside class="dashboard-sidebar">
+
+    <!-- LOGO -->
+    <div class="dashboard-logo">
+        <a href="admin-dashboard.html">
+            <img src="image/logo.png" alt="GREENBRO AGRO Logo">
+        </a>
+    </div>
+
+    <nav class="sidebar-nav">
+
+        <!-- HOME -->
+        <a href="admin-dashboard.html" class="sidebar-link">
+            <span class="sidebar-icon">⌂</span>
+            <span>Home</span>
+        </a>
+
+        <!-- MANAGE SHOP -->
+        <div class="sidebar-menu-group">
+
+            <button type="button"
+                class="sidebar-dropdown-toggle"
+                data-menu="shopSubmenu"
+                aria-expanded="false">
+
+                <span class="sidebar-menu-title">
+                    <span class="sidebar-icon">▤</span>
+                    <span>Manage Shop</span>
+                </span>
+
+                <span class="sidebar-arrow">⌄</span>
+            </button>
+
+            <div class="sidebar-submenu" id="shopSubmenu">
+
+                <a href="admin-products.html" class="sidebar-sublink">
+                    Manage Products
+                </a>
+
+                <a href="admin-orders.html" class="sidebar-sublink">
+                    Manage Orders
+                </a>
+
+            </div>
+        </div>
+
+        <!-- MANAGE CONTRIBUTION -->
+        <div class="sidebar-menu-group">
+
+            <button type="button"
+                class="sidebar-dropdown-toggle"
+                data-menu="contributionSubmenu"
+                aria-expanded="false">
+
+                <span class="sidebar-menu-title">
+                    <span class="sidebar-icon">▣</span>
+                    <span>Manage Contribution</span>
+                </span>
+
+                <span class="sidebar-arrow">⌄</span>
+            </button>
+
+            <div class="sidebar-submenu" id="contributionSubmenu">
+
+                <a href="admin-contribution-packages.html"
+                   class="sidebar-sublink">
+                    Manage Contribution Packages
+                </a>
+
+                <a href="admin-contribution-orders.html"
+                   class="sidebar-sublink">
+                    Manage Contribution Orders
+                </a>
+
+            </div>
+               </div>
+
+        <!-- MANAGE LOCATION REQUESTS -->
+        <a href="admin-location-requests.html"
+           class="sidebar-link">
+
+            <span class="sidebar-icon">⌖</span>
+            <span>Manage Location Requests</span>
+        </a>
+
+        <!-- CUSTOMERS -->
+        <a href="admin-customers.html" class="sidebar-link">
+            <span class="sidebar-icon">♙</span>
+            <span>Customers</span>
+        </a>
+
+        <!-- DELIVERY LOCATIONS -->
+        <a href="admin-delivery-locations.html" class="sidebar-link">
+            <span class="sidebar-icon">⌖</span>
+            <span>Delivery Locations</span>
+        </a>
+
+        <!-- SUPER ADMIN -->
+        <a href="admin-management.html"
+           id="adminManagementLink"
+           class="sidebar-link active">
+
+            <span class="sidebar-icon">♙</span>
+            <span>Admin Management</span>
+        </a>
+
+        <!-- VIEW WEBSITE -->
+        <a href="index.html" class="sidebar-link">
+            <span class="sidebar-icon">↗</span>
+            <span>View Website</span>
+        </a>
+
+    </nav>
+
+    <button type="button" id="logoutButton">Logout</button>
+
+</aside>
+
+    <main class="dashboard-main">
+
+        <header class="dashboard-topbar">
+            <div>
+                <h2>Admin Management</h2>
+                <p>Manage GREENBRO AGRO administrators.</p>
+            </div>
+        </header>
+
+        <section class="dashboard-content">
+
+            <div class="dashboard-section">
+                <h3>Administrator Accounts</h3>
+                <p>View, add, edit, activate, deactivate, and remove administrators.</p>
+
+                <button type="button" id="addAdminBtn">
+                    + Add New Admin
+                </button>
+            </div>
+
+            <div class="dashboard-section">
+                <h3>All Administrators</h3>
+
+                <div id="adminMessage"></div>
+
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Phone</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="adminTableBody">
+                            <tr>
+                                <td colspan="5">Loading administrators...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+
+        </section>
+
+
+<!-- ADD / EDIT ADMIN MODAL -->
+<div class="order-modal-overlay" id="adminModal">
+
+    <div class="order-modal-content">
+
+        <h2 id="adminModalTitle">Add New Administrator</h2>
+
+        <form id="adminForm">
+
+            <label for="adminFullName">Full Name</label>
+            <input type="text" id="adminFullName" required>
+
+            <label for="adminEmail">Email Address</label>
+            <input type="email" id="adminEmail" required>
+
+            <label for="adminPhone">Phone Number</label>
+            <input type="tel" id="adminPhone">
+
+            <div id="adminPasswordGroup">
+                <label for="adminPassword">Password</label>
+                <input type="password" id="adminPassword"
+                    minlength="8" required>
+                <small>Password must contain at least 8 characters.</small>
+            </div>
+
+            <!-- ADMIN ACCESS PERMISSIONS -->
+
+<div class="admin-permissions-section">
+
+    <h3>Admin Access Permissions</h3>
+
+    <p>Select the sections this administrator is allowed to access.</p>
+
+    <label class="admin-permission-option">
+    <input type="checkbox" class="admin-permission-checkbox"
+           value="manageContributionLocationRequests">
+    <span>Manage Location Requests</span>
+</label>
+
+    <label class="admin-permission-option">
+        <input type="checkbox" class="admin-permission-checkbox"
+               value="manageOrders">
+        <span>Manage Orders</span>
+    </label>
+
+    <label class="admin-permission-option">
+        <input type="checkbox" class="admin-permission-checkbox"
+               value="manageContributionPackages">
+        <span>Manage Contribution Packages</span>
+    </label>
+
+    <label class="admin-permission-option">
+        <input type="checkbox" class="admin-permission-checkbox"
+               value="manageContributionOrders">
+        <span>Manage Contribution Orders</span>
+    </label>
+
+    <label class="admin-permission-option">
+        <input type="checkbox" class="admin-permission-checkbox"
+               value="manageCustomers">
+        <span>Customers</span>
+    </label>
+
+    <label class="admin-permission-option">
+        <input type="checkbox" class="admin-permission-checkbox"
+               value="manageDeliveryLocations">
+        <span>Delivery Locations</span>
+    </label>
+
+</div>
+
+            <div id="adminFormMessage"></div>
+
+            <div class="admin-modal-actions">
+                <button type="submit" id="saveAdminBtn">
+                    Save Administrator
+                </button>
+
+                <button type="button" id="closeAdminModal">
+                    Cancel
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+    </main>
+
+
+<script>
+const API_BASE =
+    (window.location.hostname === "localhost" ||
+     window.location.hostname === "127.0.0.1")
+        ? "http://localhost:5000"
+        : "";
+
+const token = localStorage.getItem("greenbroToken");
+const savedUser = localStorage.getItem("greenbroUser");
+
+let currentAdminId = null;
+
+if (!token || !savedUser) {
+    window.location.href = "login.html";
+} else {
+    const currentUser = JSON.parse(savedUser);
+
+    if (currentUser.role !== "superadmin") {
+        window.location.href = "admin-dashboard.html";
+    }
+}
+
+const adminTableBody = document.getElementById("adminTableBody");
+const adminModal = document.getElementById("adminModal");
+const adminForm = document.getElementById("adminForm");
+
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, character => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[character]);
+}
+
+async function adminRequest(url, options = {}) {
+    const response = await fetch(API_BASE + url, {
+        ...options,
+        headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token}`,
+            ...(options.headers || {})
+        }
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+        throw new Error(data.message || "Something went wrong.");
+    }
+
+    return data;
+}
+
+function showAdminMessage(message, isError = false) {
+    const element = document.getElementById("adminMessage");
+    element.textContent = message;
+    element.style.color = isError ? "#b42318" : "#287a3d";
+}
+
+async function loadAdmins() {
+    try {
+        adminTableBody.innerHTML = `
+            <tr><td colspan="5">Loading administrators...</td></tr>
+        `;
+
+        const data = await adminRequest("/api/admin-management");
+
+        if (!data.admins || data.admins.length === 0) {
+            adminTableBody.innerHTML = `
+                <tr><td colspan="5">No administrators found.</td></tr>
+            `;
+            return;
+        }
+
+        adminTableBody.innerHTML = data.admins.map(admin => `
+            <tr>
+                <td>${escapeHTML(admin.fullName)}</td>
+                <td>${escapeHTML(admin.email)}</td>
+                <td>${escapeHTML(admin.phone || "Not provided")}</td>
+                <td>${admin.isActive ? "Active" : "Inactive"}</td>
+                <td>
+                    <button type="button"
+                        data-action="edit"
+                        data-id="${escapeHTML(admin.id)}">
+                        Edit
+                    </button>
+
+                    <button type="button"
+                        data-action="status"
+                        data-id="${escapeHTML(admin.id)}"
+                        data-active="${admin.isActive}">
+                        ${admin.isActive ? "Deactivate" : "Activate"}
+                    </button>
+
+                    <button type="button"
+                        data-action="delete"
+                        data-id="${escapeHTML(admin.id)}">
+                        Delete
+                    </button>
+                </td>
+            </tr>
+        `).join("");
+
+    } catch (error) {
+        adminTableBody.innerHTML = `
+            <tr><td colspan="5">Unable to load administrators.</td></tr>
+        `;
+        showAdminMessage(error.message, true);
+    }
+}
+
+function openAdminModal(admin = null) {
+    currentAdminId = admin ? admin.id : null;
+
+    adminForm.reset();
+
+    // Load saved permissions when editing an admin
+document.querySelectorAll(".admin-permission-checkbox").forEach(checkbox => {
+    checkbox.checked = admin
+        ? (admin.permissions || []).includes(checkbox.value)
+        : false;
+});
+
+    document.getElementById("adminModalTitle").textContent =
+        admin ? "Edit Administrator" : "Add New Administrator";
+
+    document.getElementById("adminFullName").value =
+        admin ? admin.fullName : "";
+
+    document.getElementById("adminEmail").value =
+        admin ? admin.email : "";
+
+    document.getElementById("adminPhone").value =
+        admin ? admin.phone : "";
+
+    const passwordGroup =
+        document.getElementById("adminPasswordGroup");
+
+    const passwordInput =
+        document.getElementById("adminPassword");
+
+    passwordGroup.style.display = admin ? "none" : "block";
+    passwordInput.required = !admin;
+
+    document.getElementById("adminFormMessage").textContent = "";
+
+    adminModal.classList.add("active");
+}
+
+function closeAdminModal() {
+    adminModal.classList.remove("active");
+    currentAdminId = null;
+}
+
+document.getElementById("addAdminBtn").addEventListener("click", () => {
+    openAdminModal();
+});
+
+document.getElementById("closeAdminModal").addEventListener("click", () => {
+    closeAdminModal();
+});
+
+adminForm.addEventListener("submit", async event => {
+    event.preventDefault();
+
+    const message = document.getElementById("adminFormMessage");
+    const saveButton = document.getElementById("saveAdminBtn");
+
+   const adminDetails = {
+    fullName: document.getElementById("adminFullName").value.trim(),
+    email: document.getElementById("adminEmail").value.trim(),
+    phone: document.getElementById("adminPhone").value.trim(),
+
+    permissions: Array.from(
+        document.querySelectorAll(".admin-permission-checkbox:checked")
+    ).map(checkbox => checkbox.value)
+};
+
+    if (!currentAdminId) {
+        adminDetails.password =
+            document.getElementById("adminPassword").value;
+    }
+
+    try {
+        saveButton.disabled = true;
+        saveButton.textContent = "Saving...";
+
+        const url = currentAdminId
+            ? `/api/admin-management/${currentAdminId}`
+            : "/api/admin-management";
+
+        const method = currentAdminId ? "PUT" : "POST";
+
+        const data = await adminRequest(url, {
+            method,
+            body: JSON.stringify(adminDetails)
+        });
+
+        closeAdminModal();
+        showAdminMessage(data.message);
+        await loadAdmins();
+
+    } catch (error) {
+        message.textContent = error.message;
+        message.style.color = "#b42318";
+
+    } finally {
+        saveButton.disabled = false;
+        saveButton.textContent = "Save Administrator";
+    }
+});
+
+adminTableBody.addEventListener("click", async event => {
+    const button = event.target.closest("button[data-action]");
+
+    if (!button) return;
+
+    const adminId = button.dataset.id;
+    const action = button.dataset.action;
+
+    try {
+        if (action === "edit") {
+            const data = await adminRequest("/api/admin-management");
+            const admin = data.admins.find(item => item.id === adminId);
+
+            if (!admin) {
+                throw new Error("Administrator not found.");
+            }
+
+            openAdminModal(admin);
+            return;
+        }
+
+        if (action === "status") {
+            const isCurrentlyActive = button.dataset.active === "true";
+
+            const confirmed = confirm(
+                `Are you sure you want to ${
+                    isCurrentlyActive ? "deactivate" : "activate"
+                } this administrator?`
+            );
+
+            if (!confirmed) return;
+
+            const data = await adminRequest(
+                `/api/admin-management/${adminId}/status`,
+                {
+                    method: "PATCH",
+                    body: JSON.stringify({
+                        isActive: !isCurrentlyActive
+                    })
+                }
+            );
+
+            showAdminMessage(data.message);
+            await loadAdmins();
+        }
+
+        if (action === "delete") {
+            const confirmed = confirm(
+                "Are you sure you want to permanently delete this administrator?"
+            );
+
+            if (!confirmed) return;
+
+            const data = await adminRequest(
+                `/api/admin-management/${adminId}`,
+                { method: "DELETE" }
+            );
+
+            showAdminMessage(data.message);
+            await loadAdmins();
+        }
+
+    } catch (error) {
+        showAdminMessage(error.message, true);
+    }
+});
+
+if (token && savedUser) {
+    loadAdmins();
+}
+document.getElementById("logoutButton").addEventListener("click", () => {
+    localStorage.removeItem("greenbroToken");
+    localStorage.removeItem("greenbroUser");
+
+    window.location.href = "login.html";
+});
+</script>
+
+<script>
+    // ADMIN SIDEBAR DROPDOWN FUNCTIONALITY
+
+    document.querySelectorAll(".sidebar-dropdown-toggle").forEach(button => {
+
+        button.addEventListener("click", function () {
+
+            const menuId = this.getAttribute("data-menu");
+            const submenu = document.getElementById(menuId);
+
+            if (!submenu) return;
+
+            const shouldOpen = !submenu.classList.contains("show");
+
+            // Close all dropdowns
+            document.querySelectorAll(".sidebar-submenu").forEach(menu => {
+                menu.classList.remove("show");
+            });
+
+            document.querySelectorAll(".sidebar-dropdown-toggle").forEach(toggle => {
+                toggle.classList.remove("open");
+                toggle.setAttribute("aria-expanded", "false");
+            });
+
+            // Open selected dropdown
+            if (shouldOpen) {
+                submenu.classList.add("show");
+                this.classList.add("open");
+                this.setAttribute("aria-expanded", "true");
+            }
+
+        });
+
+    });
+</script>
+
+<script src="admin-permissions.js"></script>
+</body>
+</html>

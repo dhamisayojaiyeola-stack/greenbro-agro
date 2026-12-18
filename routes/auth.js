@@ -5,6 +5,8 @@ const jwt = require("jsonwebtoken");
 const crypto = require("crypto");
 const { OAuth2Client } = require("google-auth-library");
 const User = require("../models/User");
+const upload = require("../middleware/upload");
+const cloudinary = require("../config/cloudinary");
 const userAuth = require("../middleware/userAuth");
 
 const googleClient = new OAuth2Client(
@@ -91,6 +93,12 @@ router.get("/google/callback", async (req, res) => {
                 isVerified: true
             });
         }
+
+        if (user.isActive === false) {
+    return res.status(403).send(
+        "Your account has been deactivated. Please contact the Super Admin."
+    );
+}
 
        const token = jwt.sign(
     {
@@ -203,6 +211,12 @@ router.post("/login", async (req, res) => {
             });
         }
 
+        if (user.isActive === false) {
+    return res.status(403).json({
+        message: "Your account has been deactivated. Please contact the Super Admin."
+    });
+}
+
         if (user.authProvider === "google" || !user.password) {
     return res.status(400).json({
         message: "This account uses Google sign-in. Please continue with Google."
@@ -304,6 +318,114 @@ router.put("/profile", userAuth, async (req, res) => {
 
         res.status(500).json({
             message: "Unable to update profile. Please try again."
+        });
+    }
+});
+
+
+// UPLOAD OR CHANGE CUSTOMER PROFILE PICTURE
+router.post(
+    "/profile-picture",
+    userAuth,
+    (req, res, next) => {
+        upload.single("profilePicture")(req, res, (error) => {
+            if (error) {
+                return res.status(400).json({
+                    message: error.message
+                });
+            }
+            next();
+        });
+    },
+    async (req, res) => {
+        let uploadedImage;
+
+        try {
+            if (!req.file) {
+                return res.status(400).json({
+                    message: "Please select a profile picture."
+                });
+            }
+
+            uploadedImage = await new Promise((resolve, reject) => {
+                const stream = cloudinary.uploader.upload_stream(
+                    {
+                        folder: "greenbro-agro/profile-pictures",
+                        resource_type: "image"
+                    },
+                    (error, result) => {
+                        if (error) return reject(error);
+                        resolve(result);
+                    }
+                );
+
+                stream.end(req.file.buffer);
+            });
+
+            const oldPictureId = req.user.profilePicturePublicId;
+
+            const updatedUser = await User.findByIdAndUpdate(
+                req.user._id,
+                {
+                    profilePicture: uploadedImage.secure_url,
+                    profilePicturePublicId: uploadedImage.public_id
+                },
+                { new: true }
+            ).select("-password");
+
+            // Delete the old image after the new one is saved.
+            if (oldPictureId) {
+                await cloudinary.uploader.destroy(oldPictureId).catch(() => {});
+            }
+
+            res.status(200).json({
+                message: "Profile picture uploaded successfully.",
+                user: updatedUser
+            });
+
+        } catch (error) {
+            if (uploadedImage) {
+                await cloudinary.uploader.destroy(uploadedImage.public_id).catch(() => {});
+            }
+
+            console.error("Profile picture upload error:", error.message);
+
+            res.status(500).json({
+                message: "Unable to upload profile picture. Please try again."
+            });
+        }
+    }
+);
+
+
+// REMOVE CUSTOMER PROFILE PICTURE
+router.delete("/profile-picture", userAuth, async (req, res) => {
+    try {
+        const oldPictureId = req.user.profilePicturePublicId;
+
+        const updatedUser = await User.findByIdAndUpdate(
+            req.user._id,
+            {
+                profilePicture: "",
+                profilePicturePublicId: ""
+            },
+            { new: true }
+        ).select("-password");
+
+        if (oldPictureId) {
+            await cloudinary.uploader.destroy(oldPictureId).catch(() => {});
+        }
+
+        res.status(200).json({
+            message: "Profile picture removed successfully.",
+            user: updatedUser
+        });
+
+    } catch (error) {
+        console.error("Profile picture removal error:", error.message);
+
+        res.status(500).json({
+            message: "Unable to remove profile picture. Please try again."
         });
     }
 });

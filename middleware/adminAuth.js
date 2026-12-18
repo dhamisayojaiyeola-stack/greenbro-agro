@@ -24,7 +24,13 @@ async function adminAuth(req, res, next) {
             });
         }
 
-        if (user.role !== "admin") {
+        if (user.isActive === false) {
+            return res.status(403).json({
+                message: "This account has been deactivated."
+            });
+        }
+
+        if (!["admin", "superadmin"].includes(user.role)) {
             return res.status(403).json({
                 message: "Access denied. Admin privileges required."
             });
@@ -34,6 +40,8 @@ async function adminAuth(req, res, next) {
         next();
 
     } catch (error) {
+        console.error("Admin authentication error:", error);
+
         return res.status(401).json({
             message: "Invalid or expired login session."
         });

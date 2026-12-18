@@ -152,6 +152,30 @@
 
     </main>
 
+    <!-- MOBILE NAVIGATION -->
+<nav class="mobile-dashboard-nav">
+
+    <a href="dashboard.html" class="mobile-nav-link">
+        <span>⌂</span> Home
+    </a>
+
+    <a href="shop.html" class="mobile-nav-link">
+        <span>▤</span> Shop
+    </a>
+
+    <a href="orders.html" class="mobile-nav-link">
+        <span>▣</span> Orders
+    </a>
+
+    <a href="wallet.html" class="mobile-nav-link">
+        <span>▣</span> Wallet
+    </a>
+
+    <a href="more.html" class="mobile-nav-link active">
+        <span>☰</span> More
+    </a>
+
+</nav>
 
     <script>
         const token = localStorage.getItem("greenbroToken");
@@ -242,7 +266,7 @@
 
             try {
 
-                const response = await fetch("/api/delivery", {
+               const response = await fetch("http://localhost:5000/api/delivery", {
                     headers: {
                         "Authorization": "Bearer " + token
                     }
@@ -345,7 +369,7 @@ document.getElementById("confirmOrderButton").addEventListener("click", async fu
 
     try {
 
-        const response = await fetch("/api/orders", {
+       const response = await fetch("http://localhost:5000/api/orders", {
             method: "POST",
             headers: {
                 "Content-Type": "application/json",

@@ -1,0 +1,2459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contribution Checkout | GREENBRO AGRO</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .checkout-page {
+            width: 100%;
+            max-width: 1250px;
+            margin: auto;
+            padding: 28px;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            color: #26382b;
+        }
+
+        .checkout-heading {
+            margin-bottom: 25px;
+        }
+
+        .checkout-heading h1 {
+            color: #14532d;
+            font-size: 27px;
+            font-weight: 800;
+            margin: 0 0 8px;
+        }
+
+        .checkout-heading p {
+            color: #77827a;
+            font-size: 13px;
+            line-height: 1.7;
+            margin: 0;
+        }
+
+        .checkout-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 350px;
+            gap: 24px;
+            align-items: start;
+        }
+
+        .checkout-left,
+        .checkout-right {
+            min-width: 0;
+        }
+
+        .checkout-section {
+            background: #fff;
+            border: 1px solid #e8eee9;
+            border-radius: 15px;
+            padding: 24px;
+            margin-bottom: 20px;
+            box-shadow: 0 3px 14px rgba(20,83,45,.045);
+        }
+
+        .checkout-section h2,
+        .summary-card h2 {
+            color: #14532d;
+            font-size: 17px;
+            font-weight: 800;
+            margin: 0 0 18px;
+        }
+
+        .section-description {
+            color: #78837b;
+            font-size: 12px;
+            line-height: 1.7;
+            margin: -8px 0 18px;
+        }
+
+        .package-top {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            margin-bottom: 22px;
+        }
+
+        .checkout-package-image {
+            width: 110px;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 12px;
+            background: #f1f6f2;
+            flex-shrink: 0;
+        }
+
+        .package-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .package-info h3 {
+            color: #174d2a;
+            font-size: 17px;
+            margin: 3px 0 8px;
+            font-weight: 800;
+        }
+
+        .package-info p {
+            color: #78837b;
+            font-size: 12px;
+            line-height: 1.7;
+            margin: 0;
+        }
+
+        .package-duration {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 6px 11px;
+            border-radius: 20px;
+            background: #edf7ef;
+            color: #176333;
+            font-size: 10px;
+            font-weight: 800;
+        }
+
+        .item-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 12px;
+        }
+
+        .item-table th {
+            background: #f5f8f5;
+            color: #657269;
+            text-align: left;
+            font-size: 11px;
+            font-weight: 800;
+            padding: 13px 11px;
+        }
+
+        .item-table td {
+            border-bottom: 1px solid #edf1ed;
+            padding: 13px 11px;
+            font-size: 12px;
+            color: #46534a;
+        }
+
+        .item-name {
+            font-weight: 700;
+            color: #26382b;
+        }
+
+        .package-price-breakdown {
+            margin-top: 20px;
+            padding: 17px;
+            background: #f7faf7;
+            border-radius: 11px;
+        }
+
+        .price-line,
+        .summary-line {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            padding: 9px 0;
+            font-size: 12px;
+            color: #647168;
+        }
+
+        .price-line strong,
+        .summary-line strong {
+            color: #26382b;
+            text-align: right;
+        }
+
+        .price-line.admin-line strong {
+            color: #176333;
+        }
+
+        .price-line.total-line {
+            border-top: 1px solid #dfe8e0;
+            margin-top: 8px;
+            padding-top: 15px;
+            font-size: 14px;
+            font-weight: 800;
+        }
+
+        .price-line.total-line span,
+        .price-line.total-line strong {
+            color: #14532d;
+        }
+
+        .included-note {
+            color: #278044;
+            font-size: 10px;
+            font-weight: 700;
+            margin: 8px 0 0;
+        }
+
+        .checkout-field {
+            margin-bottom: 18px;
+        }
+
+        .checkout-field:last-child {
+            margin-bottom: 0;
+        }
+
+        .checkout-field label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 12px;
+            font-weight: 700;
+            color: #344b39;
+        }
+
+        .checkout-field input,
+        .checkout-field select,
+        .checkout-field textarea {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #dce5dd;
+            border-radius: 9px;
+            box-sizing: border-box;
+            font-family: inherit;
+            font-size: 12px;
+            color: #344b39;
+            background: #fff;
+        }
+
+        .checkout-field input:focus,
+        .checkout-field select:focus,
+        .checkout-field textarea:focus {
+            outline: none;
+            border-color: #238342;
+            box-shadow: 0 0 0 3px rgba(35,131,66,.08);
+        }
+
+        .checkout-field small {
+            display: block;
+            margin-top: 7px;
+            color: #879189;
+            font-size: 10px;
+            line-height: 1.6;
+        }
+
+        #deliveryFeeDisplay,
+        #deliveryPaymentBreakdown {
+            background: #f1f8f2;
+            border: 1px solid #e0eee2;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 14px;
+            color: #174d2a;
+        }
+
+        #deliveryFeeDisplay p,
+        #deliveryPaymentBreakdown p {
+            margin: 7px 0;
+            font-size: 11px;
+            line-height: 1.6;
+        }
+
+        #deliveryPaymentOptions {
+            display: grid;
+            gap: 10px;
+        }
+
+        #deliveryPaymentOptions label {
+            display: flex;
+            align-items: flex-start;
+            gap: 11px;
+            padding: 13px;
+            border: 1px solid #e4ebe5;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 11px;
+            line-height: 1.7;
+            color: #46534a;
+        }
+
+        #deliveryPaymentOptions label:has(input:checked) {
+            border-color: #238342;
+            background: #f2f8f3;
+        }
+
+        #deliveryPaymentOptions input,
+        .agreement-checkbox input {
+            accent-color: #238342;
+            margin-top: 3px;
+            flex-shrink: 0;
+        }
+
+        .agreement-content {
+            background: #f8faf8;
+            border: 1px solid #edf2ed;
+            padding: 18px;
+            border-radius: 10px;
+        }
+
+        .agreement-content h3 {
+            color: #174d2a;
+            font-size: 13px;
+            margin: 0 0 14px;
+        }
+
+        .agreement-content ul {
+            padding-left: 19px;
+            margin: 0;
+        }
+
+        .agreement-content li {
+            margin-bottom: 10px;
+            line-height: 1.7;
+            font-size: 11px;
+            color: #59665d;
+        }
+
+        .agreement-checkbox {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin-top: 18px;
+            padding-top: 16px;
+            border-top: 1px solid #e5ebe6;
+            line-height: 1.7;
+            cursor: pointer;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .summary-card {
+            position: sticky;
+            top: 20px;
+            background: #fff;
+            border: 1px solid #e2ebe3;
+            border-radius: 15px;
+            padding: 22px;
+            box-shadow: 0 4px 18px rgba(20,83,45,.06);
+        }
+
+        .summary-package-name {
+            color: #26382b;
+            font-size: 13px;
+            font-weight: 800;
+            margin-bottom: 5px;
+        }
+
+        .summary-slots {
+            color: #849087;
+            font-size: 10px;
+            margin-bottom: 16px;
+        }
+
+        .summary-line {
+            border-bottom: 1px solid #edf1ed;
+            font-size: 11px;
+        }
+
+        .summary-subheading {
+            color: #14532d;
+            font-size: 10px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: .5px;
+            margin: 18px 0 7px;
+        }
+
+        .monthly-total-box {
+            background: #f0f7f1;
+            border: 1px solid #dcebdd;
+            border-radius: 10px;
+            padding: 13px;
+            margin-top: 14px;
+        }
+
+        .monthly-total-box p {
+            font-size: 10px;
+            color: #647168;
+            margin: 6px 0;
+        }
+
+        .monthly-total-box strong {
+            color: #14532d;
+        }
+
+        .monthly-total-box .monthly-grand {
+            border-top: 1px solid #d5e5d7;
+            padding-top: 11px;
+            margin-top: 11px;
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        .monthly-total-box .monthly-grand strong {
+            font-size: 18px;
+        }
+
+        .summary-grand-total {
+            background: #14532d;
+            color: #fff;
+            border-radius: 11px;
+            padding: 17px;
+            margin-top: 19px;
+        }
+
+        .summary-grand-total span {
+            display: block;
+            font-size: 10px;
+            opacity: .85;
+            margin-bottom: 7px;
+        }
+
+        .summary-grand-total strong {
+            font-size: 22px;
+            font-weight: 800;
+        }
+
+        .summary-note {
+            color: #879189;
+            font-size: 9px;
+            line-height: 1.7;
+            margin-top: 12px;
+        }
+
+        .payment-notice {
+            background: #f7faf7;
+            border: 1px solid #e5eee6;
+            padding: 15px;
+            border-radius: 10px;
+            color: #657269;
+            font-size: 11px;
+            line-height: 1.7;
+        }
+
+        .checkout-pay-button {
+            width: 100%;
+            border: 0;
+            border-radius: 10px;
+            padding: 15px 18px;
+            margin-top: 12px;
+            background: #176333;
+            color: #fff;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: background .2s ease, opacity .2s ease;
+        }
+
+        .checkout-pay-button:hover:not(:disabled) {
+            background: #104b25;
+        }
+
+        .checkout-pay-button:disabled {
+            opacity: .55;
+            cursor: not-allowed;
+        }
+
+        .checkout-payment-status {
+            display: none;
+            margin-top: 13px;
+            padding: 12px;
+            border-radius: 9px;
+            font-size: 11px;
+            line-height: 1.7;
+            overflow-wrap: anywhere;
+        }
+
+        .checkout-payment-status.is-visible {
+            display: block;
+        }
+
+        .checkout-payment-status.is-error {
+            color: #9b2525;
+            background: #fff3f3;
+            border: 1px solid #f0d6d6;
+        }
+
+        .checkout-payment-status.is-success {
+            color: #14532d;
+            background: #eff8f0;
+            border: 1px solid #d8eadb;
+        }
+
+        .checkout-payment-status.is-info {
+            color: #46534a;
+            background: #f4f7f4;
+            border: 1px solid #e2e9e3;
+        }
+
+        .checkout-loading {
+            color: #879189;
+            padding: 12px 0;
+            font-size: 12px;
+        }
+
+        .checkout-error {
+            color: #a12626;
+            background: #fff5f5;
+            border: 1px solid #f2dada;
+            padding: 13px;
+            border-radius: 9px;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 950px) {
+            .checkout-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .summary-card {
+                position: static;
+            }
+        }
+
+        @media (max-width: 650px) {
+            .checkout-page {
+                padding: 15px;
+            }
+
+            .checkout-heading h1 {
+                font-size: 22px;
+            }
+
+            .checkout-section {
+                padding: 17px;
+                margin-bottom: 15px;
+            }
+
+            .package-top {
+                gap: 11px;
+            }
+
+            .checkout-package-image {
+                width: 82px;
+                height: 82px;
+            }
+
+            .package-info h3 {
+                font-size: 14px;
+            }
+
+            .item-table th,
+            .item-table td {
+                padding: 10px 7px;
+                font-size: 10px;
+            }
+
+            .summary-card {
+                padding: 18px;
+            }
+
+            .checkout-layout {
+                display: flex;
+                flex-direction: column;
+                gap: 0;
+            }
+
+            .checkout-left {
+                display: contents;
+            }
+
+            .checkout-right {
+                order: 1;
+                width: 100%;
+                margin-bottom: 15px;
+            }
+
+            #paymentMethodSection {
+                order: 2;
+                width: 100%;
+                box-sizing: border-box;
+            }
+        }
+    </style>
+</head>
+
+<body class="customer-dashboard">
+
+    <aside class="dashboard-sidebar">
+
+        <div class="dashboard-logo">
+            <a href="dashboard.html">
+                <img src="image/logo.png" alt="GREENBRO AGRO">
+            </a>
+        </div>
+
+        <div class="sidebar-menu">
+
+            <p class="menu-heading">MAIN MENU</p>
+
+            <a href="dashboard.html" class="sidebar-link">
+                <span>⌂</span> Home
+            </a>
+
+            <a href="shop.html" class="sidebar-link">
+                <span>▤</span> Shop
+            </a>
+
+            <a href="orders.html" class="sidebar-link">
+                <span>▣</span> My Orders
+            </a>
+
+            <a href="contributions.html" class="sidebar-link active">
+                <span>◉</span> My Contributions
+            </a>
+
+            <a href="wallet.html" class="sidebar-link">
+                <span>▣</span> My Wallet
+            </a>
+
+            <p class="menu-heading account-heading">ACCOUNT</p>
+
+            <a href="profile.html" class="sidebar-link">
+                <span>♙</span> My Profile
+            </a>
+
+            <a href="delivery-details.html" class="sidebar-link">
+                <span>⌖</span> Delivery Details
+            </a>
+
+            <a href="settings.html" class="sidebar-link">
+                <span>⚙</span> Settings
+            </a>
+
+        </div>
+
+        <button class="sidebar-logout" id="logoutButton">
+            ⇥ Logout
+        </button>
+
+    </aside>
+
+
+    <main class="dashboard-main">
+
+        <header class="dashboard-topbar">
+
+            <button
+                type="button"
+                id="sidebarToggle"
+                class="sidebar-toggle"
+                aria-label="Open navigation menu"
+                aria-expanded="true"
+            >☰</button>
+
+            <div>
+                <h2>Contribution Checkout</h2>
+                <p>Complete your contribution subscription.</p>
+            </div>
+
+            <div class="dashboard-user" id="customerName">
+                Customer
+            </div>
+
+        </header>
+
+
+        <div class="checkout-page">
+
+            <div class="checkout-heading">
+                <h1>Complete Your Subscription</h1>
+                <p>
+                    Review your package, confirm your delivery details
+                    and read the contribution agreement.
+                </p>
+            </div>
+
+
+            <div class="checkout-layout">
+
+                <div class="checkout-left">
+
+                    <!-- SELECTED PACKAGE -->
+
+                    <section class="checkout-section">
+
+                        <h2>1. Selected Contribution Package</h2>
+
+                        <div id="packageDetails">
+                            <p class="checkout-loading">
+                                Loading selected package...
+                            </p>
+                        </div>
+
+                    </section>
+
+
+                    <!-- DELIVERY DETAILS -->
+
+                    <section class="checkout-section">
+
+                        <h2>2. Delivery Details</h2>
+
+                        <div class="checkout-field">
+
+                            <label for="deliveryLocation">
+                                Delivery Area
+                            </label>
+
+                            <select id="deliveryLocation" required>
+                                <option value="">
+                                    Loading delivery areas...
+                                </option>
+                            </select>
+
+                        </div>
+
+
+                        <div class="checkout-field">
+
+                            <label for="deliveryAddress">
+                                Full Delivery Address
+                            </label>
+
+                            <textarea
+                                id="deliveryAddress"
+                                rows="3"
+                                placeholder="Enter your complete delivery address"
+                                required
+                            ></textarea>
+
+                        </div>
+
+
+                        <div class="checkout-field">
+
+                            <label for="recipientName">Recipient's Full Name</label>
+
+                            <input
+                                type="text"
+                                id="recipientName"
+                                placeholder="Enter recipient's full name"
+                                maxlength="120"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="checkout-field">
+
+                            <label for="recipientPhone">Recipient's Phone Number</label>
+
+                            <input
+                                type="tel"
+                                id="recipientPhone"
+                                placeholder="Enter recipient's phone number"
+                                maxlength="30"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="checkout-field">
+
+                            <label for="deliveryLandmark">Landmark (Optional)</label>
+
+                            <input
+                                type="text"
+                                id="deliveryLandmark"
+                                placeholder="E.g. Near a school, church or bus stop"
+                                maxlength="200"
+                            >
+
+                        </div>
+
+
+                        <div class="checkout-field">
+
+                            <label for="slotCount">
+                                Number of Slots
+                            </label>
+
+                            <input
+                                type="number"
+                                id="slotCount"
+                                min="1"
+                                step="1"
+                                value="1"
+                                required
+                            >
+
+                            <small>
+                                Each slot represents one complete contribution package.
+                            </small>
+
+                        </div>
+
+
+                        <div id="deliveryFeeDisplay">
+                            Select a delivery area to view its delivery fee.
+                        </div>
+
+                    </section>
+
+
+                    <!-- DELIVERY PAYMENT ARRANGEMENT -->
+
+                    <section class="checkout-section">
+
+                        <h2>3. Delivery Fee Arrangement</h2>
+
+                        <p class="section-description">
+                            Choose how you would like to pay your delivery fee.
+                            This fee is separate from your foodstuff contribution.
+                        </p>
+
+                        <div id="deliveryPaymentOptions">
+
+                            <label>
+                                <input
+                                    type="radio"
+                                    name="deliveryPaymentPlan"
+                                    value="full"
+                                    checked
+                                >
+                                <span>
+                                    <strong>Full payment</strong><br>
+                                    Pay the entire delivery fee at once.
+                                </span>
+                            </label>
+
+                            <label>
+                                <input
+                                    type="radio"
+                                    name="deliveryPaymentPlan"
+                                    value="twice"
+                                >
+                                <span>
+                                    <strong>Two instalments</strong><br>
+                                    Split the delivery fee into two payments.
+                                </span>
+                            </label>
+
+                            <label>
+                                <input
+                                    type="radio"
+                                    name="deliveryPaymentPlan"
+                                    value="monthly"
+                                >
+                                <span>
+                                    <strong>Monthly arrangement</strong><br>
+                                    Spread the delivery fee across your contribution months.
+                                </span>
+                            </label>
+
+                            <label>
+                                <input
+                                    type="radio"
+                                    name="deliveryPaymentPlan"
+                                    value="end"
+                                >
+                                <span>
+                                    <strong>End-of-cycle payment</strong><br>
+                                    Pay the delivery fee at the end of the cycle.
+                                </span>
+                            </label>
+
+                        </div>
+
+                        <div id="deliveryPaymentBreakdown"></div>
+
+                    </section>
+
+
+                    <!-- CONTRIBUTION AGREEMENT -->
+
+                    <section class="checkout-section">
+
+                        <h2>4. Contribution Agreement</h2>
+
+                        <p class="section-description">
+                            Please read and understand the GREENBRO AGRO
+                            Contribution Agreement before proceeding.
+                        </p>
+
+                        <div class="agreement-content">
+
+                            <h3>Important Terms and Conditions</h3>
+
+                            <ul>
+
+                                <li>
+                                    Your monthly contribution is due on the
+                                    last calendar day of each month.
+                                </li>
+
+                                <li>
+                                    You have a seven-day grace period,
+                                    from the 1st to the 7th of the following month.
+                                </li>
+
+                                <li>
+                                    From the 8th, a one-time default charge
+                                    of ₦1,000 per slot applies to each missed month.
+                                </li>
+
+                                <li>
+                                    Cancellation is allowed while your
+                                    contribution cycle is active.
+                                </li>
+
+                                <li>
+                                    Refunds are processed at the end of the cycle,
+                                    subject to the agreed cancellation fee,
+                                    outstanding defaults and actual payment
+                                    or refund processing costs.
+                                </li>
+
+                                <li>
+                                    The cancellation fee is 5% of the amount
+                                    successfully paid.
+                                </li>
+
+                                <li>
+                                    Delivery fees are separate from foodstuff
+                                    contributions and follow the payment
+                                    arrangement you select.
+                                </li>
+
+                                <li>
+                                    Your selected package price is fixed once
+                                    your subscription is successfully confirmed.
+                                </li>
+
+                            </ul>
+
+
+                            <label class="agreement-checkbox">
+
+                                <input
+                                    type="checkbox"
+                                    id="agreementAccepted"
+                                    required
+                                >
+
+                                <span>
+                                    I have read, understood and agree to the
+                                    GREENBRO AGRO Contribution Agreement,
+                                    including its payment, default charge,
+                                    cancellation, refund and delivery terms.
+                                </span>
+
+                            </label>
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- PAYMENT METHOD -->
+
+                    <section
+                        class="checkout-section"
+                        id="paymentMethodSection"
+                    >
+
+                        <h2>5. Payment Method</h2>
+
+                        <div id="paymentMethods" class="payment-notice">
+                            <p>
+                                You will be redirected to Flutterwave's secure
+                                checkout page to complete your first payment.
+                            </p>
+
+                            <button
+                                type="button"
+                                id="payNowButton"
+                                class="checkout-pay-button"
+                                disabled
+                            >
+                                Continue to Secure Payment
+                            </button>
+
+                            <div
+                                id="paymentStatus"
+                                class="checkout-payment-status"
+                                role="status"
+                                aria-live="polite"
+                            ></div>
+                        </div>
+
+                    </section>
+
+                </div>
+
+
+                <!-- ORDER SUMMARY -->
+
+                <div class="checkout-right">
+
+                    <div class="summary-card">
+
+                        <h2>Order Summary</h2>
+
+                        <div id="checkoutSummary">
+                            <p class="checkout-loading">
+                                Loading order summary...
+                            </p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <!-- MOBILE NAVIGATION -->
+
+    <nav class="mobile-dashboard-nav">
+
+        <a href="dashboard.html" class="mobile-nav-link">
+            <span>⌂</span> Home
+        </a>
+
+        <a href="shop.html" class="mobile-nav-link">
+            <span>▤</span> Shop
+        </a>
+
+        <a href="orders.html" class="mobile-nav-link">
+            <span>▣</span> Orders
+        </a>
+
+        <a href="wallet.html" class="mobile-nav-link">
+            <span>▣</span> Wallet
+        </a>
+
+        <a href="more.html" class="mobile-nav-link active">
+            <span>☰</span> More
+        </a>
+
+    </nav>
+
+
+    <script>
+    (function () {
+
+        "use strict";
+
+        // ==========================================
+        // API CONFIGURATION
+        // ==========================================
+
+        const API_BASE =
+            window.location.hostname === "localhost" ||
+            window.location.hostname === "127.0.0.1"
+                ? "http://localhost:5000"
+                : "https://greenbro-agro.onrender.com";
+
+
+        // ==========================================
+        // LOGIN CHECK
+        // ==========================================
+
+        const token = localStorage.getItem("greenbroToken");
+
+        let user = null;
+
+        try {
+            user = JSON.parse(
+                localStorage.getItem("greenbroUser")
+            );
+        } catch (error) {
+            user = null;
+        }
+
+        if (!token || !user) {
+            alert("Please log in to continue.");
+            window.location.href = "login.html";
+            return;
+        }
+
+        document.getElementById("customerName").textContent =
+            user.fullName
+                ? user.fullName.split(" ")[0]
+                : "Customer";
+
+
+        // ==========================================
+        // SIDEBAR
+        // ==========================================
+
+        const sidebarToggle =
+            document.getElementById("sidebarToggle");
+
+        const dashboardSidebar =
+            document.querySelector(".dashboard-sidebar");
+
+        if (window.innerWidth <= 650) {
+            dashboardSidebar.classList.add("sidebar-collapsed");
+            document.body.classList.add("sidebar-closed");
+
+            sidebarToggle.setAttribute("aria-expanded", "false");
+        }
+
+        sidebarToggle.addEventListener("click", function () {
+
+            dashboardSidebar.classList.toggle("sidebar-collapsed");
+            document.body.classList.toggle("sidebar-closed");
+
+            const isOpen =
+                !dashboardSidebar.classList.contains("sidebar-collapsed");
+
+            sidebarToggle.setAttribute("aria-expanded", String(isOpen));
+
+            sidebarToggle.setAttribute(
+                "aria-label",
+                isOpen
+                    ? "Close navigation menu"
+                    : "Open navigation menu"
+            );
+
+        });
+
+
+        // ==========================================
+        // LOGOUT
+        // ==========================================
+
+        document.getElementById("logoutButton")
+            .addEventListener("click", function () {
+
+                localStorage.removeItem("greenbroToken");
+                localStorage.removeItem("greenbroUser");
+
+                window.location.href = "login.html";
+
+            });
+
+
+        // ==========================================
+        // PACKAGE ID
+        // ==========================================
+
+        const urlParams =
+            new URLSearchParams(window.location.search);
+
+        const packageId = urlParams.get("packageId");
+
+        if (!packageId) {
+            alert("No contribution package was selected.");
+            window.location.href = "contributions.html";
+            return;
+        }
+
+
+        // ==========================================
+        // GLOBAL VARIABLES
+        // ==========================================
+
+        let selectedPackage = null;
+        let deliveryLocations = [];
+        let selectedDeliveryLocation = null;
+
+
+        // ==========================================
+        // FORMAT MONEY
+        // ==========================================
+
+        function formatMoney(amount) {
+
+            const value = Number(amount);
+
+            return "₦" + (
+                Number.isFinite(value) ? value : 0
+            ).toLocaleString("en-NG");
+
+        }
+
+
+        // ==========================================
+        // ESCAPE HTML
+        // ==========================================
+
+        function escapeHTML(value) {
+
+            return String(value ?? "").replace(
+                /[&<>"']/g,
+                function (char) {
+
+                    return {
+                        "&": "&amp;",
+                        "<": "&lt;",
+                        ">": "&gt;",
+                        '"': "&quot;",
+                        "'": "&#039;"
+                    }[char];
+
+                }
+            );
+
+        }
+
+
+        // ==========================================
+        // GET PACKAGE FIGURES
+        // ==========================================
+
+        function getPackageFigures(pkg) {
+
+            const items = Array.isArray(pkg.items)
+                ? pkg.items
+                : [];
+
+            /*
+                New contribution items are manually entered.
+
+                We do not calculate package prices from individual
+                item subtotals because individual item prices are
+                not part of the new contribution package design.
+            */
+
+            const foodItemsTotal = Number(
+                pkg.foodItemsTotal ?? 0
+            );
+
+            const adminCost = Number(
+                pkg.adminCost ?? 0
+            );
+
+            /*
+                totalPrice already includes adminCost.
+                Do not add adminCost to it again.
+            */
+
+            const packageTotal = Number(
+                pkg.totalPrice ??
+                (foodItemsTotal + adminCost)
+            );
+
+            const duration = Number(
+                pkg.contributionDuration || 0
+            );
+
+            const monthlyContribution = Number(
+                pkg.monthlyContribution ||
+                (
+                    duration > 0
+                        ? Math.ceil(packageTotal / duration)
+                        : 0
+                )
+            );
+
+            return {
+                foodItemsTotal,
+                adminCost,
+                packageTotal,
+                duration,
+                monthlyContribution
+            };
+
+        }
+
+
+        // ==========================================
+        // LOAD SELECTED PACKAGE
+        // ==========================================
+
+        async function loadSelectedPackage() {
+
+            const packageDetails =
+                document.getElementById("packageDetails");
+
+            try {
+
+                const response = await fetch(
+                    `${API_BASE}/api/contribution-packages`
+                );
+
+                if (!response.ok) {
+                    throw new Error(
+                        "Unable to load contribution packages."
+                    );
+                }
+
+                const data = await response.json();
+
+                const packages = Array.isArray(data)
+                    ? data
+                    : Array.isArray(data.packages)
+                        ? data.packages
+                        : [];
+
+                selectedPackage = packages.find(
+                    pkg =>
+                        String(pkg._id) === String(packageId)
+                );
+
+                if (!selectedPackage) {
+                    throw new Error(
+                        "Selected package could not be found. It may no longer be available."
+                    );
+                }
+
+                /*
+                    Package status alone determines availability.
+                    Start and closing dates do not control access.
+                */
+
+                if (
+                    String(selectedPackage.status || "").toLowerCase()
+                    !== "active"
+                ) {
+
+                    alert(
+                        "This package is no longer available for subscription."
+                    );
+
+                    window.location.href = "contributions.html";
+                    return;
+
+                }
+
+                const figures =
+                    getPackageFigures(selectedPackage);
+
+
+                // PACKAGE IMAGE
+
+                const rawImage =
+                    selectedPackage.imageUrl ||
+                    selectedPackage.image ||
+                    "";
+
+                const imageURL =
+                    typeof rawImage === "string" &&
+                    /^https?:\/\//i.test(rawImage)
+                        ? rawImage
+                        : "";
+
+                const imageHTML = imageURL
+                    ? `
+                        <img
+                            src="${escapeHTML(imageURL)}"
+                            alt="${escapeHTML(selectedPackage.name || "Contribution package")}"
+                            class="checkout-package-image"
+                        >
+                    `
+                    : "";
+
+
+                // FOOD ITEMS
+
+                const items = Array.isArray(selectedPackage.items)
+                    ? selectedPackage.items
+                    : [];
+
+                const itemsHTML = items.map(function (item) {
+
+                    /*
+                        New manual food item fields:
+                        itemName
+                        quantity
+                        unit
+
+                        No product lookup.
+                        No individual item price.
+                    */
+
+                    const itemName =
+                        item.itemName ||
+                        item.productName ||
+                        "Food item";
+
+                    const quantity =
+                        Number(item.quantity || 0);
+
+                    const unit =
+                        item.unit || "";
+
+                    const quantityDisplay =
+                        `${quantity} ${unit}`.trim();
+
+                    return `
+                        <tr>
+                            <td>
+                                <span class="item-name">
+                                    ${escapeHTML(itemName)}
+                                </span>
+                            </td>
+
+                            <td>
+                                ${escapeHTML(quantityDisplay)}
+                            </td>
+                        </tr>
+                    `;
+
+                }).join("");
+
+
+                // DISPLAY PACKAGE
+
+                packageDetails.innerHTML = `
+
+                    <div class="package-top">
+
+                        ${imageHTML}
+
+                        <div class="package-info">
+
+                            <h3>
+                                ${escapeHTML(selectedPackage.name || "Contribution Package")}
+                            </h3>
+
+                            <p>
+                                ${escapeHTML(
+                                    selectedPackage.description ||
+                                    "Your selected GREENBRO AGRO contribution package."
+                                )}
+                            </p>
+
+                            <span class="package-duration">
+                                ${figures.duration} MONTHS
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <h3 style="font-size:14px;color:#174d2a;margin:20px 0 5px;">
+                        Food Items Included
+                    </h3>
+
+
+                    <div style="overflow-x:auto;">
+
+                        <table class="item-table">
+
+                            <thead>
+                                <tr>
+                                    <th>Food Item</th>
+                                    <th>Quantity / Unit</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+
+                                ${
+                                    itemsHTML ||
+                                    `
+                                        <tr>
+                                            <td colspan="2">
+                                                No food items have been added to this package.
+                                            </td>
+                                        </tr>
+                                    `
+                                }
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+
+                    <div class="package-price-breakdown">
+
+                        <div class="price-line">
+                            <span>Food Items Total</span>
+                            <strong>
+                                ${formatMoney(figures.foodItemsTotal)}
+                            </strong>
+                        </div>
+
+                        <div class="price-line admin-line">
+                            <span>Admin Charge</span>
+                            <strong>
+                                ${formatMoney(figures.adminCost)}
+                            </strong>
+                        </div>
+
+                        <div class="price-line total-line">
+                            <span>Package Total</span>
+                            <strong>
+                                ${formatMoney(figures.packageTotal)}
+                            </strong>
+                        </div>
+
+                        <p class="included-note">
+                            ✓ Admin charge is already included in the package total.
+                        </p>
+
+                    </div>
+
+                `;
+
+
+                updateCheckoutSummary();
+                calculateDeliveryFee();
+
+            } catch (error) {
+
+                console.error(
+                    "Load selected package error:",
+                    error
+                );
+
+                packageDetails.innerHTML = `
+                    <div class="checkout-error">
+                        ${escapeHTML(
+                            error.message ||
+                            "Unable to load package details."
+                        )}
+                    </div>
+                `;
+
+            }
+
+        }
+
+
+        // ==========================================
+        // LOAD DELIVERY LOCATIONS
+        // ==========================================
+
+        async function loadDeliveryLocations() {
+
+            const locationSelect =
+                document.getElementById("deliveryLocation");
+
+            try {
+
+                const response = await fetch(
+                    `${API_BASE}/api/delivery-locations`
+                );
+
+                if (!response.ok) {
+                    throw new Error(
+                        "Unable to load delivery areas."
+                    );
+                }
+
+                const data = await response.json();
+
+                deliveryLocations = Array.isArray(data)
+                    ? data
+                    : Array.isArray(data.locations)
+                        ? data.locations
+                        : [];
+
+                locationSelect.innerHTML = `
+                    <option value="">
+                        Select your delivery area
+                    </option>
+                `;
+
+                deliveryLocations.forEach(function (location) {
+
+                    const option =
+                        document.createElement("option");
+
+                    option.value = location._id;
+
+                    option.textContent =
+                        location.areaName || "Delivery Area";
+
+                    locationSelect.appendChild(option);
+
+                });
+
+                if (deliveryLocations.length === 0) {
+
+                    locationSelect.innerHTML = `
+                        <option value="">
+                            No delivery areas available
+                        </option>
+                    `;
+
+                }
+
+            } catch (error) {
+
+                console.error(
+                    "Delivery locations error:",
+                    error
+                );
+
+                locationSelect.innerHTML = `
+                    <option value="">
+                        Unable to load delivery areas
+                    </option>
+                `;
+
+            }
+
+        }
+
+
+        // ==========================================
+        // DELIVERY PAYMENT FIGURES
+        // ==========================================
+
+        function getDeliveryPaymentFigures(
+            totalDeliveryFee,
+            duration,
+            monthlyContribution
+        ) {
+
+            const monthlyDelivery =
+                duration > 0
+                    ? Math.floor(totalDeliveryFee / duration)
+                    : 0;
+
+            const deliveryRemainder =
+                duration > 0
+                    ? totalDeliveryFee % duration
+                    : 0;
+
+            const regularMonthlyTotal =
+                monthlyContribution + monthlyDelivery;
+
+            const finalMonthDelivery =
+                monthlyDelivery + deliveryRemainder;
+
+            const finalMonthTotal =
+                monthlyContribution + finalMonthDelivery;
+
+            return {
+                monthlyDelivery,
+                deliveryRemainder,
+                regularMonthlyTotal,
+                finalMonthDelivery,
+                finalMonthTotal
+            };
+
+        }
+
+
+        // ==========================================
+        // CALCULATE DELIVERY FEE
+        // ==========================================
+
+        function calculateDeliveryFee() {
+
+            const locationId =
+                document.getElementById("deliveryLocation").value;
+
+            const slots =
+                Number(document.getElementById("slotCount").value);
+
+            const feeDisplay =
+                document.getElementById("deliveryFeeDisplay");
+
+            const breakdown =
+                document.getElementById("deliveryPaymentBreakdown");
+
+
+            selectedDeliveryLocation = deliveryLocations.find(
+                location =>
+                    String(location._id) === String(locationId)
+            ) || null;
+
+
+            if (!selectedDeliveryLocation) {
+
+                feeDisplay.textContent =
+                    "Select a delivery area to view its delivery fee.";
+
+                breakdown.innerHTML = "";
+
+                updateCheckoutSummary();
+
+                return;
+
+            }
+
+
+            if (!Number.isInteger(slots) || slots < 1) {
+
+                feeDisplay.textContent =
+                    "Please enter a valid number of slots.";
+
+                breakdown.innerHTML = "";
+
+                updateCheckoutSummary();
+
+                return;
+
+            }
+
+
+            const feePerSlot =
+                Number(selectedDeliveryLocation.deliveryFee || 0);
+
+            const totalDeliveryFee =
+                feePerSlot * slots;
+
+
+            feeDisplay.innerHTML = `
+
+                <p>
+                    <strong>Delivery Area:</strong>
+                    ${escapeHTML(selectedDeliveryLocation.areaName)}
+                </p>
+
+                <p>
+                    <strong>Delivery Fee Per Slot:</strong>
+                    ${formatMoney(feePerSlot)}
+                </p>
+
+                <p>
+                    <strong>Number of Slots:</strong>
+                    ${slots}
+                </p>
+
+                <p>
+                    <strong>Total Delivery Fee:</strong>
+                    ${formatMoney(totalDeliveryFee)}
+                </p>
+
+            `;
+
+
+            const selectedPlan = document.querySelector(
+                'input[name="deliveryPaymentPlan"]:checked'
+            )?.value || "full";
+
+
+            let breakdownHTML = "";
+
+
+            // FULL PAYMENT
+
+            if (selectedPlan === "full") {
+
+                breakdownHTML = `
+
+                    <p>
+                        <strong>Arrangement:</strong>
+                        Full payment
+                    </p>
+
+                    <p>
+                        <strong>Delivery Fee:</strong>
+                        ${formatMoney(totalDeliveryFee)}
+                    </p>
+
+                    <p>
+                        <strong>Delivery Payment Due:</strong>
+                        ${formatMoney(totalDeliveryFee)}
+                    </p>
+
+                `;
+
+            }
+
+
+            // TWO INSTALMENTS
+
+            else if (selectedPlan === "twice") {
+
+                const firstPayment =
+                    Math.ceil(totalDeliveryFee / 2);
+
+                const secondPayment =
+                    totalDeliveryFee - firstPayment;
+
+                breakdownHTML = `
+
+                    <p>
+                        <strong>Arrangement:</strong>
+                        Two instalments
+                    </p>
+
+                    <p>
+                        <strong>First Instalment:</strong>
+                        ${formatMoney(firstPayment)}
+                    </p>
+
+                    <p>
+                        <strong>Second Instalment:</strong>
+                        ${formatMoney(secondPayment)}
+                    </p>
+
+                    <p>
+                        <strong>Total Delivery Fee:</strong>
+                        ${formatMoney(totalDeliveryFee)}
+                    </p>
+
+                `;
+
+            }
+
+
+            // MONTHLY PAYMENT
+
+            else if (selectedPlan === "monthly") {
+
+                const figures = selectedPackage
+                    ? getPackageFigures(selectedPackage)
+                    : null;
+
+                const duration =
+                    figures ? figures.duration : 0;
+
+                const monthlyContribution = figures
+                    ? figures.monthlyContribution * slots
+                    : 0;
+
+
+                if (
+                    Number.isInteger(duration) &&
+                    duration > 0
+                ) {
+
+                    const monthlyFigures =
+                        getDeliveryPaymentFigures(
+                            totalDeliveryFee,
+                            duration,
+                            monthlyContribution
+                        );
+
+                    breakdownHTML = `
+
+                        <p>
+                            <strong>Arrangement:</strong>
+                            Monthly payment across ${duration} months
+                        </p>
+
+                        <p>
+                            <strong>Monthly Foodstuff Contribution:</strong>
+                            ${formatMoney(monthlyContribution)}
+                        </p>
+
+                        <p>
+                            <strong>Monthly Delivery Allocation:</strong>
+                            ${formatMoney(monthlyFigures.monthlyDelivery)}
+                        </p>
+
+                        <p>
+                            <strong>Regular Monthly Payment:</strong>
+                            ${formatMoney(monthlyFigures.regularMonthlyTotal)}
+                        </p>
+
+                        <hr>
+
+                        <p>
+                            <strong>Final Month Delivery Allocation:</strong>
+                            ${formatMoney(monthlyFigures.finalMonthDelivery)}
+                        </p>
+
+                        <p>
+                            <strong>Final Month Total Payment:</strong>
+                            ${formatMoney(monthlyFigures.finalMonthTotal)}
+                        </p>
+
+                        <p>
+                            <strong>Total Delivery Fee:</strong>
+                            ${formatMoney(totalDeliveryFee)}
+                        </p>
+
+                    `;
+
+                } else {
+
+                    breakdownHTML = `
+                        <p>
+                            Package duration is unavailable.
+                            Please check the selected package.
+                        </p>
+                    `;
+
+                }
+
+            }
+
+
+            // END-OF-CYCLE PAYMENT
+
+            else if (selectedPlan === "end") {
+
+                breakdownHTML = `
+
+                    <p>
+                        <strong>Arrangement:</strong>
+                        Payment at the end of the cycle
+                    </p>
+
+                    <p>
+                        <strong>Due Now:</strong>
+                        ${formatMoney(0)}
+                    </p>
+
+                    <p>
+                        <strong>Due at Cycle End:</strong>
+                        ${formatMoney(totalDeliveryFee)}
+                    </p>
+
+                `;
+
+            }
+
+
+            breakdown.innerHTML = breakdownHTML;
+
+            updateCheckoutSummary();
+
+        }
+
+
+        // ==========================================
+        // UPDATE ORDER SUMMARY
+        // ==========================================
+
+        function updateCheckoutSummary() {
+
+            const summary =
+                document.getElementById("checkoutSummary");
+
+            const slots =
+                Number(document.getElementById("slotCount").value);
+
+
+            if (!selectedPackage) {
+
+                summary.innerHTML = `
+                    <p class="checkout-loading">
+                        Loading selected package...
+                    </p>
+                `;
+
+                return;
+
+            }
+
+
+            if (!Number.isInteger(slots) || slots < 1) {
+
+                summary.innerHTML = `
+                    <p class="checkout-error">
+                        Please enter a valid number of slots.
+                    </p>
+                `;
+
+                return;
+
+            }
+
+
+            const figures =
+                getPackageFigures(selectedPackage);
+
+
+            const foodTotal =
+                figures.foodItemsTotal * slots;
+
+            const adminTotal =
+                figures.adminCost * slots;
+
+            /*
+                Package total already includes admin charge.
+                Do not add adminTotal to packageTotal again.
+            */
+
+            const packageTotal =
+                figures.packageTotal * slots;
+
+            const monthlyContribution =
+                figures.monthlyContribution * slots;
+
+            const deliveryFee = selectedDeliveryLocation
+                ? Number(selectedDeliveryLocation.deliveryFee || 0) * slots
+                : 0;
+
+            const combinedTotal =
+                packageTotal + deliveryFee;
+
+
+            const paymentPlan = document.querySelector(
+                'input[name="deliveryPaymentPlan"]:checked'
+            )?.value || "full";
+
+
+            const planNames = {
+                full: "Full payment",
+                twice: "Two instalments",
+                monthly: "Monthly arrangement",
+                end: "Payment at cycle end"
+            };
+
+
+            let monthlyPaymentHTML = "";
+
+
+            if (
+                paymentPlan === "monthly" &&
+                figures.duration > 0
+            ) {
+
+                const monthlyFigures =
+                    getDeliveryPaymentFigures(
+                        deliveryFee,
+                        figures.duration,
+                        monthlyContribution
+                    );
+
+                monthlyPaymentHTML = `
+
+                    <div class="summary-subheading">
+                        Monthly Payment Breakdown
+                    </div>
+
+                    <div class="summary-line">
+                        <span>Monthly Foodstuff Contribution</span>
+                        <strong>
+                            ${formatMoney(monthlyContribution)}
+                        </strong>
+                    </div>
+
+                    <div class="summary-line">
+                        <span>Monthly Delivery Allocation</span>
+                        <strong>
+                            ${formatMoney(monthlyFigures.monthlyDelivery)}
+                        </strong>
+                    </div>
+
+                    <div class="monthly-total-box">
+
+                        <p>YOUR REGULAR MONTHLY PAYMENT</p>
+
+                        <p class="monthly-grand">
+                            <strong>
+                                ${formatMoney(monthlyFigures.regularMonthlyTotal)}
+                            </strong>
+                        </p>
+
+                        <p>
+                            Final month payment:
+                            <strong>
+                                ${formatMoney(monthlyFigures.finalMonthTotal)}
+                            </strong>
+                        </p>
+
+                        <p>
+                            Final month delivery allocation:
+                            <strong>
+                                ${formatMoney(monthlyFigures.finalMonthDelivery)}
+                            </strong>
+                        </p>
+
+                    </div>
+
+                `;
+
+            }
+
+
+            summary.innerHTML = `
+
+                <div class="summary-package-name">
+                    ${escapeHTML(selectedPackage.name)}
+                </div>
+
+                <div class="summary-slots">
+                    ${slots} ${slots === 1 ? "slot" : "slots"} selected
+                </div>
+
+
+                <div class="summary-subheading">
+                    Package Breakdown
+                </div>
+
+                <div class="summary-line">
+                    <span>Food Items</span>
+                    <strong>
+                        ${formatMoney(foodTotal)}
+                    </strong>
+                </div>
+
+                <div class="summary-line">
+                    <span>Admin Charge</span>
+                    <strong>
+                        ${formatMoney(adminTotal)}
+                    </strong>
+                </div>
+
+                <div class="summary-line">
+                    <span>Package Total</span>
+                    <strong>
+                        ${formatMoney(packageTotal)}
+                    </strong>
+                </div>
+
+                <div class="summary-line">
+                    <span>Monthly Contribution</span>
+                    <strong>
+                        ${formatMoney(monthlyContribution)}
+                    </strong>
+                </div>
+
+
+                <div class="summary-subheading">
+                    Delivery Breakdown
+                </div>
+
+                <div class="summary-line">
+                    <span>Delivery Area</span>
+                    <strong>
+                        ${
+                            selectedDeliveryLocation
+                                ? escapeHTML(selectedDeliveryLocation.areaName)
+                                : "Not selected"
+                        }
+                    </strong>
+                </div>
+
+                <div class="summary-line">
+                    <span>Total Delivery Fee</span>
+                    <strong>
+                        ${formatMoney(deliveryFee)}
+                    </strong>
+                </div>
+
+                <div class="summary-line">
+                    <span>Payment Arrangement</span>
+                    <strong>
+                        ${planNames[paymentPlan]}
+                    </strong>
+                </div>
+
+
+                ${monthlyPaymentHTML}
+
+
+                <div class="summary-grand-total">
+
+                    <span>
+                        Combined Package and Delivery Value
+                    </span>
+
+                    <strong>
+                        ${formatMoney(combinedTotal)}
+                    </strong>
+
+                </div>
+
+
+                <p class="summary-note">
+                    The admin charge is already included in the package total.
+                    Delivery is calculated separately based on your selected
+                    delivery area and number of slots. Under the monthly
+                    arrangement, delivery is spread across the contribution
+                    months, with any remainder added to the final month.
+                </p>
+
+            `;
+
+        }
+
+
+        // ==========================================
+        // FIELD EVENTS
+        // ==========================================
+
+        document.getElementById("deliveryLocation")
+            .addEventListener("change", calculateDeliveryFee);
+
+
+        document.getElementById("slotCount")
+            .addEventListener("input", calculateDeliveryFee);
+
+
+        document.querySelectorAll(
+            'input[name="deliveryPaymentPlan"]'
+        ).forEach(function (option) {
+
+            option.addEventListener(
+                "change",
+                calculateDeliveryFee
+            );
+
+        });
+
+
+        // ==========================================
+        // FLUTTERWAVE CHECKOUT
+        // ==========================================
+
+        const payNowButton = document.getElementById("payNowButton");
+        const paymentStatus = document.getElementById("paymentStatus");
+        let paymentRequestInProgress = false;
+
+        function showPaymentStatus(message, type) {
+            paymentStatus.textContent = message;
+            paymentStatus.className =
+                "checkout-payment-status is-visible is-" + type;
+        }
+
+        function setPaymentButtonState(disabled, label) {
+            payNowButton.disabled = disabled;
+            payNowButton.textContent =
+                label || "Continue to Secure Payment";
+        }
+
+        function getSelectedPaymentPlan() {
+            return document.querySelector(
+                'input[name="deliveryPaymentPlan"]:checked'
+            )?.value || "full";
+        }
+
+        function validateCheckoutDetails() {
+            const recipientName =
+                document.getElementById("recipientName").value.trim();
+
+            const recipientPhone =
+                document.getElementById("recipientPhone").value.trim();
+
+            const deliveryAddress =
+                document.getElementById("deliveryAddress").value.trim();
+
+            const deliveryLocationId =
+                document.getElementById("deliveryLocation").value;
+
+            const landmark =
+                document.getElementById("deliveryLandmark").value.trim();
+
+            const slots =
+                Number(document.getElementById("slotCount").value);
+
+            if (!selectedPackage) {
+                throw new Error("The selected contribution package has not loaded.");
+            }
+
+            if (String(selectedPackage.status || "").toLowerCase() !== "active") {
+                throw new Error("This contribution package is no longer available.");
+            }
+
+            if (!deliveryLocationId || !selectedDeliveryLocation) {
+                throw new Error("Please select an available delivery area.");
+            }
+
+            if (!recipientName) {
+                throw new Error("Please enter the recipient's full name.");
+            }
+
+            if (!recipientPhone) {
+                throw new Error("Please enter the recipient's phone number.");
+            }
+
+            if (!deliveryAddress) {
+                throw new Error("Please enter the full delivery address.");
+            }
+
+            if (!Number.isInteger(slots) || slots < 1) {
+                throw new Error("Please enter a valid number of slots.");
+            }
+
+            if (!document.getElementById("agreementAccepted").checked) {
+                throw new Error("Please accept the contribution agreement before continuing.");
+            }
+
+            return {
+                packageId,
+                slots,
+                deliveryLocationId,
+                recipientName,
+                recipientPhone,
+                deliveryAddress,
+                landmark,
+                paymentPlan: getSelectedPaymentPlan(),
+                agreementAccepted: true,
+                agreementVersion: "1.0"
+            };
+        }
+
+        async function beginFlutterwavePayment() {
+            if (paymentRequestInProgress) return;
+
+            paymentRequestInProgress = true;
+            setPaymentButtonState(true, "Preparing Secure Checkout...");
+            paymentStatus.className = "checkout-payment-status";
+
+            try {
+                const checkoutDetails = validateCheckoutDetails();
+
+                const response = await fetch(
+                    `${API_BASE}/api/contribution-orders/subscribe`,
+                    {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json",
+                            "Authorization": `Bearer ${token}`
+                        },
+                        body: JSON.stringify(checkoutDetails)
+                    }
+                );
+
+                const result = await response.json().catch(() => ({}));
+
+                if (!response.ok) {
+                    throw new Error(
+                        result.message ||
+                        result.error ||
+                        "Unable to create your payment session. Please try again."
+                    );
+                }
+
+                if (!result.checkoutUrl) {
+                    throw new Error(
+                        "The server did not return a Flutterwave checkout link. Please contact support."
+                    );
+                }
+
+                showPaymentStatus(
+                    "Your secure payment page is ready. Redirecting to Flutterwave...",
+                    "info"
+                );
+
+                window.location.assign(result.checkoutUrl);
+
+            } catch (error) {
+                console.error("Contribution checkout error:", error);
+                showPaymentStatus(
+                    error.message || "Unable to start payment. Please try again.",
+                    "error"
+                );
+
+                paymentRequestInProgress = false;
+                setPaymentButtonState(false);
+            }
+        }
+
+        async function verifyFlutterwaveReturn() {
+            const params = new URLSearchParams(window.location.search);
+            const transactionId = params.get("transaction_id");
+            const reference = params.get("tx_ref");
+            const paymentStatusFromUrl = (params.get("status") || "").toLowerCase();
+
+            if (!transactionId && !reference && !paymentStatusFromUrl) {
+                return false;
+            }
+
+            // Remove provider query parameters so refreshing the page
+            // does not accidentally submit the same verification again.
+            window.history.replaceState(
+                {},
+                document.title,
+                window.location.pathname
+            );
+
+            if (!transactionId || !reference) {
+                showPaymentStatus(
+                    "The payment was not completed or Flutterwave did not return the required transaction details. If money was deducted, contact GREENBRO AGRO support with your payment receipt.",
+                    "error"
+                );
+                return true;
+            }
+
+            setPaymentButtonState(true, "Verifying Payment...");
+            showPaymentStatus(
+                "We are verifying your payment securely. Please do not close this page.",
+                "info"
+            );
+
+            try {
+                const response = await fetch(
+                    `${API_BASE}/api/contribution-orders/verify-payment`,
+                    {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json",
+                            "Authorization": `Bearer ${token}`
+                        },
+                        body: JSON.stringify({
+                            transactionId,
+                            reference
+                        })
+                    }
+                );
+
+                const result = await response.json().catch(() => ({}));
+
+                if (!response.ok) {
+                    throw new Error(
+                        result.message ||
+                        result.error ||
+                        "We could not confirm this payment. Please contact support before trying to pay again."
+                    );
+                }
+
+                const order =
+                    result.order ||
+                    result.contributionOrder ||
+                    result.data?.order ||
+                    result.data?.contributionOrder ||
+                    result;
+
+                const contributionNumber =
+                    order.contributionNumber ||
+                    order.order?.contributionNumber ||
+                    result.contributionNumber ||
+                    "";
+
+                showPaymentStatus(
+                    contributionNumber
+                        ? `Payment confirmed successfully. Your contribution cycle code is ${contributionNumber}. You can find your subscription under My Contributions.`
+                        : "Payment confirmed successfully. Your contribution subscription has been activated. Please check My Contributions for your cycle details.",
+                    "success"
+                );
+
+                payNowButton.style.display = "none";
+
+            } catch (error) {
+                console.error("Flutterwave verification error:", error);
+                showPaymentStatus(
+                    error.message ||
+                    "Payment verification could not be completed. Do not make another payment yet. Please contact support with your Flutterwave transaction reference.",
+                    "error"
+                );
+
+                setPaymentButtonState(false);
+            }
+
+            return true;
+        }
+
+        payNowButton.addEventListener("click", beginFlutterwavePayment);
+
+
+        // ==========================================
+        // START CHECKOUT
+        // ==========================================
+
+        async function startCheckout() {
+
+            await Promise.all([
+                loadSelectedPackage(),
+                loadDeliveryLocations()
+            ]);
+
+            calculateDeliveryFee();
+
+            const returnedFromFlutterwave =
+                await verifyFlutterwaveReturn();
+
+            if (!returnedFromFlutterwave && selectedPackage) {
+                setPaymentButtonState(false);
+            }
+
+        }
+
+        startCheckout();
+
+    })();
+    </script>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

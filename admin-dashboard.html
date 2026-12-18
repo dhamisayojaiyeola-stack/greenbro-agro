@@ -1,6 +1,6 @@
-
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,27 +8,127 @@
     <link rel="stylesheet" href="style.css">
 </head>
 
-<body class="admin-dashboard">>
+<body class="admin-dashboard">
 
-    <aside class="dashboard-sidebar">
+<aside class="dashboard-sidebar">
 
-        <div class="dashboard-logo">
-            <a href="admin-dashboard.html">
-                <img src="image/logo.png" alt="GREENBRO AGRO Logo">
-            </a>
+    <div class="dashboard-logo">
+        <a href="admin-dashboard.html">
+            <img src="image/logo.png" alt="GREENBRO AGRO Logo">
+        </a>
+    </div>
+
+    <nav class="sidebar-nav">
+
+        <!-- HOME -->
+        <a href="admin-dashboard.html" class="sidebar-link active">
+            <span class="sidebar-icon">⌂</span>
+            <span>Home</span>
+        </a>
+
+        <!-- MANAGE SHOP -->
+        <div class="sidebar-menu-group">
+
+            <button type="button"
+                class="sidebar-dropdown-toggle"
+                data-menu="shopSubmenu"
+                aria-expanded="false">
+
+                <span class="sidebar-menu-title">
+                    <span class="sidebar-icon">▤</span>
+                    <span>Manage Shop</span>
+                </span>
+
+                <span class="sidebar-arrow">⌄</span>
+            </button>
+
+            <div class="sidebar-submenu" id="shopSubmenu">
+
+                <a href="admin-products.html" class="sidebar-sublink">
+                    Manage Products
+                </a>
+
+                <a href="admin-orders.html" class="sidebar-sublink">
+                    Manage Orders
+                </a>
+
+            </div>
+
         </div>
 
-        <nav class="sidebar-nav">
-            <a href="admin-dashboard.html" class="active">Dashboard</a>
-            <a href="admin-products.html">Manage Products</a>
-            <a href="admin-orders.html">Manage Orders</a>
-            <a href="admin-customers.html">Customers</a>
-            <a href="index.html">View Website</a>
-        </nav>
+        <!-- MANAGE CONTRIBUTION -->
+        <div class="sidebar-menu-group">
 
-        <button id="logoutButton">Logout</button>
+            <button type="button"
+                class="sidebar-dropdown-toggle"
+                data-menu="contributionSubmenu"
+                aria-expanded="false">
 
-    </aside>
+                <span class="sidebar-menu-title">
+                    <span class="sidebar-icon">▣</span>
+                    <span>Manage Contribution</span>
+                </span>
+
+                <span class="sidebar-arrow">⌄</span>
+            </button>
+
+            <div class="sidebar-submenu" id="contributionSubmenu">
+
+                <a href="admin-contribution-packages.html"
+                   class="sidebar-sublink">
+                    Manage Contribution Packages
+                </a>
+
+                <a href="admin-contribution-orders.html"
+                   class="sidebar-sublink">
+                    Manage Contribution Orders
+                </a>
+
+            </div>
+
+                </div>
+
+        <!-- MANAGE LOCATION REQUESTS -->
+        <a href="admin-location-requests.html"
+           class="sidebar-link">
+
+            <span class="sidebar-icon">⌖</span>
+            <span>Manage Location Requests</span>
+        </a>
+
+        <!-- CUSTOMERS -->
+        <a href="admin-customers.html" class="sidebar-link">
+            <span class="sidebar-icon">♙</span>
+            <span>Customers</span>
+        </a>
+
+        <!-- DELIVERY LOCATIONS -->
+        <a href="admin-delivery-locations.html" class="sidebar-link">
+            <span class="sidebar-icon">⌖</span>
+            <span>Delivery Locations</span>
+        </a>
+
+        <!-- SUPER ADMIN ONLY -->
+        <a href="admin-management.html"
+           id="adminManagementLink"
+           class="sidebar-link"
+           style="display: none;">
+
+            <span class="sidebar-icon">♙</span>
+            <span>Admin Management</span>
+        </a>
+
+        <!-- VIEW WEBSITE -->
+        <a href="index.html" class="sidebar-link">
+            <span class="sidebar-icon">↗</span>
+            <span>View Website</span>
+        </a>
+
+    </nav>
+
+    <button id="logoutButton">Logout</button>
+
+</aside>
 
     <main class="dashboard-main">
 
@@ -39,36 +139,102 @@
 
         <section class="dashboard-content">
 
-            <h2>Overview</h2>
+    <h2 id="financialOverviewTitle" style="display: none;">
+    Financial Overview
+    </h2>
 
-            <div class="dashboard-cards">
+    <!-- SHOP FINANCIAL SUMMARY -->
+    <section id="shopFinancialSummary"
+             class="financial-summary-section"
+             style="display: none;">
 
-                <div class="dashboard-card">
-                    <h3>Total Products</h3>
-                    <p>0</p>
-                </div>
+        <div class="financial-summary-heading">
+            <h3>Shop Performance</h3>
+            <p>Overview of shop orders and payments.</p>
+        </div>
 
-                <div class="dashboard-card">
-                    <h3>Total Orders</h3>
-                    <p>0</p>
-                </div>
+        <div class="financial-summary-grid">
 
-                <div class="dashboard-card">
-                    <h3>Total Customers</h3>
-                    <p>0</p>
-                </div>
-
+            <div class="financial-summary-card">
+                <h4>Total Shop Order Value</h4>
+                <p id="shopTotalOrderValue">₦0.00</p>
+                <small>Value of all shop orders</small>
             </div>
 
-            <h2>Quick Actions</h2>
-
-            <div class="dashboard-actions">
-                <a href="admin-products.html">Manage Products</a>
-                <a href="admin-orders.html">Manage Orders</a>
-                <a href="admin-customers.html">View Customers</a>
+            <div class="financial-summary-card">
+                <h4>Shop Payments Received</h4>
+                <p id="shopPaidOrderValue">₦0.00</p>
+                <small>Orders marked as paid</small>
             </div>
 
-        </section>
+            <div class="financial-summary-card">
+                <h4>Unpaid Shop Orders</h4>
+                <p id="shopUnpaidOrderValue">₦0.00</p>
+                <small>Outstanding shop order value</small>
+            </div>
+
+            <div class="financial-summary-card">
+                <h4>Total Shop Orders</h4>
+                <p id="shopTotalOrders">0</p>
+                <small>Orders placed</small>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- CONTRIBUTION FINANCIAL SUMMARY -->
+    <section id="contributionFinancialSummary"
+             class="financial-summary-section"
+             style="display: none;">
+
+        <div class="financial-summary-heading">
+            <h3>Contribution Performance</h3>
+            <p>Overview of subscriptions, payments and outstanding balances.</p>
+        </div>
+
+        <div class="financial-summary-grid">
+
+            <div class="financial-summary-card">
+                <h4>Total Contributions Subscribed</h4>
+                <p id="contributionTotalSubscribed">₦0.00</p>
+                <small>Total value of non-cancelled subscriptions</small>
+            </div>
+
+            <div class="financial-summary-card">
+                <h4>Contribution Payments Received</h4>
+                <p id="contributionTotalPaid">₦0.00</p>
+                <small>Successfully recorded payments</small>
+            </div>
+
+            <div class="financial-summary-card">
+                <h4>Outstanding Contributions</h4>
+                <p id="contributionOutstanding">₦0.00</p>
+                <small>Remaining contribution balances</small>
+            </div>
+
+            <div class="financial-summary-card">
+                <h4>Total Contribution Orders</h4>
+                <p id="contributionTotalOrders">0</p>
+                <small>Non-cancelled subscriptions</small>
+            </div>
+
+        </div>
+
+    </section>
+
+    <p id="financialSummaryMessage" role="status"></p>
+
+    <h2>Quick Actions</h2>
+
+    <div class="dashboard-actions">
+        <a href="admin-products.html">Manage Products</a>
+        <a href="admin-orders.html">Manage Orders</a>
+        <a href="admin-customers.html">View Customers</a>
+    </div>
+
+</section>
 
     </main>
 
@@ -81,20 +247,199 @@
         } else {
             const user = JSON.parse(savedUser);
 
-            if (user.role !== "admin") {
-                window.location.href = "dashboard.html";
-            } else {
-                document.getElementById("adminName").textContent =
-                    user.fullName.split(" ")[0];
-            }
+        if (!["admin", "superadmin"].includes(user.role)) {
+    window.location.href = "dashboard.html";
+} else {
+    document.getElementById("adminName").textContent =
+        user.fullName.split(" ")[0];
+
+    if (user.role === "superadmin") {
+        document.getElementById("adminManagementLink").style.display = "block";
+    }
+}
         }
 
-        document.getElementById("logoutButton").addEventListener("click", function() {
+        document.getElementById("logoutButton").addEventListener("click", function () {
             localStorage.removeItem("greenbroToken");
             localStorage.removeItem("greenbroUser");
             window.location.href = "login.html";
         });
     </script>
 
+
+<script>
+    // ADMIN SIDEBAR DROPDOWNS
+
+    document.querySelectorAll(".sidebar-dropdown-toggle").forEach(button => {
+
+        button.addEventListener("click", function () {
+
+            const menuId = this.getAttribute("data-menu");
+            const submenu = document.getElementById(menuId);
+
+            const isOpen = submenu.classList.contains("show");
+
+            // Close all dropdowns first
+            document.querySelectorAll(".sidebar-submenu").forEach(menu => {
+                menu.classList.remove("show");
+            });
+
+            document.querySelectorAll(".sidebar-dropdown-toggle").forEach(toggle => {
+                toggle.classList.remove("open");
+                toggle.setAttribute("aria-expanded", "false");
+            });
+
+            // Open the selected dropdown if it was previously closed
+            if (!isOpen) {
+                submenu.classList.add("show");
+                this.classList.add("open");
+                this.setAttribute("aria-expanded", "true");
+            }
+
+        });
+
+    });
+</script>
+
+<script>
+(async function loadFinancialSummary() {
+
+    const token = localStorage.getItem("greenbroToken");
+
+    const API_BASE =
+        (window.location.hostname === "localhost" ||
+         window.location.hostname === "127.0.0.1")
+            ? "http://localhost:5000"
+            : "";
+
+    const shopSection = document.getElementById(
+        "shopFinancialSummary"
+    );
+
+    const contributionSection = document.getElementById(
+        "contributionFinancialSummary"
+    );
+
+    const heading = document.getElementById(
+        "financialOverviewTitle"
+    );
+
+    const message = document.getElementById(
+        "financialSummaryMessage"
+    );
+
+    function formatMoney(amount) {
+        return new Intl.NumberFormat("en-NG", {
+            style: "currency",
+            currency: "NGN",
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2
+        }).format(Number(amount) || 0);
+    }
+
+    try {
+
+        const response = await fetch(
+            API_BASE + "/api/admin-dashboard/summary",
+            {
+                headers: {
+                    Authorization: "Bearer " + token
+                }
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok || !data.summary) {
+            throw new Error(
+                data.message || "Unable to load financial summary."
+            );
+        }
+
+        const summary = data.summary;
+
+        // ==================================
+        // SHOP FINANCIAL FIGURES
+        // ==================================
+
+        if (summary.shop) {
+
+            shopSection.style.display = "block";
+
+            document.getElementById("shopTotalOrderValue")
+                .textContent = formatMoney(
+                    summary.shop.totalOrderValue
+                );
+
+            document.getElementById("shopPaidOrderValue")
+                .textContent = formatMoney(
+                    summary.shop.paidOrderValue
+                );
+
+            document.getElementById("shopUnpaidOrderValue")
+                .textContent = formatMoney(
+                    summary.shop.unpaidOrderValue
+                );
+
+            document.getElementById("shopTotalOrders")
+                .textContent = Number(
+                    summary.shop.totalOrders || 0
+                ).toLocaleString("en-NG");
+
+        }
+
+
+        // ==================================
+        // CONTRIBUTION FINANCIAL FIGURES
+        // ==================================
+
+        if (summary.contributions) {
+
+            contributionSection.style.display = "block";
+
+            document.getElementById("contributionTotalSubscribed")
+                .textContent = formatMoney(
+                    summary.contributions.totalSubscribed
+                );
+
+            document.getElementById("contributionTotalPaid")
+                .textContent = formatMoney(
+                    summary.contributions.totalPaid
+                );
+
+            document.getElementById("contributionOutstanding")
+                .textContent = formatMoney(
+                    summary.contributions.outstandingBalance
+                );
+
+            document.getElementById("contributionTotalOrders")
+                .textContent = Number(
+                    summary.contributions.totalOrders || 0
+                ).toLocaleString("en-NG");
+
+        }
+
+
+        // Show heading only if at least one financial section
+        // is available to this administrator.
+        if (summary.shop || summary.contributions) {
+            heading.style.display = "block";
+        } else {
+            heading.style.display = "none";
+        }
+
+    } catch (error) {
+
+        console.error("Financial summary error:", error);
+
+        message.textContent =
+            "Unable to load financial figures. Please refresh the page.";
+
+    }
+
+})();
+</script>
+
+<script src="admin-permissions.js"></script>
 </body>
 </html>

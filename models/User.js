@@ -74,16 +74,47 @@ const userSchema = new mongoose.Schema(
             default: "local"
         },
 
-        role: {
-            type: String,
-            enum: ["customer", "admin"],
-            default: "customer"
-        },
+       role: {
+    type: String,
+    enum: ["customer", "admin", "superadmin"],
+    default: "customer"
+},
 
         isVerified: {
-            type: Boolean,
-            default: false
-        }
+    type: Boolean,
+    default: false
+},
+
+isActive: {
+    type: Boolean,
+    default: true
+},
+
+profilePicture: {
+    type: String,
+    default: ""
+},
+
+permissions: {
+    type: [{
+        type: String,
+        enum: [
+            "manageProducts",
+            "manageOrders",
+            "manageContributionPackages",
+            "manageContributionOrders",
+            "manageContributionLocationRequests",
+            "manageCustomers",
+            "manageDeliveryLocations"
+        ]
+    }],
+    default: []
+},
+
+profilePicturePublicId: {
+    type: String,
+    default: ""
+}
     },
     {
         timestamps: true

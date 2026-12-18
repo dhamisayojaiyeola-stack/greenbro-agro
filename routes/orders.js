@@ -1,12 +1,28 @@
+
 const express = require("express");
 const jwt = require("jsonwebtoken");
+
 const Order = require("../models/Order");
 const Product = require("../models/Product");
+const adminAuth = require("../middleware/adminAuth");
+const permissionAuth = require("../middleware/permissionAuth");
 const User = require("../models/User");
+const Counter = require("../models/Counter");
 
 const router = express.Router();
 
+// Required permission for managing customer orders.
+// Super Admin automatically has full access.
+const manageOrdersAccess = [
+    adminAuth,
+    permissionAuth("manageOrders")
+];
+
+
+// ==========================================
 // VERIFY CUSTOMER LOGIN
+// ==========================================
+
 async function verifyCustomer(req, res, next) {
     try {
         const authHeader = req.headers.authorization;
@@ -36,7 +52,11 @@ async function verifyCustomer(req, res, next) {
     }
 }
 
-// CREATE CUSTOMER ORDER
+
+// ==========================================
+// CUSTOMER: CREATE ORDER
+// ==========================================
+
 router.post("/", verifyCustomer, async (req, res) => {
     try {
         const { items } = req.body;
@@ -84,39 +104,41 @@ router.post("/", verifyCustomer, async (req, res) => {
 
             let variant;
 
-const variantIndex = Number(item.variantIndex);
+            const variantIndex = Number(item.variantIndex);
 
-if (
-    Number.isInteger(variantIndex) &&
-    variantIndex >= 0 &&
-    variantIndex < product.variants.length
-) {
-    variant = product.variants[variantIndex];
-} else {
-    // Fallback for older cart items
-    variant = product.variants.find((v) =>
-        v.unit === item.unit &&
-        String(v.size || "") === String(item.size || "") &&
-        Number(v.price) === Number(item.price)
-    );
-}
+            if (
+                Number.isInteger(variantIndex) &&
+                variantIndex >= 0 &&
+                variantIndex < product.variants.length
+            ) {
+                variant = product.variants[variantIndex];
+            } else {
+                // Fallback for older cart items
+                variant = product.variants.find((v) =>
+                    v.unit === item.unit &&
+                    String(v.size || "") === String(item.size || "") &&
+                    Number(v.price) === Number(item.price)
+                );
+            }
 
             const actualUnit = variant
-    ? (variant.unit || product.unit || "unit")
-    : "";
+                ? (variant.unit || product.unit || "unit")
+                : "";
 
-const actualSize = variant ? String(variant.size || "") : "";
+            const actualSize = variant
+                ? String(variant.size || "")
+                : "";
 
-if (
-    !variant ||
-    Number(variant.price) !== Number(item.price) ||
-    actualUnit !== item.unit ||
-    actualSize !== String(item.size || "")
-) {
-    return res.status(400).json({
-        message: `${product.name} has an invalid or updated variant or price. Please refresh your cart.`
-    });
-}
+            if (
+                !variant ||
+                Number(variant.price) !== Number(item.price) ||
+                actualUnit !== item.unit ||
+                actualSize !== String(item.size || "")
+            ) {
+                return res.status(400).json({
+                    message: `${product.name} has an invalid or updated variant or price. Please refresh your cart.`
+                });
+            }
 
             const quantity = Number(item.quantity);
 
@@ -141,7 +163,42 @@ if (
             totalAmount += price * quantity;
         }
 
+
+        // ==========================================
+        // GENERATE UNIQUE ORDER REFERENCE
+        // ==========================================
+
+        let counter = await Counter.findById("orderNumber");
+
+        if (!counter) {
+            try {
+                await Counter.create({
+                    _id: "orderNumber",
+                    sequence: 142
+                });
+            } catch (error) {
+                if (error.code !== 11000) {
+                    throw error;
+                }
+            }
+        }
+
+        counter = await Counter.findByIdAndUpdate(
+            "orderNumber",
+            { $inc: { sequence: 1 } },
+            { new: true }
+        );
+
+        const orderNumber =
+            `GBA-${String(counter.sequence).padStart(5, "0")}`;
+
+
+        // ==========================================
+        // SAVE CUSTOMER ORDER
+        // ==========================================
+
         const order = await Order.create({
+            orderNumber,
             customer: user._id,
             items: verifiedItems,
             deliveryDetails: delivery,
@@ -162,7 +219,11 @@ if (
     }
 });
 
-// GET CUSTOMER ORDER HISTORY
+
+// ==========================================
+// CUSTOMER: GET OWN ORDER HISTORY
+// ==========================================
+
 router.get("/my-orders", verifyCustomer, async (req, res) => {
     try {
         const orders = await Order.find({
@@ -181,5 +242,119 @@ router.get("/my-orders", verifyCustomer, async (req, res) => {
         });
     }
 });
+
+
+// ==========================================
+// ADMIN: GET ALL CUSTOMER ORDERS
+// Requires manageOrders permission
+// ==========================================
+
+router.get(
+    "/admin/all",
+    ...manageOrdersAccess,
+    async (req, res) => {
+        try {
+
+            // ASSIGN REFERENCES TO OLDER ORDERS
+            const oldOrders = await Order.find({
+                $or: [
+                    { orderNumber: { $exists: false } },
+                    { orderNumber: null },
+                    { orderNumber: "" }
+                ]
+            }).sort({ createdAt: 1, _id: 1 });
+
+            for (const oldOrder of oldOrders) {
+                const counter = await Counter.findByIdAndUpdate(
+                    "orderNumber",
+                    { $inc: { sequence: 1 } },
+                    { new: true }
+                );
+
+                const orderNumber =
+                    `GBA-${String(counter.sequence).padStart(5, "0")}`;
+
+                await Order.updateOne(
+                    { _id: oldOrder._id },
+                    { $set: { orderNumber } }
+                );
+            }
+
+            // FETCH ALL ORDERS
+            const orders = await Order.find()
+                .populate("customer", "fullName email phone")
+                .sort({ createdAt: -1 });
+
+            res.status(200).json({
+                orders
+            });
+
+        } catch (error) {
+            console.error("Admin fetch orders error:", error.message);
+
+            res.status(500).json({
+                message: "Unable to load customer orders."
+            });
+        }
+    }
+);
+
+
+// ==========================================
+// ADMIN: UPDATE ORDER STATUS
+// Requires manageOrders permission
+// ==========================================
+
+router.put(
+    "/admin/:id/status",
+    ...manageOrdersAccess,
+    async (req, res) => {
+        try {
+            const { status } = req.body;
+
+            const allowedStatuses = [
+                "Pending",
+                "Confirmed",
+                "Processing",
+                "Dispatched",
+                "Delivered"
+            ];
+
+            if (!allowedStatuses.includes(status)) {
+                return res.status(400).json({
+                    message: "Invalid order status."
+                });
+            }
+
+            const order = await Order.findByIdAndUpdate(
+                req.params.id,
+                { orderStatus: status },
+                {
+                    new: true,
+                    runValidators: true
+                }
+            );
+
+            if (!order) {
+                return res.status(404).json({
+                    message: "Order not found."
+                });
+            }
+
+            res.status(200).json({
+                message: "Order status updated successfully.",
+                order
+            });
+
+        } catch (error) {
+            console.error("Update order status error:", error.message);
+
+            res.status(500).json({
+                message: "Unable to update order status."
+            });
+        }
+    }
+);
+
 
 module.exports = router;

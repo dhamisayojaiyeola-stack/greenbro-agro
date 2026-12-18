@@ -1,0 +1,1222 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Track Contribution | GREENBRO AGRO</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .details-page {
+            max-width: 1250px;
+            width: 100%;
+            margin: auto;
+            padding: 25px;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            color: #26382b;
+        }
+
+        .page-heading {
+            margin-bottom: 23px;
+        }
+
+        .page-heading h1 {
+            color: #14532d;
+            font-size: 24px;
+            font-weight: 800;
+            margin: 0 0 7px;
+        }
+
+        .page-heading p {
+            color: #89938c;
+            font-size: 11px;
+            line-height: 1.7;
+            margin: 0;
+        }
+
+        .details-card {
+            background: #fff;
+            border: 1px solid #e8eee9;
+            border-radius: 13px;
+            padding: 22px;
+            margin-bottom: 18px;
+            box-shadow: 0 3px 12px rgba(0,0,0,.025);
+        }
+
+        .overview-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .cycle-label {
+            color: #89938c;
+            font-size: 10px;
+            margin-bottom: 6px;
+        }
+
+        .cycle-code {
+            color: #14532d;
+            font-size: 19px;
+            font-weight: 800;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 7px 12px;
+            border-radius: 20px;
+            background: #eaf6ed;
+            color: #176333;
+            font-size: 9px;
+            font-weight: 800;
+            text-transform: uppercase;
+        }
+
+        .status-pending {
+            background: #fff5d9;
+            color: #946200;
+        }
+
+        .status-completed {
+            background: #e9f4fc;
+            color: #145a8d;
+        }
+
+        .status-cancelled {
+            background: #fff0f0;
+            color: #a12626;
+        }
+
+        .package-name {
+            color: #174d2a;
+            font-size: 17px;
+            font-weight: 800;
+            margin-top: 17px;
+        }
+
+        .package-meta {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 12px;
+        }
+
+        .meta-tag {
+            background: #f1f7f2;
+            color: #176333;
+            padding: 7px 10px;
+            border-radius: 7px;
+            font-size: 9px;
+            font-weight: 700;
+        }
+
+        .section-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 17px;
+        }
+
+        .section-heading h2 {
+            color: #174d2a;
+            font-size: 14px;
+            font-weight: 800;
+            margin: 0;
+        }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 12px;
+        }
+
+        .summary-box {
+            background: #f7faf7;
+            border: 1px solid #eaf0ea;
+            border-radius: 9px;
+            padding: 15px;
+            min-width: 0;
+        }
+
+        .summary-box span {
+            display: block;
+            color: #89938c;
+            font-size: 10px;
+            margin-bottom: 9px;
+        }
+
+        .summary-box strong {
+            display: block;
+            color: #14532d;
+            font-size: 17px;
+            font-weight: 800;
+            overflow-wrap: anywhere;
+        }
+
+        .progress-track {
+            height: 8px;
+            background: #e4ebe5;
+            border-radius: 20px;
+            overflow: hidden;
+            margin-top: 19px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0;
+            background: #238342;
+            border-radius: 20px;
+            transition: width .3s ease;
+        }
+
+        .progress-bottom {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            margin-top: 9px;
+            color: #89938c;
+            font-size: 10px;
+        }
+
+        .progress-bottom strong {
+            color: #176333;
+        }
+
+        .tracking-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 13px;
+        }
+
+        .tracking-item {
+            background: #f8faf8;
+            border: 1px solid #edf1ed;
+            padding: 14px;
+            border-radius: 9px;
+            min-width: 0;
+        }
+
+        .tracking-item span {
+            display: block;
+            color: #89938c;
+            font-size: 10px;
+            margin-bottom: 7px;
+        }
+
+        .tracking-item strong {
+            color: #344b39;
+            font-size: 12px;
+            overflow-wrap: anywhere;
+        }
+
+        .delivery-address {
+            margin-top: 13px;
+            padding: 14px;
+            background: #f8faf8;
+            border-radius: 9px;
+            border: 1px solid #edf1ed;
+        }
+
+        .delivery-address span {
+            display: block;
+            color: #89938c;
+            font-size: 10px;
+            margin-bottom: 7px;
+        }
+
+        .delivery-address strong {
+            color: #344b39;
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        .payment-list {
+            display: grid;
+            gap: 0;
+        }
+
+        .payment-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 15px;
+            padding: 14px 0;
+            border-bottom: 1px solid #edf1ed;
+        }
+
+        .payment-row:last-child {
+            border-bottom: none;
+        }
+
+        .payment-title {
+            color: #344b39;
+            font-size: 11px;
+            font-weight: 800;
+        }
+
+        .payment-subtitle {
+            color: #89938c;
+            font-size: 9px;
+            margin-top: 6px;
+            line-height: 1.7;
+            overflow-wrap: anywhere;
+        }
+
+        .payment-right {
+            text-align: right;
+            flex-shrink: 0;
+        }
+
+        .payment-amount {
+            color: #14532d;
+            font-size: 12px;
+            font-weight: 800;
+            margin-bottom: 7px;
+        }
+
+        .payment-status {
+            display: inline-block;
+            padding: 5px 9px;
+            border-radius: 20px;
+            background: #eaf6ed;
+            color: #176333;
+            font-size: 9px;
+            font-weight: 800;
+            text-transform: capitalize;
+        }
+
+        .payment-status.pending {
+            background: #fff5d9;
+            color: #946200;
+        }
+
+        .payment-status.failed {
+            background: #fff0f0;
+            color: #a12626;
+        }
+
+        .empty-history {
+            color: #89938c;
+            font-size: 11px;
+            text-align: center;
+            padding: 25px 10px;
+        }
+
+        .location-request-box {
+            background: #f1f7f2;
+            border: 1px solid #e1ece2;
+            border-radius: 10px;
+            padding: 17px;
+        }
+
+        .location-request-box p {
+            color: #617465;
+            font-size: 11px;
+            line-height: 1.8;
+            margin: 0;
+        }
+
+        .loading-box,
+        .error-box {
+            background: #fff;
+            padding: 35px 20px;
+            border-radius: 12px;
+            text-align: center;
+            font-size: 12px;
+        }
+
+        .loading-box {
+            color: #89938c;
+        }
+
+        .error-box {
+            color: #a12626;
+            line-height: 1.8;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        @media (max-width: 950px) {
+            .summary-grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 650px) {
+            .details-page {
+                padding: 15px;
+            }
+
+            .page-heading h1 {
+                font-size: 21px;
+            }
+
+            .details-card {
+                padding: 16px;
+            }
+
+            .summary-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .summary-box strong {
+                font-size: 14px;
+            }
+
+            .tracking-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .summary-grid,
+            .tracking-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .payment-row {
+                flex-direction: column;
+            }
+
+            .payment-right {
+                text-align: left;
+            }
+        }
+    </style>
+</head>
+
+<body class="customer-dashboard">
+
+    <!-- CUSTOMER SIDEBAR -->
+
+    <aside class="dashboard-sidebar">
+
+        <div class="dashboard-logo">
+            <a href="dashboard.html">
+                <img src="image/logo.png" alt="GREENBRO AGRO">
+            </a>
+        </div>
+
+        <div class="sidebar-menu">
+
+            <p class="menu-heading">MAIN MENU</p>
+
+            <a href="dashboard.html" class="sidebar-link">
+                <span>⌂</span> Home
+            </a>
+
+            <a href="shop.html" class="sidebar-link">
+                <span>▤</span> Shop
+            </a>
+
+            <a href="orders.html" class="sidebar-link">
+                <span>▣</span> My Orders
+            </a>
+
+            <a href="contributions.html" class="sidebar-link active">
+                <span>◉</span> My Contributions
+            </a>
+
+            <a href="wallet.html" class="sidebar-link">
+                <span>▣</span> My Wallet
+            </a>
+
+            <p class="menu-heading account-heading">ACCOUNT</p>
+
+            <a href="profile.html" class="sidebar-link">
+                <span>♙</span> My Profile
+            </a>
+
+            <a href="delivery-details.html" class="sidebar-link">
+                <span>⌖</span> Delivery Details
+            </a>
+
+            <a href="settings.html" class="sidebar-link">
+                <span>⚙</span> Settings
+            </a>
+
+        </div>
+
+        <button class="sidebar-logout" id="logoutButton">
+            ⇥ Logout
+        </button>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="dashboard-main">
+
+        <!-- TOPBAR -->
+
+        <header class="dashboard-topbar">
+
+            <button
+                type="button"
+                id="sidebarToggle"
+                class="sidebar-toggle"
+                aria-label="Open navigation menu"
+                aria-expanded="true"
+            >
+                ☰
+            </button>
+
+            <div>
+                <h2>Contribution Details</h2>
+                <p>Track your contribution subscription.</p>
+            </div>
+
+            <div class="dashboard-user" id="customerName">
+                Customer
+            </div>
+
+        </header>
+
+
+        <div class="details-page">
+
+            <section class="page-heading">
+                <h1>Track Your Contribution</h1>
+                <p>
+                    View your subscription status, payment progress and delivery information.
+                </p>
+            </section>
+
+            <div id="loadingMessage" class="loading-box">
+                Loading contribution details...
+            </div>
+
+            <div id="errorMessage" class="error-box hidden"></div>
+
+            <div id="detailsContent" class="hidden">
+
+                <!-- SUBSCRIPTION OVERVIEW -->
+
+                <section class="details-card">
+
+                    <div class="overview-top">
+
+                        <div>
+                            <div class="cycle-label">Contribution Cycle Code</div>
+                            <div class="cycle-code" id="cycleCode">—</div>
+                        </div>
+
+                        <span class="status-badge" id="orderStatus">—</span>
+
+                    </div>
+
+                    <div class="package-name" id="packageName">—</div>
+
+                    <div class="package-meta">
+                        <span class="meta-tag" id="slots">—</span>
+                        <span class="meta-tag" id="duration">—</span>
+                        <span class="meta-tag" id="paymentPlan">—</span>
+                    </div>
+
+                </section>
+
+
+                <!-- PAYMENT TRACKING -->
+
+                <section class="details-card">
+
+                    <div class="section-heading">
+                        <h2>Payment Overview</h2>
+                    </div>
+
+                    <div class="summary-grid">
+
+                        <div class="summary-box">
+                            <span>Total Package Value</span>
+                            <strong id="totalAmount">₦0.00</strong>
+                        </div>
+
+                        <div class="summary-box">
+                            <span>Amount Paid</span>
+                            <strong id="amountPaid">₦0.00</strong>
+                        </div>
+
+                        <div class="summary-box">
+                            <span>Outstanding Balance</span>
+                            <strong id="outstandingBalance">₦0.00</strong>
+                        </div>
+
+                    </div>
+
+                    <div class="progress-track">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+
+                    <div class="progress-bottom">
+                        <span>Overall food contribution progress</span>
+                        <strong id="progressPercentage">0%</strong>
+                    </div>
+
+                </section>
+
+
+                <!-- CONTRIBUTION SCHEDULE -->
+
+                <section class="details-card">
+
+                    <div class="section-heading">
+                        <h2>Contribution Schedule</h2>
+                    </div>
+
+                    <div class="tracking-grid">
+
+                        <div class="tracking-item">
+                            <span>Monthly Contribution</span>
+                            <strong id="monthlyAmount">₦0.00</strong>
+                        </div>
+
+                        <div class="tracking-item">
+                            <span>Subscription Date</span>
+                            <strong id="subscriptionDate">—</strong>
+                        </div>
+
+                        <div class="tracking-item">
+                            <span>Cycle Start Date</span>
+                            <strong id="startDate">—</strong>
+                        </div>
+
+                        <div class="tracking-item">
+                            <span>Next Payment Date</span>
+                            <strong id="nextPaymentDate">—</strong>
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- DELIVERY TRACKING -->
+
+                <section class="details-card">
+
+                    <div class="section-heading">
+                        <h2>Delivery Tracking</h2>
+                    </div>
+
+                    <div class="tracking-grid">
+
+                        <div class="tracking-item">
+                            <span>Delivery Location</span>
+                            <strong id="deliveryArea">—</strong>
+                        </div>
+
+                        <div class="tracking-item">
+                            <span>Recipient</span>
+                            <strong id="recipientName">—</strong>
+                        </div>
+
+                        <div class="tracking-item">
+                            <span>Phone Number</span>
+                            <strong id="recipientPhone">—</strong>
+                        </div>
+
+                        <div class="tracking-item">
+                            <span>Total Delivery Fee</span>
+                            <strong id="deliveryFee">₦0.00</strong>
+                        </div>
+
+                        <div class="tracking-item">
+                            <span>Delivery Amount Paid</span>
+                            <strong id="deliveryPaid">₦0.00</strong>
+                        </div>
+
+                        <div class="tracking-item">
+                            <span>Delivery Balance</span>
+                            <strong id="deliveryBalance">₦0.00</strong>
+                        </div>
+
+                    </div>
+
+                    <div class="delivery-address">
+                        <span>Delivery Address</span>
+                        <strong id="deliveryAddress">—</strong>
+                    </div>
+
+                    <div class="delivery-address">
+                        <span>Landmark</span>
+                        <strong id="deliveryLandmark">—</strong>
+                    </div>
+
+                </section>
+
+
+                <!-- PAYMENT HISTORY -->
+
+                <section class="details-card">
+
+                    <div class="section-heading">
+                        <h2>Payment History</h2>
+                    </div>
+
+                    <div id="paymentHistory" class="payment-list"></div>
+
+                </section>
+
+
+              
+<!-- LOCATION CHANGE -->
+
+<section class="details-card">
+
+    <div class="section-heading">
+        <h2>Delivery Location Change</h2>
+    </div>
+
+    <div class="location-request-box">
+
+        <p>
+            You can request a change to your delivery location or address.
+            Your current delivery details will remain unchanged until
+            GREENBRO AGRO reviews and approves your request.
+        </p>
+
+    </div>
+
+    <div id="locationRequestMessage" class="hidden"
+         style="padding:12px; margin-top:15px; border-radius:8px; font-size:11px;">
+    </div>
+
+    <div id="existingLocationRequests" style="margin-top:18px;"></div>
+
+    <form id="locationRequestForm" style="margin-top:20px;">
+
+        <div class="tracking-grid">
+
+            <div class="tracking-item">
+                <label for="newDeliveryLocation">New Delivery Location</label>
+                <select id="newDeliveryLocation" required
+                    style="width:100%; padding:11px; margin-top:8px; border:1px solid #dce6dd; border-radius:7px;">
+                    <option value="">Loading delivery locations...</option>
+                </select>
+            </div>
+
+            <div class="tracking-item">
+                <label for="newRecipientName">Recipient Name</label>
+                <input type="text" id="newRecipientName" required
+                    placeholder="Enter recipient name"
+                    style="width:100%; padding:11px; margin-top:8px; border:1px solid #dce6dd; border-radius:7px;">
+            </div>
+
+            <div class="tracking-item">
+                <label for="newRecipientPhone">Recipient Phone</label>
+                <input type="tel" id="newRecipientPhone" required
+                    placeholder="Enter phone number"
+                    style="width:100%; padding:11px; margin-top:8px; border:1px solid #dce6dd; border-radius:7px;">
+            </div>
+
+            <div class="tracking-item">
+                <label for="newDeliveryAddress">New Delivery Address</label>
+                <input type="text" id="newDeliveryAddress" required
+                    placeholder="Enter full delivery address"
+                    style="width:100%; padding:11px; margin-top:8px; border:1px solid #dce6dd; border-radius:7px;">
+            </div>
+
+        </div>
+
+        <div style="margin-top:15px;">
+            <label for="newDeliveryLandmark">Landmark</label>
+            <input type="text" id="newDeliveryLandmark"
+                placeholder="Nearby landmark (optional)"
+                style="width:100%; padding:11px; margin-top:8px; border:1px solid #dce6dd; border-radius:7px;">
+        </div>
+
+        <div style="margin-top:15px;">
+            <label for="locationChangeReason">Reason for Change</label>
+            <textarea id="locationChangeReason" required rows="3"
+                placeholder="Tell us why you need to change your delivery details."
+                style="width:100%; padding:11px; margin-top:8px; border:1px solid #dce6dd; border-radius:7px; resize:vertical;"></textarea>
+        </div>
+
+        <div style="margin-top:20px;">
+
+            <strong style="font-size:12px; color:#174d2a;">
+                How would you like to receive a refund if your new delivery fee is lower?
+            </strong>
+
+            <div style="margin-top:12px; display:grid; gap:12px;">
+
+                <label style="font-size:11px;">
+                    <input type="radio" name="refundMethod"
+                        value="original_payment" checked>
+                    Refund to original payment method (Flutterwave)
+                </label>
+
+                <label style="font-size:11px;">
+                    <input type="radio" name="refundMethod"
+                        value="bank_account">
+                    Refund to my bank account
+                </label>
+
+            </div>
+
+        </div>
+
+        <div id="bankDetailsSection" class="hidden"
+             style="margin-top:15px;">
+
+            <div style="margin-bottom:12px;">
+                <label for="bankAccountName">Account Name</label>
+                <input type="text" id="bankAccountName"
+                    placeholder="Account holder's name"
+                    style="width:100%; padding:11px; margin-top:8px; border:1px solid #dce6dd; border-radius:7px;">
+            </div>
+
+            <div style="margin-bottom:12px;">
+                <label for="bankName">Bank Name</label>
+                <input type="text" id="bankName"
+                    placeholder="Enter bank name"
+                    style="width:100%; padding:11px; margin-top:8px; border:1px solid #dce6dd; border-radius:7px;">
+            </div>
+
+            <div>
+                <label for="bankAccountNumber">Account Number</label>
+                <input type="text" id="bankAccountNumber"
+                    inputmode="numeric" maxlength="10"
+                    placeholder="10-digit account number"
+                    style="width:100%; padding:11px; margin-top:8px; border:1px solid #dce6dd; border-radius:7px;">
+            </div>
+
+        </div>
+
+        <button type="submit" id="submitLocationRequest"
+            style="margin-top:20px; padding:13px 20px; background:#176333; color:white; border:none; border-radius:7px; font-weight:700; cursor:pointer;">
+            Submit Location Change Request
+        </button>
+
+    </form>
+
+</section>
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <!-- MOBILE NAVIGATION -->
+
+    <nav class="mobile-dashboard-nav">
+
+        <a href="dashboard.html" class="mobile-nav-link">
+            <span>⌂</span> Home
+        </a>
+
+        <a href="shop.html" class="mobile-nav-link">
+            <span>▤</span> Shop
+        </a>
+
+        <a href="orders.html" class="mobile-nav-link">
+            <span>▣</span> Orders
+        </a>
+
+        <a href="wallet.html" class="mobile-nav-link">
+            <span>▣</span> Wallet
+        </a>
+
+        <a href="more.html" class="mobile-nav-link active">
+            <span>☰</span> More
+        </a>
+
+    </nav>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+    (function () {
+
+        "use strict";
+
+        // API CONFIGURATION
+
+        const API_BASE =
+            window.location.hostname === "localhost" ||
+            window.location.hostname === "127.0.0.1"
+                ? "http://localhost:5000"
+                : "https://greenbro-agro.onrender.com";
+
+
+        // CUSTOMER LOGIN
+
+        const token = localStorage.getItem("greenbroToken");
+        const savedUser = localStorage.getItem("greenbroUser");
+
+        let user = null;
+
+        try {
+            user = JSON.parse(savedUser);
+        } catch (error) {
+            user = null;
+        }
+
+        if (!token || !user) {
+            window.location.href = "login.html";
+            return;
+        }
+
+        document.getElementById("customerName").textContent =
+            user.fullName ? user.fullName.split(" ")[0] : "Customer";
+
+
+        // SIDEBAR TOGGLE
+
+        const sidebarToggle = document.getElementById("sidebarToggle");
+        const dashboardSidebar = document.querySelector(".dashboard-sidebar");
+
+        if (window.innerWidth <= 650) {
+            dashboardSidebar.classList.add("sidebar-collapsed");
+            document.body.classList.add("sidebar-closed");
+            sidebarToggle.setAttribute("aria-expanded", "false");
+        }
+
+        sidebarToggle.addEventListener("click", function () {
+
+            dashboardSidebar.classList.toggle("sidebar-collapsed");
+            document.body.classList.toggle("sidebar-closed");
+
+            const isOpen =
+                !dashboardSidebar.classList.contains("sidebar-collapsed");
+
+            sidebarToggle.setAttribute("aria-expanded", String(isOpen));
+
+            sidebarToggle.setAttribute(
+                "aria-label",
+                isOpen ? "Close navigation menu" : "Open navigation menu"
+            );
+
+        });
+
+
+        // LOGOUT
+
+        document.getElementById("logoutButton")
+            .addEventListener("click", function () {
+
+                localStorage.removeItem("greenbroToken");
+                localStorage.removeItem("greenbroUser");
+
+                window.location.href = "login.html";
+
+            });
+
+
+        // HELPERS
+
+        function setText(id, value) {
+            document.getElementById(id).textContent =
+                value === null || value === undefined || value === ""
+                    ? "Not provided"
+                    : value;
+        }
+
+        function formatMoney(amount) {
+            const value = Number(amount || 0);
+
+            return "₦" + value.toLocaleString("en-NG", {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            });
+        }
+
+        function formatDate(dateValue) {
+
+            if (!dateValue) return "Not available";
+
+            const date = new Date(dateValue);
+
+            if (Number.isNaN(date.getTime())) {
+                return "Not available";
+            }
+
+            return date.toLocaleDateString("en-NG", {
+                day: "numeric",
+                month: "long",
+                year: "numeric"
+            });
+
+        }
+
+        function formatPaymentPlan(plan) {
+
+            const plans = {
+                full: "Full payment",
+                twice: "Two instalments",
+                monthly: "Monthly arrangement",
+                end: "End-of-cycle payment"
+            };
+
+            return plans[plan] || "Not specified";
+
+        }
+
+
+        // PAYMENT HISTORY
+
+        function displayPaymentHistory(payments) {
+
+            const container = document.getElementById("paymentHistory");
+            container.innerHTML = "";
+
+            if (!Array.isArray(payments) || payments.length === 0) {
+
+                container.innerHTML =
+                    '<div class="empty-history">No payment records found yet.</div>';
+
+                return;
+            }
+
+            payments.forEach(function (payment) {
+
+                const row = document.createElement("div");
+                row.className = "payment-row";
+
+                const left = document.createElement("div");
+
+                const title = document.createElement("div");
+                title.className = "payment-title";
+                title.textContent =
+                    payment.paymentType === "initial"
+                        ? "Initial Contribution Payment"
+                        : "Contribution Payment";
+
+                const subtitle = document.createElement("div");
+                subtitle.className = "payment-subtitle";
+                subtitle.textContent =
+                    formatDate(payment.paidAt || payment.createdAt) +
+                    " · Reference: " +
+                    (payment.reference || "Not available");
+
+                left.appendChild(title);
+                left.appendChild(subtitle);
+
+                const right = document.createElement("div");
+                right.className = "payment-right";
+
+                const amount = document.createElement("div");
+                amount.className = "payment-amount";
+                amount.textContent = formatMoney(payment.amount);
+
+                const status = document.createElement("span");
+                status.className =
+                    "payment-status " +
+                    (payment.status === "pending"
+                        ? "pending"
+                        : payment.status === "failed"
+                            ? "failed"
+                            : "");
+
+                status.textContent = payment.status || "Unknown";
+
+                right.appendChild(amount);
+                right.appendChild(status);
+
+                row.appendChild(left);
+                row.appendChild(right);
+
+                container.appendChild(row);
+
+            });
+
+        }
+
+
+        // LOAD CONTRIBUTION DETAILS
+
+        async function loadContributionDetails() {
+
+            const loading = document.getElementById("loadingMessage");
+            const errorBox = document.getElementById("errorMessage");
+            const content = document.getElementById("detailsContent");
+
+            const params = new URLSearchParams(window.location.search);
+            const orderId = params.get("id");
+
+            if (!orderId) {
+
+                loading.classList.add("hidden");
+                errorBox.textContent =
+                    "Contribution ID is missing. Please return to My Contributions and select a subscription.";
+
+                errorBox.classList.remove("hidden");
+                return;
+
+            }
+
+            try {
+
+                const response = await fetch(
+                    `${API_BASE}/api/contribution-orders/my-orders/${encodeURIComponent(orderId)}`,
+                    {
+                        method: "GET",
+                        headers: {
+                            "Authorization": `Bearer ${token}`
+                        }
+                    }
+                );
+
+                const data = await response.json().catch(() => ({}));
+
+                if (!response.ok || !data.success || !data.order) {
+                    throw new Error(
+                        data.message || "Unable to load your contribution details."
+                    );
+                }
+
+                const order = data.order;
+                const snapshot = order.packageSnapshot || {};
+                const delivery = order.delivery || {};
+
+                const total = Number(order.totalAmount || 0);
+                const paid = Number(order.amountPaid || 0);
+
+                const outstanding = Number(
+                    order.outstandingBalance ??
+                    Math.max(total - paid, 0)
+                );
+
+                const percentage = total > 0
+                    ? Math.min(100, Math.max(0, paid / total * 100))
+                    : 0;
+
+
+                // OVERVIEW
+
+                setText(
+                    "cycleCode",
+                    order.contributionNumber || "Awaiting activation"
+                );
+
+                setText(
+                    "packageName",
+                    snapshot.name || order.contributionPackage?.name || "Contribution Package"
+                );
+
+                const status = document.getElementById("orderStatus");
+
+                status.textContent = order.status || "Unknown";
+
+                status.className = "status-badge";
+
+                if (order.status === "pending") {
+                    status.classList.add("status-pending");
+                } else if (order.status === "completed") {
+                    status.classList.add("status-completed");
+                } else if (order.status === "cancelled") {
+                    status.classList.add("status-cancelled");
+                }
+
+                const slots = Number(order.slots || 1);
+
+                setText(
+                    "slots",
+                    slots + (slots === 1 ? " Slot" : " Slots")
+                );
+
+                setText(
+                    "duration",
+                    snapshot.contributionDuration
+                        ? snapshot.contributionDuration + " Months"
+                        : "Duration not available"
+                );
+
+                setText(
+                    "paymentPlan",
+                    formatPaymentPlan(delivery.paymentPlan)
+                );
+
+
+                // PAYMENT OVERVIEW
+
+                setText("totalAmount", formatMoney(total));
+                setText("amountPaid", formatMoney(paid));
+                setText("outstandingBalance", formatMoney(outstanding));
+
+                document.getElementById("progressFill").style.width =
+                    percentage + "%";
+
+                setText("progressPercentage", percentage.toFixed(1) + "%");
+
+
+                // CONTRIBUTION SCHEDULE
+
+                setText(
+                    "monthlyAmount",
+                    formatMoney(
+                        Number(snapshot.monthlyContribution || 0) * slots
+                    )
+                );
+
+                setText("subscriptionDate", formatDate(order.createdAt));
+                setText("startDate", formatDate(order.startDate));
+                setText("nextPaymentDate", formatDate(order.nextPaymentDate));
+
+
+                // DELIVERY TRACKING
+
+                setText("deliveryArea", delivery.areaName);
+                setText("recipientName", delivery.recipientName);
+                setText("recipientPhone", delivery.recipientPhone);
+                setText("deliveryFee", formatMoney(delivery.totalDeliveryFee));
+                setText("deliveryPaid", formatMoney(delivery.deliveryAmountPaid));
+                setText(
+                    "deliveryBalance",
+                    formatMoney(delivery.deliveryOutstandingBalance)
+                );
+
+                setText("deliveryAddress", delivery.deliveryAddress);
+                setText("deliveryLandmark", delivery.landmark);
+
+
+                // PAYMENT HISTORY
+
+                displayPaymentHistory(data.payments || []);
+
+
+                loading.classList.add("hidden");
+                errorBox.classList.add("hidden");
+                content.classList.remove("hidden");
+
+            } catch (error) {
+
+                console.error("Contribution details error:", error);
+
+                loading.classList.add("hidden");
+
+                errorBox.textContent =
+                    error.message || "Something went wrong while loading your contribution.";
+
+                errorBox.classList.remove("hidden");
+
+            }
+
+        }
+
+
+        loadContributionDetails();
+
+    })();
+    </script>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

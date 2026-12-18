@@ -8,32 +8,89 @@
     <link rel="stylesheet" href="style.css">
 </head>
 
-<body class="package-page">
+<body class="customer-dashboard package-page">
 
-    <div class="package-layout">
+    
+<!-- SIDEBAR -->
+<aside class="dashboard-sidebar">
 
-        <aside class="dashboard-sidebar">
-            <h2>GREENBRO <span>AGRO</span></h2>
-            <nav>
-                <a href="dashboard.html">Dashboard</a>
-                <a href="orders.html">My Orders</a>
-                <a href="contributions.html">My Contributions</a>
-                <a href="shop.html">Shop Foodstuffs</a>
-                <a href="dashboard.html">My Profile</a>
-                <a href="dashboard.html">Settings</a>
-                <a href="#" onclick="logout()">Logout</a>
-            </nav>
-        </aside>
+    <div class="dashboard-logo">
+        <a href="dashboard.html">
+            <img src="image/logo.png" alt="GREENBRO AGRO">
+        </a>
+    </div>
+
+    <div class="sidebar-menu">
+
+        <p class="menu-heading">MAIN MENU</p>
+
+        <a href="dashboard.html" class="sidebar-link">
+            <span>⌂</span> Home
+        </a>
+
+        <a href="shop.html" class="sidebar-link">
+            <span>▤</span> Shop
+        </a>
+
+        <a href="orders.html" class="sidebar-link">
+            <span>▣</span> My Orders
+        </a>
+
+        <a href="contributions.html" class="sidebar-link active">
+            <span>◉</span> My Contributions
+        </a>
+
+        <a href="wallet.html" class="sidebar-link">
+            <span>▣</span> My Wallet
+        </a>
+
+        <p class="menu-heading account-heading">ACCOUNT</p>
+
+        <a href="profile.html" class="sidebar-link">
+            <span>♙</span> My Profile
+        </a>
+
+        <a href="delivery-details.html" class="sidebar-link">
+            <span>⌖</span> Delivery Details
+        </a>
+
+        <a href="settings.html" class="sidebar-link">
+            <span>⚙</span> Settings
+        </a>
+
+    </div>
+
+    <button type="button" class="sidebar-logout" onclick="logout()">
+        ⇥ Logout
+    </button>
+
+</aside>
 
         <main class="package-main">
 
-            <header class="package-header">
-                <p>GREENBRO AGRO / CUSTOM PACKAGE</p>
-                <h1>Build Your Own Package</h1>
-                <p>Select the foodstuffs you want and create your own package.</p>
-            </header>
+            
+<!-- TOP BAR -->
+<header class="dashboard-topbar package-topbar">
 
-            <section class="package-instructions">
+    <a href="start-contribution.html"
+       class="package-back-arrow"
+       aria-label="Back">
+        ←
+    </a>
+
+    <button type="button" id="sidebarToggle"
+        class="sidebar-toggle"
+        aria-label="Open navigation menu"
+        aria-expanded="true">
+        ☰
+    </button>
+
+    <div class="package-topbar-text">
+        <h2>Build My Package</h2>
+        <p>Select your preferred foodstuffs and build your package.</p>
+    </div>
+
+</header>           <section class="package-instructions">
                 <h3>Build your package your way!</h3>
                 <p>Choose a foodstuff from the list below, select your preferred options and add it to your package. You can add as many items as you need.</p>
             </section>
@@ -103,9 +160,64 @@
         </main>
     </div>
 
+
+    <!-- MOBILE NAVIGATION -->
+<nav class="mobile-dashboard-nav">
+
+    <a href="dashboard.html" class="mobile-nav-link">
+        <span>⌂</span> Home
+    </a>
+
+    <a href="shop.html" class="mobile-nav-link">
+        <span>▤</span> Shop
+    </a>
+
+    <a href="orders.html" class="mobile-nav-link">
+        <span>▣</span> Orders
+    </a>
+
+    <a href="wallet.html" class="mobile-nav-link">
+        <span>▣</span> Wallet
+    </a>
+
+    <a href="more.html" class="mobile-nav-link active">
+        <span>☰</span> More
+    </a>
+
+</nav>
+
     <script src="script.js"></script>
 
     <script>
+
+// SIDEBAR TOGGLE
+const sidebarToggle = document.getElementById("sidebarToggle");
+const dashboardSidebar = document.querySelector(".dashboard-sidebar");
+
+// Start with sidebar closed on mobile
+if (window.innerWidth <= 650) {
+    dashboardSidebar.classList.add("sidebar-collapsed");
+    document.body.classList.add("sidebar-closed");
+    sidebarToggle.setAttribute("aria-expanded", "false");
+}
+
+sidebarToggle.addEventListener("click", function () {
+
+    dashboardSidebar.classList.toggle("sidebar-collapsed");
+
+    document.body.classList.toggle("sidebar-closed");
+
+    const isOpen = !dashboardSidebar.classList.contains("sidebar-collapsed");
+
+    sidebarToggle.setAttribute("aria-expanded", isOpen);
+
+    sidebarToggle.setAttribute(
+        "aria-label",
+        isOpen ? "Close navigation menu" : "Open navigation menu"
+    );
+
+});
+
         const foodConfigurations = {
             rice: {
                 title: "Rice",

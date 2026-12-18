@@ -1,0 +1,960 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Orders | GREENBRO AGRO</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="admin-dashboard">
+
+   <!-- ADMIN SIDEBAR -->
+<aside class="dashboard-sidebar">
+
+    <!-- LOGO -->
+    <div class="dashboard-logo">
+        <a href="admin-dashboard.html">
+            <img src="image/logo.png" alt="GREENBRO AGRO Logo">
+        </a>
+    </div>
+
+    <nav class="sidebar-nav">
+
+        <!-- HOME -->
+        <a href="admin-dashboard.html" class="sidebar-link">
+            <span class="sidebar-icon">⌂</span>
+            <span>Home</span>
+        </a>
+
+        <!-- MANAGE SHOP -->
+        <div class="sidebar-menu-group">
+
+            <button type="button"
+                class="sidebar-dropdown-toggle open"
+                data-menu="shopSubmenu"
+                aria-expanded="true">
+
+                <span class="sidebar-menu-title">
+                    <span class="sidebar-icon">▤</span>
+                    <span>Manage Shop</span>
+                </span>
+
+                <span class="sidebar-arrow">⌄</span>
+            </button>
+
+            <div class="sidebar-submenu show" id="shopSubmenu">
+
+                <a href="admin-products.html" class="sidebar-sublink">
+                    Manage Products
+                </a>
+
+                <a href="admin-orders.html" class="sidebar-sublink active">
+                    Manage Orders
+                </a>
+
+            </div>
+        </div>
+
+        <!-- MANAGE CONTRIBUTION -->
+        <div class="sidebar-menu-group">
+
+            <button type="button"
+                class="sidebar-dropdown-toggle"
+                data-menu="contributionSubmenu"
+                aria-expanded="false">
+
+                <span class="sidebar-menu-title">
+                    <span class="sidebar-icon">▣</span>
+                    <span>Manage Contribution</span>
+                </span>
+
+                <span class="sidebar-arrow">⌄</span>
+            </button>
+
+            <div class="sidebar-submenu" id="contributionSubmenu">
+
+                <a href="admin-contribution-packages.html"
+                   class="sidebar-sublink">
+                    Manage Contribution Packages
+                </a>
+
+                <a href="admin-contribution-orders.html"
+                   class="sidebar-sublink">
+                    Manage Contribution Orders
+                </a>
+
+            </div>
+                </div>
+
+        <!-- MANAGE LOCATION REQUESTS -->
+        <a href="admin-location-requests.html"
+           class="sidebar-link">
+
+            <span class="sidebar-icon">⌖</span>
+            <span>Manage Location Requests</span>
+        </a>
+
+        <!-- CUSTOMERS -->
+        <a href="admin-customers.html" class="sidebar-link">
+            <span class="sidebar-icon">♙</span>
+            <span>Customers</span>
+        </a>
+
+        <!-- DELIVERY LOCATIONS -->
+        <a href="admin-delivery-locations.html" class="sidebar-link">
+            <span class="sidebar-icon">⌖</span>
+            <span>Delivery Locations</span>
+        </a>
+
+        <!-- SUPER ADMIN ONLY -->
+        <a href="admin-management.html"
+           id="adminManagementLink"
+           class="sidebar-link"
+           style="display: none;">
+
+            <span class="sidebar-icon">♙</span>
+            <span>Admin Management</span>
+        </a>
+
+        <!-- VIEW WEBSITE -->
+        <a href="index.html" class="sidebar-link">
+            <span class="sidebar-icon">↗</span>
+            <span>View Website</span>
+        </a>
+
+    </nav>
+
+    <button type="button" id="logoutButton">Logout</button>
+
+</aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="dashboard-main">
+
+        <header class="dashboard-header">
+            <h1>Manage Orders</h1>
+            <p>View customer orders and manage fulfilment.</p>
+        </header>
+
+        <section class="dashboard-content">
+
+            <!-- ORDER SUMMARY -->
+            <div class="orders-summary">
+
+                <div class="dashboard-card">
+                    <h3>Total Orders</h3>
+                    <p id="totalOrders">0</p>
+                </div>
+
+                <div class="dashboard-card">
+                    <h3>Pending Orders</h3>
+                    <p id="pendingOrders">0</p>
+                </div>
+
+                <div class="dashboard-card">
+                    <h3>Delivered Orders</h3>
+                    <p id="deliveredOrders">0</p>
+                </div>
+
+            </div>
+
+
+            <!-- SEARCH AND FILTER -->
+            <div class="orders-toolbar">
+
+                <input
+                    type="text"
+                    id="orderSearch"
+                    placeholder="Search by order ID or customer name"
+                >
+
+                <select id="statusFilter">
+                    <option value="">All Order Statuses</option>
+                    <option value="Pending">Pending</option>
+                    <option value="Confirmed">Confirmed</option>
+                    <option value="Processing">Processing</option>
+                    <option value="Dispatched">Dispatched</option>
+                    <option value="Delivered">Delivered</option>
+                </select>
+
+            </div>
+
+
+            <div id="ordersMessage"></div>
+
+            <!-- ORDERS TABLE -->
+            <div id="ordersContainer">
+                <p>Loading orders...</p>
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- ORDER DETAILS POPUP -->
+    <div id="orderDetailsModal" class="order-modal">
+
+        <div class="order-modal-content">
+
+            <button
+                type="button"
+                id="closeOrderModal"
+                class="close-order-modal">
+                &times;
+            </button>
+
+            <h2>Order Details</h2>
+
+            <div id="orderDetailsContent"></div>
+
+        </div>
+
+    </div>
+
+
+    <!-- JAVASCRIPT -->
+    <script>
+
+        // =====================================
+        // 1. AUTHENTICATION AND ACCESS CONTROL
+        // =====================================
+
+        const token = localStorage.getItem("greenbroToken");
+        const savedUser = localStorage.getItem("greenbroUser");
+
+        let user = null;
+
+        if (!token || !savedUser) {
+
+            window.location.href = "login.html";
+
+        } else {
+
+            try {
+
+                user = JSON.parse(savedUser);
+
+                if (!["admin", "superadmin"].includes(user.role)) {
+                    window.location.href = "dashboard.html";
+                }
+
+            } catch (error) {
+
+                localStorage.removeItem("greenbroToken");
+                localStorage.removeItem("greenbroUser");
+
+                window.location.href = "login.html";
+
+            }
+
+        }
+
+
+        // =====================================
+        // 2. SHOW SUPER ADMIN MENU
+        // =====================================
+
+        if (user && user.role === "superadmin") {
+
+            document.getElementById("adminManagementLink").style.display = "block";
+
+        }
+
+
+        // =====================================
+        // 3. LOGOUT
+        // =====================================
+
+        document.getElementById("logoutButton").addEventListener("click", function () {
+
+            localStorage.removeItem("greenbroToken");
+            localStorage.removeItem("greenbroUser");
+
+            window.location.href = "login.html";
+
+        });
+
+
+        // =====================================
+        // 4. API CONNECTION
+        // =====================================
+
+        const API_BASE =
+            window.location.hostname === "localhost" ||
+            window.location.hostname === "127.0.0.1"
+                ? "http://localhost:5000"
+                : "";
+
+
+        // =====================================
+        // 5. ELEMENTS AND VARIABLES
+        // =====================================
+
+        const ordersContainer = document.getElementById("ordersContainer");
+
+        const ordersMessage = document.getElementById("ordersMessage");
+
+        const orderDetailsModal = document.getElementById("orderDetailsModal");
+
+        const orderDetailsContent = document.getElementById("orderDetailsContent");
+
+        const closeOrderModal = document.getElementById("closeOrderModal");
+
+        let allOrders = [];
+
+
+        // =====================================
+        // 6. ESCAPE HTML
+        // =====================================
+
+        function escapeHTML(value) {
+
+            return String(value ?? "").replace(/[&<>"']/g, function (char) {
+
+                return {
+                    "&": "&amp;",
+                    "<": "&lt;",
+                    ">": "&gt;",
+                    '"': "&quot;",
+                    "'": "&#039;"
+                }[char];
+
+            });
+
+        }
+
+
+        // =====================================
+        // 7. FORMAT MONEY
+        // =====================================
+
+        function formatMoney(amount) {
+
+            return "₦" + Number(amount || 0).toLocaleString("en-NG", {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            });
+
+        }
+
+
+        // =====================================
+        // 8. FORMAT DATE
+        // =====================================
+
+        function formatDate(date) {
+
+            return new Date(date).toLocaleString("en-NG", {
+                dateStyle: "medium",
+                timeStyle: "short"
+            });
+
+        }
+
+
+        // =====================================
+        // 9. LOAD ALL ORDERS
+        // =====================================
+
+        async function loadOrders() {
+
+            try {
+
+                ordersContainer.innerHTML = "<p>Loading orders...</p>";
+
+                const response = await fetch(
+                    `${API_BASE}/api/orders/admin/all`,
+                    {
+                        headers: {
+                            Authorization: `Bearer ${token}`
+                        }
+                    }
+                );
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(data.message || "Unable to load orders.");
+                }
+
+                allOrders = data.orders || [];
+
+
+                // UPDATE SUMMARY
+
+                document.getElementById("totalOrders").textContent =
+                    allOrders.length;
+
+                document.getElementById("pendingOrders").textContent =
+                    allOrders.filter(order =>
+                        order.orderStatus === "Pending"
+                    ).length;
+
+                document.getElementById("deliveredOrders").textContent =
+                    allOrders.filter(order =>
+                        order.orderStatus === "Delivered"
+                    ).length;
+
+
+                displayOrders(allOrders);
+
+            } catch (error) {
+
+                ordersContainer.innerHTML = "";
+
+                ordersMessage.textContent = error.message;
+
+            }
+
+        }
+
+
+        // =====================================
+        // 10. DISPLAY ORDERS
+        // =====================================
+
+        function displayOrders(orders) {
+
+            if (orders.length === 0) {
+
+                ordersContainer.innerHTML = "<p>No orders found.</p>";
+
+                return;
+
+            }
+
+
+            ordersContainer.innerHTML = `
+
+                <div class="orders-table-wrapper">
+
+                    <table class="orders-table">
+
+                        <thead>
+
+                            <tr>
+                                <th>Order ID</th>
+                                <th>Customer</th>
+                                <th>Date</th>
+                                <th>Items</th>
+                                <th>Total</th>
+                                <th>Payment</th>
+                                <th>Order Status</th>
+                                <th>Action</th>
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody>
+
+                            ${orders.map(order => {
+
+                                const customer = order.customer || {};
+
+                                const itemCount = (order.items || []).length;
+
+                                return `
+
+                                    <tr>
+
+                                        <td>
+                                            ${escapeHTML(order.orderNumber || "Reference pending")}
+                                        </td>
+
+                                        <td>
+                                            ${escapeHTML(customer.fullName || "Unknown")}
+                                        </td>
+
+                                        <td>
+                                            ${escapeHTML(
+                                                new Date(order.createdAt).toLocaleDateString("en-NG")
+                                            )}
+                                        </td>
+
+                                        <td>
+                                            ${itemCount} item(s)
+                                        </td>
+
+                                        <td>
+                                            ${formatMoney(order.totalAmount)}
+                                        </td>
+
+                                        <td>
+                                            ${escapeHTML(order.paymentStatus || "Unpaid")}
+                                        </td>
+
+                                        <td>
+
+                                            <select
+                                                class="order-status-select"
+                                                data-id="${escapeHTML(order._id)}">
+
+                                                ${[
+                                                    "Pending",
+                                                    "Confirmed",
+                                                    "Processing",
+                                                    "Dispatched",
+                                                    "Delivered"
+                                                ].map(status => `
+
+                                                    <option
+                                                        value="${status}"
+                                                        ${order.orderStatus === status ? "selected" : ""}>
+
+                                                        ${status}
+
+                                                    </option>
+
+                                                `).join("")}
+
+                                            </select>
+
+                                        </td>
+
+
+                                        <td>
+
+                                            <div class="order-actions">
+
+                                                <button
+                                                    type="button"
+                                                    class="view-order-button"
+                                                    data-id="${escapeHTML(order._id)}">
+
+                                                    View Details
+
+                                                </button>
+
+
+                                                <button
+                                                    type="button"
+                                                    class="update-order-button"
+                                                    data-id="${escapeHTML(order._id)}">
+
+                                                    Update
+
+                                                </button>
+
+                                            </div>
+
+                                        </td>
+
+                                    </tr>
+
+                                `;
+
+                            }).join("")}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            `;
+
+        }
+
+
+        // =====================================
+        // 11. SEARCH AND FILTER ORDERS
+        // =====================================
+
+        function filterOrders() {
+
+            const search = document.getElementById("orderSearch").value.toLowerCase();
+
+            const status = document.getElementById("statusFilter").value;
+
+
+            const filteredOrders = allOrders.filter(order => {
+
+                const customerName = order.customer?.fullName || "";
+
+                const orderNumber = order.orderNumber || "";
+
+                const orderId = order._id || "";
+
+
+                const matchesSearch =
+
+                    customerName.toLowerCase().includes(search) ||
+
+                    orderNumber.toLowerCase().includes(search) ||
+
+                    orderId.toLowerCase().includes(search);
+
+
+                const matchesStatus =
+
+                    !status || order.orderStatus === status;
+
+
+                return matchesSearch && matchesStatus;
+
+            });
+
+
+            displayOrders(filteredOrders);
+
+        }
+
+
+        document.getElementById("orderSearch").addEventListener(
+            "input",
+            filterOrders
+        );
+
+
+        document.getElementById("statusFilter").addEventListener(
+            "change",
+            filterOrders
+        );
+
+
+        // =====================================
+        // 12. VIEW ORDER DETAILS
+        // =====================================
+
+        ordersContainer.addEventListener("click", function (event) {
+
+            const button = event.target.closest(".view-order-button");
+
+            if (!button) return;
+
+
+            const order = allOrders.find(item =>
+                item._id === button.dataset.id
+            );
+
+            if (!order) return;
+
+
+            const customer = order.customer || {};
+
+            const delivery = order.deliveryDetails || {};
+
+
+            const itemsHTML = (order.items || []).map(item => `
+
+                <tr>
+
+                    <td>${escapeHTML(item.productName)}</td>
+
+                    <td>${escapeHTML(item.brand || "-")}</td>
+
+                    <td>${Number(item.quantity)}</td>
+
+                    <td>
+                        ${escapeHTML(
+                            [item.size, item.unit].filter(Boolean).join(" ") || "-"
+                        )}
+                    </td>
+
+                    <td>${formatMoney(item.price)}</td>
+
+                    <td>
+                        ${formatMoney(Number(item.price || 0) * Number(item.quantity || 0))}
+                    </td>
+
+                </tr>
+
+            `).join("");
+
+
+            orderDetailsContent.innerHTML = `
+
+                <div class="order-detail-section">
+
+                    <h3>Order Information</h3>
+
+                    <p>
+                        <strong>Order Reference:</strong>
+                        ${escapeHTML(order.orderNumber || "Reference pending")}
+                    </p>
+
+                    <p>
+                        <strong>Date:</strong>
+                        ${escapeHTML(formatDate(order.createdAt))}
+                    </p>
+
+                    <p>
+                        <strong>Order Status:</strong>
+                        ${escapeHTML(order.orderStatus || "Pending")}
+                    </p>
+
+                    <p>
+                        <strong>Payment Status:</strong>
+                        ${escapeHTML(order.paymentStatus || "Unpaid")}
+                    </p>
+
+                </div>
+
+
+                <div class="order-detail-section">
+
+                    <h3>Customer Information</h3>
+
+                    <p>
+                        <strong>Name:</strong>
+                        ${escapeHTML(customer.fullName || "Unknown")}
+                    </p>
+
+                    <p>
+                        <strong>Email:</strong>
+                        ${escapeHTML(customer.email || "Not available")}
+                    </p>
+
+                    <p>
+                        <strong>Phone:</strong>
+                        ${escapeHTML(customer.phone || "Not available")}
+                    </p>
+
+                </div>
+
+
+                <div class="order-detail-section">
+
+                    <h3>Delivery Information</h3>
+
+                    <p>
+                        <strong>Recipient:</strong>
+                        ${escapeHTML(delivery.recipientName || "Not provided")}
+                    </p>
+
+                    <p>
+                        <strong>Delivery Phone:</strong>
+                        ${escapeHTML(delivery.deliveryPhone || "Not provided")}
+                    </p>
+
+                    <p>
+                        <strong>State:</strong>
+                        ${escapeHTML(delivery.state || "Not provided")}
+                    </p>
+
+                    <p>
+                        <strong>LGA:</strong>
+                        ${escapeHTML(delivery.lga || "Not provided")}
+                    </p>
+
+                    <p>
+                        <strong>Address:</strong>
+                        ${escapeHTML(delivery.address || "Not provided")}
+                    </p>
+
+                    <p>
+                        <strong>Landmark:</strong>
+                        ${escapeHTML(delivery.landmark || "None")}
+                    </p>
+
+                </div>
+
+
+                <div class="order-detail-section">
+
+                    <h3>Items Ordered</h3>
+
+                    <div style="overflow-x: auto;">
+
+                        <table class="order-detail-items">
+
+                            <thead>
+
+                                <tr>
+                                    <th>Product</th>
+                                    <th>Brand</th>
+                                    <th>Qty</th>
+                                    <th>Size</th>
+                                    <th>Price</th>
+                                    <th>Subtotal</th>
+                                </tr>
+
+                            </thead>
+
+                            <tbody>
+                                ${itemsHTML}
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+
+                <h3>
+                    Grand Total: ${formatMoney(order.totalAmount)}
+                </h3>
+
+            `;
+
+
+            orderDetailsModal.style.display = "flex";
+
+        });
+
+
+        // =====================================
+        // 13. CLOSE ORDER DETAILS POPUP
+        // =====================================
+
+        closeOrderModal.addEventListener("click", function () {
+
+            orderDetailsModal.style.display = "none";
+
+        });
+
+
+        orderDetailsModal.addEventListener("click", function (event) {
+
+            if (event.target === orderDetailsModal) {
+
+                orderDetailsModal.style.display = "none";
+
+            }
+
+        });
+
+
+        // =====================================
+        // 14. UPDATE ORDER STATUS
+        // =====================================
+
+        ordersContainer.addEventListener("click", async function (event) {
+
+            const button = event.target.closest(".update-order-button");
+
+            if (!button) return;
+
+
+            const orderId = button.dataset.id;
+
+
+            const select = ordersContainer.querySelector(
+                `.order-status-select[data-id="${orderId}"]`
+            );
+
+
+            if (!select) return;
+
+
+            const newStatus = select.value;
+
+
+            button.disabled = true;
+
+            button.textContent = "Updating...";
+
+
+            try {
+
+                const response = await fetch(
+                    `${API_BASE}/api/orders/admin/${orderId}/status`,
+                    {
+                        method: "PUT",
+
+                        headers: {
+                            "Content-Type": "application/json",
+                            Authorization: `Bearer ${token}`
+                        },
+
+                        body: JSON.stringify({
+                            status: newStatus
+                        })
+
+                    }
+                );
+
+
+                const data = await response.json();
+
+
+                if (!response.ok) {
+
+                    throw new Error(
+                        data.message || "Unable to update order."
+                    );
+
+                }
+
+
+                ordersMessage.textContent =
+                    "Order status updated successfully.";
+
+                ordersMessage.style.color = "#287a3d";
+
+
+                await loadOrders();
+
+
+            } catch (error) {
+
+                ordersMessage.textContent = error.message;
+
+                ordersMessage.style.color = "#b42318";
+
+
+            } finally {
+
+                button.disabled = false;
+
+                button.textContent = "Update";
+
+            }
+
+        });
+
+
+        // =====================================
+        // 15. LOAD ORDERS WHEN PAGE OPENS
+        // =====================================
+
+        if (token && user && ["admin", "superadmin"].includes(user.role)) {
+
+            loadOrders();
+
+        }
+
+    </script>
+<script>
+    // ADMIN SIDEBAR DROPDOWN FUNCTIONALITY
+
+    document.querySelectorAll(".sidebar-dropdown-toggle").forEach(button => {
+
+        button.addEventListener("click", function () {
+
+            const menuId = this.getAttribute("data-menu");
+            const submenu = document.getElementById(menuId);
+
+            if (!submenu) return;
+
+            const shouldOpen = !submenu.classList.contains("show");
+
+            document.querySelectorAll(".sidebar-submenu").forEach(menu => {
+                menu.classList.remove("show");
+            });
+
+            document.querySelectorAll(".sidebar-dropdown-toggle").forEach(toggle => {
+                toggle.classList.remove("open");
+                toggle.setAttribute("aria-expanded", "false");
+            });
+
+            if (shouldOpen) {
+                submenu.classList.add("show");
+                this.classList.add("open");
+                this.setAttribute("aria-expanded", "true");
+            }
+
+        });
+
+    });
+</script>
+
+<script src="admin-permissions.js"></script>
+</body>
+</html>

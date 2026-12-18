@@ -1,6 +1,7 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -10,26 +11,129 @@
 
 <body class="admin-dashboard">
 
-    <aside class="dashboard-sidebar">
+<!-- ADMIN SIDEBAR -->
+<aside class="dashboard-sidebar">
 
-        <div class="dashboard-logo">
-            <a href="admin-dashboard.html">
-                <img src="image/logo.png" alt="GREENBRO AGRO Logo">
-            </a>
+    <!-- LOGO -->
+    <div class="dashboard-logo">
+        <a href="admin-dashboard.html">
+            <img src="image/logo.png" alt="GREENBRO AGRO Logo">
+        </a>
+    </div>
+
+    <nav class="sidebar-nav">
+
+        <!-- HOME -->
+        <a href="admin-dashboard.html" class="sidebar-link">
+            <span class="sidebar-icon">⌂</span>
+            <span>Home</span>
+        </a>
+
+        <!-- MANAGE SHOP -->
+        <div class="sidebar-menu-group">
+
+            <button type="button"
+                class="sidebar-dropdown-toggle open"
+                data-menu="shopSubmenu"
+                aria-expanded="true">
+
+                <span class="sidebar-menu-title">
+                    <span class="sidebar-icon">▤</span>
+                    <span>Manage Shop</span>
+                </span>
+
+                <span class="sidebar-arrow">⌄</span>
+            </button>
+
+            <div class="sidebar-submenu show" id="shopSubmenu">
+
+                <a href="admin-products.html"
+                   class="sidebar-sublink active">
+                    Manage Products
+                </a>
+
+                <a href="admin-orders.html"
+                   class="sidebar-sublink">
+                    Manage Orders
+                </a>
+
+            </div>
         </div>
 
-        <nav class="sidebar-nav">
-            <a href="admin-dashboard.html">Dashboard</a>
-            <a href="admin-products.html" class="active">Manage Products</a>
-            <a href="admin-orders.html">Manage Orders</a>
-            <a href="admin-customers.html">Customers</a>
-            <a href="index.html">View Website</a>
-        </nav>
+        <!-- MANAGE CONTRIBUTION -->
+        <div class="sidebar-menu-group">
 
-        <button id="logoutButton">Logout</button>
+            <button type="button"
+                class="sidebar-dropdown-toggle"
+                data-menu="contributionSubmenu"
+                aria-expanded="false">
 
-    </aside>
+                <span class="sidebar-menu-title">
+                    <span class="sidebar-icon">▣</span>
+                    <span>Manage Contribution</span>
+                </span>
 
+                <span class="sidebar-arrow">⌄</span>
+            </button>
+
+            <div class="sidebar-submenu" id="contributionSubmenu">
+
+                <a href="admin-contribution-packages.html"
+                   class="sidebar-sublink">
+                    Manage Contribution Packages
+                </a>
+
+                <a href="admin-contribution-orders.html"
+                   class="sidebar-sublink">
+                    Manage Contribution Orders
+                </a>
+
+            </div>
+                </div>
+
+        <!-- MANAGE LOCATION REQUESTS -->
+        <a href="admin-location-requests.html"
+           class="sidebar-link">
+
+            <span class="sidebar-icon">⌖</span>
+            <span>Manage Location Requests</span>
+        </a>
+
+        <!-- CUSTOMERS -->
+        <a href="admin-customers.html" class="sidebar-link">
+            <span class="sidebar-icon">♙</span>
+            <span>Customers</span>
+        </a>
+
+        <!-- DELIVERY LOCATIONS -->
+        <a href="admin-delivery-locations.html" class="sidebar-link">
+            <span class="sidebar-icon">⌖</span>
+            <span>Delivery Locations</span>
+        </a>
+
+        <!-- SUPER ADMIN ONLY -->
+        <a href="admin-management.html"
+           id="adminManagementLink"
+           class="sidebar-link"
+           style="display: none;">
+
+            <span class="sidebar-icon">♙</span>
+            <span>Admin Management</span>
+        </a>
+
+        <!-- VIEW WEBSITE -->
+        <a href="index.html" class="sidebar-link">
+            <span class="sidebar-icon">↗</span>
+            <span>View Website</span>
+        </a>
+
+    </nav>
+
+    <button type="button" id="logoutButton">Logout</button>
+
+</aside>
+
+    <!-- MAIN CONTENT -->
     <main class="dashboard-main">
 
         <header class="dashboard-header">
@@ -37,78 +141,109 @@
             <p>Add products, update prices and manage stock.</p>
         </header>
 
+
         <section class="dashboard-content">
 
+            <!-- PRODUCT HEADER -->
             <div class="product-management-header">
+
                 <h2>Product Inventory</h2>
 
-                <button id="showProductForm">
+                <button type="button" id="showProductForm">
                     + Add New Product
                 </button>
+
             </div>
 
+
+            <!-- PRODUCT FORM -->
             <div id="productFormContainer" style="display: none;">
 
                 <h2>Add New Product</h2>
 
                 <form id="productForm">
 
-                    <label>Product Name</label>
+                    <label for="productName">Product Name</label>
                     <input type="text" id="productName" required>
 
-                    <label>Brand</label>
+
+                    <label for="productBrand">Brand</label>
                     <input type="text" id="productBrand">
 
-                    <label>Category</label>
+
+                    <label for="productCategory">Category</label>
                     <input type="text" id="productCategory" required>
 
-                    <label>Description</label>
+
+                    <label for="productDescription">Description</label>
                     <textarea id="productDescription"></textarea>
 
-                    <label>Product Image URL</label>
+
+                    <label for="productImage">Product Image URL</label>
                     <input type="text" id="productImage">
 
-<div class="product-variants-section">
 
-    <h3>Product Sizes & Prices</h3>
+                    <!-- PRODUCT VARIANTS -->
+                    <div class="product-variants-section">
 
-    <div id="variantContainer">
+                        <h3>Product Sizes & Prices</h3>
 
-      <div class="variant-row">
+                        <div id="variantContainer">
 
-    <select class="variant-unit" required>
-        <option value="">Select Unit of Measurement</option>
-        <option value="kg">Kilogram (kg)</option>
-        <option value="unit">Unit</option>
-        <option value="carton">Carton</option>
-        <option value="tubers">Tubers</option>
-        <option value="basket">Basket</option>
-        <option value="bag">Bag</option>
-        <option value="litres">Litres</option>
-        <option value="pack">Pack</option>
-    </select>
+                            <div class="variant-row">
 
-    <input type="text" class="variant-size"
-    placeholder="Size / Weight (e.g. 50)" >
+                                <select class="variant-unit" required>
+                                    <option value="">Select Unit of Measurement</option>
+                                    <option value="kg">Kilogram (kg)</option>
+                                    <option value="unit">Unit</option>
+                                    <option value="carton">Carton</option>
+                                    <option value="tubers">Tubers</option>
+                                    <option value="basket">Basket</option>
+                                    <option value="bag">Bag</option>
+                                    <option value="litres">Litres</option>
+                                    <option value="pack">Pack</option>
+                                </select>
 
-    <input type="number" class="variant-price"
-        placeholder="Price (₦)" min="0" step="0.01" required>
+                                <input
+                                    type="text"
+                                    class="variant-size"
+                                    placeholder="Size / Weight (e.g. 50)"
+                                >
 
-   <button type="button" class="remove-variant">
-        Remove
-    </button>
+                                <input
+                                    type="number"
+                                    class="variant-price"
+                                    placeholder="Price (₦)"
+                                    min="0"
+                                    step="0.01"
+                                    required
+                                >
 
-</div>
+                                <button
+                                    type="button"
+                                    class="remove-variant"
+                                    disabled>
+                                    Remove
+                                </button>
 
-    </div>
+                            </div>
 
-    <button type="button" id="addVariantButton">
-        + Add Another Size
-    </button>
+                        </div>
 
-</div>
-                    <button type="submit">Save Product</button>
-                    <button type="button" id="cancelProductForm">Cancel</button>
+                        <button type="button" id="addVariantButton">
+                            + Add Another Size
+                        </button>
+
+                    </div>
+
+
+                    <button type="submit" id="saveProductButton">
+                        Save Product
+                    </button>
+
+                    <button type="button" id="cancelProductForm">
+                        Cancel
+                    </button>
 
                     <p id="productMessage"></p>
 
@@ -116,446 +251,851 @@
 
             </div>
 
+
+            <!-- PRODUCT INVENTORY -->
             <div class="product-inventory">
+
                 <h2>All Products</h2>
 
                 <div id="productList">
                     Loading products...
                 </div>
+
             </div>
 
         </section>
 
     </main>
 
-  
-<script>
-    // ADMIN LOGIN PROTECTION
 
-    const token = localStorage.getItem("greenbroToken");
-    const savedUser = localStorage.getItem("greenbroUser");
+    <!-- JAVASCRIPT -->
+    <script>
 
-    if (!token || !savedUser) {
-        window.location.href = "login.html";
-    } else {
-        const user = JSON.parse(savedUser);
+        // =====================================
+        // 1. AUTHENTICATION
+        // =====================================
 
-        if (user.role !== "admin") {
-            window.location.href = "dashboard.html";
-        }
-    }
+        const token = localStorage.getItem("greenbroToken");
+        const savedUser = localStorage.getItem("greenbroUser");
 
-    // LOGOUT
+        let user = null;
+        let authorized = false;
 
-    document.getElementById("logoutButton").addEventListener("click", function() {
-        localStorage.removeItem("greenbroToken");
-        localStorage.removeItem("greenbroUser");
-        window.location.href = "login.html";
-    });
+        if (!token || !savedUser) {
 
-    // SHOW AND HIDE PRODUCT FORM
+            window.location.href = "login.html";
 
-    const showProductForm = document.getElementById("showProductForm");
-    const productFormContainer = document.getElementById("productFormContainer");
-    const cancelProductForm = document.getElementById("cancelProductForm");
+        } else {
 
-    showProductForm.addEventListener("click", function() {
-        productFormContainer.style.display = "block";
-    });
+            try {
 
-    cancelProductForm.addEventListener("click", function() {
-    editingProductId = null;
-    productForm.reset();
+                user = JSON.parse(savedUser);
 
-    variantContainer.innerHTML = `
-        <div class="variant-row">
-            <select class="variant-unit" required>
-                <option value="">Select Unit of Measurement</option>
-                <option value="kg">Kilogram (kg)</option>
-                <option value="unit">Unit</option>
-                <option value="carton">Carton</option>
-                <option value="tubers">Tubers</option>
-                <option value="basket">Basket</option>
-                <option value="bag">Bag</option>
-                <option value="litres">Litres</option>
-                <option value="pack">Pack</option>
-            </select>
+                if (["admin", "superadmin"].includes(user.role)) {
 
-            <input type="text" class="variant-size"
-                placeholder="Size / Weight (e.g. 50)" >
+                    authorized = true;
 
-            <input type="number" class="variant-price"
-                placeholder="Price (₦)" min="0" step="0.01" required>
+                } else {
 
-            <button type="button" class="remove-variant" disabled>
-                Remove
-            </button>
-        </div>
-    `;
+                    window.location.href = "dashboard.html";
 
-    document.querySelector("#productFormContainer h2").textContent = "Add New Product";
-    productFormContainer.style.display = "none";
-});
+                }
 
-// ADD MULTIPLE PRODUCT SIZES
+            } catch (error) {
 
-const variantContainer = document.getElementById("variantContainer");
-const addVariantButton = document.getElementById("addVariantButton");
+                localStorage.removeItem("greenbroToken");
+                localStorage.removeItem("greenbroUser");
 
-addVariantButton.addEventListener("click", function() {
-    const newVariant = document.createElement("div");
-    newVariant.className = "variant-row";
+                window.location.href = "login.html";
 
-    newVariant.innerHTML = `
-        <select class="variant-unit" required>
-            <option value="">Select Unit of Measurement</option>
-            <option value="kg">Kilogram (kg)</option>
-            <option value="unit">Unit</option>
-            <option value="carton">Carton</option>
-            <option value="tubers">Tubers</option>
-            <option value="basket">Basket</option>
-            <option value="bag">Bag</option>
-            <option value="litres">Litres</option>
-            <option value="pack">Pack</option>
-        </select>
-
-        <input type="text" class="variant-size"
-            placeholder="Size / Weight (e.g. 50)" >
-
-        <input type="number" class="variant-price"
-            placeholder="Price (₦)" min="0" step="0.01" required>
-
-        <button type="button" class="remove-variant">
-            Remove
-        </button>
-    `;
-
-    variantContainer.appendChild(newVariant);
-});
-
-variantContainer.addEventListener("click", function(event) {
-    if (event.target.classList.contains("remove-variant")) {
-        if (variantContainer.querySelectorAll(".variant-row").length > 1) {
-            event.target.closest(".variant-row").remove();
-        }
-    }
-});
-
-
-    // LOAD PRODUCTS FROM MONGODB
-
-async function loadProducts() {
-    const productList = document.getElementById("productList");
-
-    try {
-        const response = await fetch("/api/products/admin/all", {
-            headers: {
-                "Authorization": "Bearer " + token
             }
+
+        }
+
+
+        // =====================================
+        // 2. SUPER ADMIN MENU
+        // =====================================
+
+        if (user && user.role === "superadmin") {
+
+            document.getElementById("adminManagementLink").style.display = "block";
+
+        }
+
+
+        // =====================================
+        // 3. LOGOUT
+        // =====================================
+
+        document.getElementById("logoutButton").addEventListener("click", function () {
+
+            localStorage.removeItem("greenbroToken");
+            localStorage.removeItem("greenbroUser");
+
+            window.location.href = "login.html";
+
         });
 
-        const products = await response.json();
 
-        if (!response.ok) {
-            throw new Error(products.message || "Unable to load products.");
-        }
+        // =====================================
+        // 4. API CONNECTION
+        // =====================================
 
-        productList.innerHTML = "";
+        const API_BASE =
+            window.location.hostname === "localhost" ||
+            window.location.hostname === "127.0.0.1"
+                ? "http://localhost:5000"
+                : "";
 
-        if (products.length === 0) {
-            productList.textContent = "No products have been added yet.";
-            return;
-        }
 
-        products.forEach(function(product) {
-            const card = document.createElement("div");
-            card.style.padding = "24px";
-            card.style.borderRadius = "14px";
-            card.style.background = "#ffffff";
-            card.style.border = "1px solid #e1e9df";
-            card.style.boxShadow = "0 4px 14px rgba(0,0,0,0.06)";
-            card.style.borderBottom = "1px solid #ddd";
+        // =====================================
+        // 5. ELEMENTS
+        // =====================================
 
-            // PRODUCT IMAGE
-            const image = document.createElement("img");
-           image.src = product.image || "products/rice.jpg";
-            image.alt = product.name;
-            image.style.width = "100%";
-            image.style.height = "180px";
-            image.style.objectFit = "cover";
-            image.style.borderRadius = "10px";
-            image.style.marginBottom = "15px";
+        const productForm = document.getElementById("productForm");
 
-            const name = document.createElement("h3");
-            name.textContent = product.name;
-            name.style.color = "#174d2b";
-            name.style.fontSize = "21px";
-            name.style.marginBottom = "12px";
-            name.style.textTransform = "capitalize";
+        const productFormContainer =
+            document.getElementById("productFormContainer");
 
-            const details = document.createElement("p");
-            details.textContent =
-                "Brand: " + (product.brand || "Not specified") +
-                " | Category: " + product.category;
-            details.style.fontSize = "14px";
-            details.style.color = "#647568";
-            details.style.marginBottom = "15px";
-            details.style.lineHeight = "1.7";
+        const productList = document.getElementById("productList");
 
-            const variants = document.createElement("div");
-            
+        const productMessage = document.getElementById("productMessage");
 
-            product.variants.forEach(function(variant) {
-                const item = document.createElement("p");
+        const variantContainer =
+            document.getElementById("variantContainer");
 
-              const displayUnit = variant.unit || product.unit || variant.size || "Unit";
+        const addVariantButton =
+            document.getElementById("addVariantButton");
 
-item.textContent =
-    displayUnit +
-    " | Price: " +
-    (variant.price === null ? "Not set" : "₦" + variant.price);
+        const saveProductButton =
+            document.getElementById("saveProductButton");
 
-                variants.appendChild(item);
+        let editingProductId = null;
+
+
+        // =====================================
+        // 6. ESCAPE HTML
+        // =====================================
+
+        function escapeHTML(value) {
+
+            return String(value ?? "").replace(/[&<>"']/g, function (char) {
+
+                return {
+                    "&": "&amp;",
+                    "<": "&lt;",
+                    ">": "&gt;",
+                    '"': "&quot;",
+                    "'": "&#039;"
+                }[char];
+
             });
 
-            card.appendChild(image);
-            card.appendChild(name);
-            card.appendChild(details);
-            card.appendChild(variants);
-
-            const actions = document.createElement("div");
-
-const editButton = document.createElement("button");
-editButton.textContent = "Edit";
-editButton.className = "edit-product-btn";
-
-editButton.addEventListener("click", function() {
-    editProduct(product);
-});
-
-const deleteButton = document.createElement("button");
-deleteButton.textContent = "Delete";
-deleteButton.className = "delete-product-btn";
-
-deleteButton.addEventListener("click", function() {
-    deleteProduct(product._id);
-});
-
-actions.appendChild(editButton);
-actions.appendChild(deleteButton);
-
-actions.style.display = "flex";
-actions.style.gap = "12px";
-actions.style.marginTop = "18px";
-
-actions.appendChild(editButton);
-actions.appendChild(deleteButton);
-
-card.appendChild(actions);
-
-            productList.appendChild(card);
-        });
-
-    } catch (error) {
-        productList.textContent = error.message;
-    }
-}
-
-// TRACK THE PRODUCT BEING EDITED
-let editingProductId = null;
-
-
-// EDIT PRODUCT
-function editProduct(product) {
-    editingProductId = product._id;
-
-    document.getElementById("productName").value = product.name;
-    document.getElementById("productBrand").value = product.brand || "";
-    document.getElementById("productCategory").value = product.category;
-    document.getElementById("productDescription").value = product.description || "";
-    document.getElementById("productImage").value = product.image || "";
-
-    variantContainer.innerHTML = "";
-
-    product.variants.forEach(function(variant) {
-        const row = document.createElement("div");
-        row.className = "variant-row";
-
-        const unit = document.createElement("select");
-        unit.className = "variant-unit";
-        unit.required = true;
-
-        unit.innerHTML = `
-            <option value="">Select Unit of Measurement</option>
-            <option value="kg">Kilogram (kg)</option>
-            <option value="unit">Unit</option>
-            <option value="carton">Carton</option>
-            <option value="tubers">Tubers</option>
-            <option value="basket">Basket</option>
-            <option value="bag">Bag</option>
-            <option value="litres">Litres</option>
-            <option value="pack">Pack</option>
-        `;
-
-        unit.value = variant.unit || product.unit || "";
-
-        const size = document.createElement("input");
-        size.type = "text";
-        size.className = "variant-size";
-        size.placeholder = "Size / Weight (e.g. 50)";
-        size.required = true;
-        size.value = variant.size === variant.unit ? "" : (variant.size ?? "");
-
-        const price = document.createElement("input");
-        price.type = "number";
-        price.className = "variant-price";
-        price.placeholder = "Price (₦)";
-        price.min = "0";
-        price.step = "0.01";
-        price.required = true;
-        price.value = variant.price ?? "";
-
-        const remove = document.createElement("button");
-        remove.type = "button";
-        remove.className = "remove-variant";
-        remove.textContent = "Remove";
-
-        row.append(unit, size, price, remove);
-        variantContainer.appendChild(row);
-    });
-
-    productFormContainer.style.display = "block";
-    document.querySelector("#productFormContainer h2").textContent = "Edit Product";
-
-    window.scrollTo({ top: 0, behavior: "smooth" });
-}
-
-// DELETE PRODUCT
-async function deleteProduct(productId) {
-    if (!confirm("Are you sure you want to delete this product?")) {
-        return;
-    }
-
-    try {
-        const response = await fetch("/api/products/" + productId, {
-            method: "DELETE",
-            headers: {
-                "Authorization": "Bearer " + token
-            }
-        });
-
-        const data = await response.json();
-
-        if (!response.ok) {
-            throw new Error(data.message || "Unable to delete product.");
         }
 
-        alert("Product deleted successfully!");
-        loadProducts();
 
-    } catch (error) {
-        alert(error.message);
-    }
-}
+        // =====================================
+        // 7. UNIT OPTIONS
+        // =====================================
 
-loadProducts();
+        function unitOptions(selectedUnit = "") {
 
-    // SAVE PRODUCT TO MONGODB
+            const units = [
+                ["kg", "Kilogram (kg)"],
+                ["unit", "Unit"],
+                ["carton", "Carton"],
+                ["tubers", "Tubers"],
+                ["basket", "Basket"],
+                ["bag", "Bag"],
+                ["litres", "Litres"],
+                ["pack", "Pack"]
+            ];
 
-    const productForm = document.getElementById("productForm");
-    const productMessage = document.getElementById("productMessage");
+            return `
+                <option value="">Select Unit of Measurement</option>
 
-    productForm.addEventListener("submit", async function(event) {
-        event.preventDefault();
+                ${units.map(unit => `
+                    <option
+                        value="${unit[0]}"
+                        ${selectedUnit === unit[0] ? "selected" : ""}>
+                        ${unit[1]}
+                    </option>
+                `).join("")}
+            `;
 
-      const variants = [];
+        }
 
-document.querySelectorAll(".variant-row").forEach(function(row) {
-    const unitValue = row.querySelector(".variant-unit").value;
-    const sizeValue = row.querySelector(".variant-size").value.trim();
-    const priceValue = row.querySelector(".variant-price").value;
 
-    variants.push({
-        size: sizeValue,
-        unit: unitValue,
-        price: priceValue === "" ? null : Number(priceValue)
-    });
-});
+        // =====================================
+        // 8. CREATE VARIANT ROW
+        // =====================================
 
-       const productData = {
-    name: document.getElementById("productName").value.trim(),
-    brand: document.getElementById("productBrand").value.trim(),
-    category: document.getElementById("productCategory").value.trim(),
-    description: document.getElementById("productDescription").value.trim(),
-    image: document.getElementById("productImage").value.trim(),
-    variants: variants,
-    isAvailable: true
-};
-        try {
-        const response = await fetch(
-    editingProductId
-        ? "/api/products/" + editingProductId
-        : "/api/products",
-    {
-        method: editingProductId ? "PUT" : "POST",
-        headers: {
-            "Content-Type": "application/json",
-            "Authorization": "Bearer " + token
-        },
-        body: JSON.stringify(productData)
-    }
-);
-            const data = await response.json();
+        function createVariantRow(variant = {}) {
 
-            if (!response.ok) {
-                throw new Error(data.message || "Unable to save product.");
-            }
+            const row = document.createElement("div");
 
-          productMessage.textContent = editingProductId
-    ? "Product updated successfully!"
-    : "Product saved successfully!";
+            row.className = "variant-row";
 
-productMessage.style.color = "green";
+            const unit = document.createElement("select");
 
-editingProductId = null;
-loadProducts();
+            unit.className = "variant-unit";
 
-document.querySelector("#productFormContainer h2").textContent = "Add New Product";
+            unit.required = true;
+
+            unit.innerHTML = unitOptions(
+                variant.unit || ""
+            );
+
+
+            const size = document.createElement("input");
+
+            size.type = "text";
+
+            size.className = "variant-size";
+
+            size.placeholder = "Size / Weight (e.g. 50)";
+
+            size.value = variant.size === variant.unit
+                ? ""
+                : (variant.size ?? "");
+
+
+            const price = document.createElement("input");
+
+            price.type = "number";
+
+            price.className = "variant-price";
+
+            price.placeholder = "Price (₦)";
+
+            price.min = "0";
+
+            price.step = "0.01";
+
+            price.required = true;
+
+            price.value = variant.price ?? "";
+
+
+            const remove = document.createElement("button");
+
+            remove.type = "button";
+
+            remove.className = "remove-variant";
+
+            remove.textContent = "Remove";
+
+
+            row.append(unit, size, price, remove);
+
+            return row;
+
+        }
+
+
+        // =====================================
+        // 9. RESET PRODUCT FORM
+        // =====================================
+
+        function resetProductForm() {
 
             productForm.reset();
 
-            variantContainer.innerHTML = `
-    <div class="variant-row">
-        <select class="variant-unit" required>
-            <option value="">Select Unit of Measurement</option>
-            <option value="kg">Kilogram (kg)</option>
-            <option value="unit">Unit</option>
-            <option value="carton">Carton</option>
-            <option value="tubers">Tubers</option>
-            <option value="basket">Basket</option>
-            <option value="bag">Bag</option>
-            <option value="litres">Litres</option>
-            <option value="pack">Pack</option>
-        </select>
+            editingProductId = null;
 
-        <input type="text" class="variant-size"
-    placeholder="Size / Weight (e.g. 50)" required>
+            variantContainer.innerHTML = "";
 
-        <input type="number" class="variant-price"
-            placeholder="Price (₦)" min="0" step="0.01" required>
+            variantContainer.appendChild(createVariantRow());
 
-        <button type="button" class="remove-variant" disabled>
-            Remove
-        </button>
-    </div>
-`;
+            document.querySelector(
+                "#productFormContainer h2"
+            ).textContent = "Add New Product";
 
-        } catch (error) {
-            productMessage.textContent = error.message;
-            productMessage.style.color = "red";
+            productMessage.textContent = "";
+
+            saveProductButton.textContent = "Save Product";
+
         }
+
+
+        // =====================================
+        // 10. SHOW PRODUCT FORM
+        // =====================================
+
+        document.getElementById("showProductForm").addEventListener(
+            "click",
+            function () {
+
+                resetProductForm();
+
+                productFormContainer.style.display = "block";
+
+                window.scrollTo({
+                    top: 0,
+                    behavior: "smooth"
+                });
+
+            }
+        );
+
+
+        // =====================================
+        // 11. CANCEL PRODUCT FORM
+        // =====================================
+
+        document.getElementById("cancelProductForm").addEventListener(
+            "click",
+            function () {
+
+                resetProductForm();
+
+                productFormContainer.style.display = "none";
+
+            }
+        );
+
+
+        // =====================================
+        // 12. ADD ANOTHER VARIANT
+        // =====================================
+
+        addVariantButton.addEventListener("click", function () {
+
+            variantContainer.appendChild(createVariantRow());
+
+        });
+
+
+        // =====================================
+        // 13. REMOVE VARIANT
+        // =====================================
+
+        variantContainer.addEventListener("click", function (event) {
+
+            if (!event.target.classList.contains("remove-variant")) {
+                return;
+            }
+
+            const rows = variantContainer.querySelectorAll(".variant-row");
+
+            if (rows.length > 1) {
+
+                event.target.closest(".variant-row").remove();
+
+            }
+
+        });
+
+
+        // =====================================
+        // 14. LOAD PRODUCTS
+        // =====================================
+
+        async function loadProducts() {
+
+            try {
+
+                productList.innerHTML = "Loading products...";
+
+                const response = await fetch(
+                    API_BASE + "/api/products/admin/all",
+                    {
+                        headers: {
+                            Authorization: "Bearer " + token
+                        }
+                    }
+                );
+
+                const products = await response.json();
+
+                if (!response.ok) {
+
+                    throw new Error(
+                        products.message || "Unable to load products."
+                    );
+
+                }
+
+
+                productList.innerHTML = "";
+
+                if (!Array.isArray(products) || products.length === 0) {
+
+                    productList.textContent =
+                        "No products have been added yet.";
+
+                    return;
+
+                }
+
+
+                products.forEach(function (product) {
+
+                    const card = document.createElement("div");
+
+                    card.style.padding = "24px";
+
+                    card.style.borderRadius = "14px";
+
+                    card.style.background = "#ffffff";
+
+                    card.style.border = "1px solid #e1e9df";
+
+                    card.style.boxShadow =
+                        "0 4px 14px rgba(0,0,0,0.06)";
+
+                    card.style.marginBottom = "20px";
+
+
+                    // PRODUCT IMAGE
+
+                    const image = document.createElement("img");
+
+                    image.src = product.image || "products/rice.jpg";
+
+                    image.alt = product.name || "Product image";
+
+                    image.style.width = "100%";
+
+                    image.style.height = "180px";
+
+                    image.style.objectFit = "cover";
+
+                    image.style.borderRadius = "10px";
+
+                    image.style.marginBottom = "15px";
+
+
+                    // PRODUCT NAME
+
+                    const name = document.createElement("h3");
+
+                    name.textContent = product.name;
+
+                    name.style.color = "#174d2b";
+
+                    name.style.fontSize = "21px";
+
+                    name.style.marginBottom = "12px";
+
+                    name.style.textTransform = "capitalize";
+
+
+                    // PRODUCT DETAILS
+
+                    const details = document.createElement("p");
+
+                    details.textContent =
+                        "Brand: " + (product.brand || "Not specified") +
+                        " | Category: " + (product.category || "Not specified");
+
+                    details.style.fontSize = "14px";
+
+                    details.style.color = "#647568";
+
+                    details.style.marginBottom = "15px";
+
+                    details.style.lineHeight = "1.7";
+
+
+                    // PRODUCT VARIANTS
+
+                    const variants = document.createElement("div");
+
+                    (product.variants || []).forEach(function (variant) {
+
+                        const item = document.createElement("p");
+
+                        const displaySize = variant.size
+                            ? variant.size + " "
+                            : "";
+
+                        const displayUnit =
+                            variant.unit || product.unit || "Unit";
+
+                        const displayPrice =
+                            variant.price === null || variant.price === undefined
+                                ? "Not set"
+                                : "₦" + Number(variant.price).toLocaleString("en-NG");
+
+                        item.textContent =
+                            displaySize + displayUnit +
+                            " | Price: " + displayPrice;
+
+                        variants.appendChild(item);
+
+                    });
+
+
+                    // ACTION BUTTONS
+
+                    const actions = document.createElement("div");
+
+                    const editButton = document.createElement("button");
+
+                    editButton.type = "button";
+
+                    editButton.textContent = "Edit";
+
+                    editButton.className = "edit-product-btn";
+
+                    editButton.addEventListener("click", function () {
+
+                        editProduct(product);
+
+                    });
+
+
+                    const deleteButton = document.createElement("button");
+
+                    deleteButton.type = "button";
+
+                    deleteButton.textContent = "Delete";
+
+                    deleteButton.className = "delete-product-btn";
+
+                    deleteButton.addEventListener("click", function () {
+
+                        deleteProduct(product._id);
+
+                    });
+
+
+                    actions.appendChild(editButton);
+
+                    actions.appendChild(deleteButton);
+
+                    actions.style.display = "flex";
+
+                    actions.style.gap = "12px";
+
+                    actions.style.marginTop = "18px";
+
+
+                    card.appendChild(image);
+
+                    card.appendChild(name);
+
+                    card.appendChild(details);
+
+                    card.appendChild(variants);
+
+                    card.appendChild(actions);
+
+                    productList.appendChild(card);
+
+                });
+
+            } catch (error) {
+
+                productList.textContent = error.message;
+
+            }
+
+        }
+
+
+        // =====================================
+        // 15. EDIT PRODUCT
+        // =====================================
+
+        function editProduct(product) {
+
+            editingProductId = product._id;
+
+            document.getElementById("productName").value =
+                product.name || "";
+
+            document.getElementById("productBrand").value =
+                product.brand || "";
+
+            document.getElementById("productCategory").value =
+                product.category || "";
+
+            document.getElementById("productDescription").value =
+                product.description || "";
+
+            document.getElementById("productImage").value =
+                product.image || "";
+
+
+            variantContainer.innerHTML = "";
+
+            if (product.variants && product.variants.length > 0) {
+
+                product.variants.forEach(function (variant) {
+
+                    variantContainer.appendChild(
+                        createVariantRow(variant)
+                    );
+
+                });
+
+            } else {
+
+                variantContainer.appendChild(createVariantRow());
+
+            }
+
+
+            productFormContainer.style.display = "block";
+
+            document.querySelector(
+                "#productFormContainer h2"
+            ).textContent = "Edit Product";
+
+            saveProductButton.textContent = "Update Product";
+
+            productMessage.textContent = "";
+
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+
+        }
+
+
+        // =====================================
+        // 16. DELETE PRODUCT
+        // =====================================
+
+        async function deleteProduct(productId) {
+
+            const confirmed = confirm(
+                "Are you sure you want to delete this product?"
+            );
+
+            if (!confirmed) return;
+
+
+            try {
+
+                const response = await fetch(
+                    API_BASE + "/api/products/" + productId,
+                    {
+                        method: "DELETE",
+
+                        headers: {
+                            Authorization: "Bearer " + token
+                        }
+                    }
+                );
+
+
+                const data = await response.json();
+
+
+                if (!response.ok) {
+
+                    throw new Error(
+                        data.message || "Unable to delete product."
+                    );
+
+                }
+
+
+                alert("Product deleted successfully!");
+
+                await loadProducts();
+
+
+            } catch (error) {
+
+                alert(error.message);
+
+            }
+
+        }
+
+
+        // =====================================
+        // 17. SAVE OR UPDATE PRODUCT
+        // =====================================
+
+        productForm.addEventListener("submit", async function (event) {
+
+            event.preventDefault();
+
+
+            const variants = [];
+
+            document.querySelectorAll(".variant-row").forEach(
+                function (row) {
+
+                    const unitValue =
+                        row.querySelector(".variant-unit").value;
+
+                    const sizeValue =
+                        row.querySelector(".variant-size").value.trim();
+
+                    const priceValue =
+                        row.querySelector(".variant-price").value;
+
+
+                    variants.push({
+
+                        size: sizeValue,
+
+                        unit: unitValue,
+
+                        price: Number(priceValue)
+
+                    });
+
+                }
+            );
+
+
+            const productData = {
+
+                name: document.getElementById("productName").value.trim(),
+
+                brand: document.getElementById("productBrand").value.trim(),
+
+                category: document.getElementById("productCategory").value.trim(),
+
+                description: document.getElementById("productDescription").value.trim(),
+
+                image: document.getElementById("productImage").value.trim(),
+
+                variants: variants,
+
+                isAvailable: true
+
+            };
+
+
+            try {
+
+                saveProductButton.disabled = true;
+
+                saveProductButton.textContent = "Saving...";
+
+
+                const response = await fetch(
+
+                    editingProductId
+                        ? API_BASE + "/api/products/" + editingProductId
+                        : API_BASE + "/api/products",
+
+                    {
+
+                        method: editingProductId ? "PUT" : "POST",
+
+                        headers: {
+
+                            "Content-Type": "application/json",
+
+                            Authorization: "Bearer " + token
+
+                        },
+
+                        body: JSON.stringify(productData)
+
+                    }
+
+                );
+
+
+                const data = await response.json();
+
+
+                if (!response.ok) {
+
+                    throw new Error(
+                        data.message || "Unable to save product."
+                    );
+
+                }
+
+
+                const successMessage = editingProductId
+                    ? "Product updated successfully!"
+                    : "Product saved successfully!";
+
+
+                productMessage.textContent = successMessage;
+
+                productMessage.style.color = "green";
+
+
+                await loadProducts();
+
+
+                resetProductForm();
+
+                productFormContainer.style.display = "none";
+
+
+                alert(successMessage);
+
+
+            } catch (error) {
+
+                productMessage.textContent = error.message;
+
+                productMessage.style.color = "red";
+
+
+            } finally {
+
+                saveProductButton.disabled = false;
+
+                saveProductButton.textContent =
+                    editingProductId ? "Update Product" : "Save Product";
+
+            }
+
+        });
+
+
+        // =====================================
+        // 18. LOAD PRODUCTS WHEN PAGE OPENS
+        // =====================================
+
+        if (authorized) {
+
+            loadProducts();
+
+        }
+
+    </script>
+<script>
+    // ADMIN SIDEBAR DROPDOWN FUNCTIONALITY
+
+    document.querySelectorAll(".sidebar-dropdown-toggle").forEach(button => {
+
+        button.addEventListener("click", function () {
+
+            const menuId = this.getAttribute("data-menu");
+            const submenu = document.getElementById(menuId);
+
+            if (!submenu) return;
+
+            const shouldOpen = !submenu.classList.contains("show");
+
+            document.querySelectorAll(".sidebar-submenu").forEach(menu => {
+                menu.classList.remove("show");
+            });
+
+            document.querySelectorAll(".sidebar-dropdown-toggle").forEach(toggle => {
+                toggle.classList.remove("open");
+                toggle.setAttribute("aria-expanded", "false");
+            });
+
+            if (shouldOpen) {
+                submenu.classList.add("show");
+                this.classList.add("open");
+                this.setAttribute("aria-expanded", "true");
+            }
+
+        });
+
     });
 </script>
 
+<script src="admin-permissions.js"></script>
 </body>
 </html>

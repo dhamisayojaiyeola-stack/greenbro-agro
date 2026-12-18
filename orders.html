@@ -13,77 +13,78 @@
 
 <body class="customer-dashboard">
 
-    
-<!-- SIDEBAR -->
-<aside class="dashboard-sidebar">
+    <!-- SIDEBAR -->
+    <aside class="dashboard-sidebar">
 
-    <div class="dashboard-logo">
-        <a href="dashboard.html">
-            <img src="image/logo.png" alt="GREENBRO AGRO">
-        </a>
-    </div>
+        <div class="dashboard-logo">
+            <a href="dashboard.html">
+                <img src="image/logo.png" alt="GREENBRO AGRO">
+            </a>
+        </div>
 
-    <div class="sidebar-menu">
+        
+<div class="sidebar-menu">
 
-        <p class="menu-heading">MAIN MENU</p>
+    <p class="menu-heading">MAIN MENU</p>
 
-        <a href="dashboard.html" class="sidebar-link">
-            <span>⌂</span> Home
-        </a>
+    <a href="dashboard.html" class="sidebar-link">
+        <span>⌂</span> Home
+    </a>
 
-        <a href="wallet.html" class="sidebar-link">
-            <span>▣</span> My Wallet
-        </a>
+    <a href="shop.html" class="sidebar-link">
+        <span>▤</span> Shop
+    </a>
 
-        <a href="shop.html" class="sidebar-link">
-            <span>▤</span> List of Items
-        </a>
+    <a href="orders.html" class="sidebar-link active">
+        <span>▣</span> My Orders
+    </a>
 
-        <a href="cart.html" class="sidebar-link">
-    <span>🛒</span> My Cart
-    (<span class="cart-count">0</span>)
-</a>
-        <a href="orders.html" class="sidebar-link active">
-            <span>▣</span> My Orders
-        </a>
+    <a href="contributions.html" class="sidebar-link">
+        <span>◉</span> My Contributions
+    </a>
 
-        <a href="contributions.html" class="sidebar-link">
-            <span>◉</span> My Contributions
-        </a>
+    <a href="wallet.html" class="sidebar-link">
+        <span>▣</span> My Wallet
+    </a>
 
-        <p class="menu-heading account-heading">ACCOUNT</p>
+    <p class="menu-heading account-heading">ACCOUNT</p>
 
-        <a href="profile.html" class="sidebar-link">
-            <span>♙</span> My Profile
-        </a>
+    <a href="profile.html" class="sidebar-link">
+        <span>♙</span> My Profile
+    </a>
 
-        <a href="delivery-details.html" class="sidebar-link">
-            <span>⌖</span> Delivery Details
-        </a>
+    <a href="delivery-details.html" class="sidebar-link">
+        <span>⌖</span> Delivery Details
+    </a>
 
-        <a href="settings.html" class="sidebar-link">
-            <span>⚙</span> Settings
-        </a>
+    <a href="settings.html" class="sidebar-link">
+        <span>⚙</span> Settings
+    </a>
 
-    </div>
+</div>
+        <button class="sidebar-logout" id="logoutButton">
+            ⇥ Logout
+        </button>
 
-    <button class="sidebar-logout" id="logoutButton">
-        ⇥ Logout
-    </button>
+    </aside>
 
-</aside>
 
     <!-- MAIN DASHBOARD -->
     <main class="dashboard-main">
 
         <!-- TOPBAR -->
-        <header class="dashboard-topbar">
+       <header class="dashboard-topbar">
 
-            <div>
-                <h2>My Orders</h2>
-                <p>View and manage your foodstuff purchases.</p>
-            </div>
+    <button type="button" id="sidebarToggle" class="sidebar-toggle"
+        aria-label="Open navigation menu"
+        aria-expanded="true">
+        ☰
+    </button>
 
+    <div>
+        <h2>My Orders</h2>
+        <p>View and manage your foodstuff purchases.</p>
+    </div>
             <div class="dashboard-user" id="customerName">
                 Customer
             </div>
@@ -153,15 +154,14 @@
             </div>
 
 
-            <!-- CUSTOMER ORDERS WILL APPEAR HERE -->
+            <!-- CUSTOMER ORDERS TABLE -->
             <div id="ordersList"></div>
 
         </section>
 
     </main>
 
-
-    <!-- MOBILE NAVIGATION -->
+<!-- MOBILE NAVIGATION -->
 <nav class="mobile-dashboard-nav">
 
     <a href="dashboard.html" class="mobile-nav-link">
@@ -172,19 +172,46 @@
         <span>▤</span> Shop
     </a>
 
-    <a href="cart.html" class="mobile-nav-link">
-        <span>🛒</span> Cart
-    </a>
-
     <a href="orders.html" class="mobile-nav-link active">
         <span>▣</span> Orders
     </a>
 
-    <a href="profile.html" class="mobile-nav-link">
-        <span>♙</span> Profile
+    <a href="wallet.html" class="mobile-nav-link">
+        <span>▣</span> Wallet
+    </a>
+
+    <a href="more.html" class="mobile-nav-link">
+        <span>☰</span> More
     </a>
 
 </nav>
+
+    <!-- ORDER DETAILS POPUP -->
+    <div class="order-modal-overlay" id="orderModal">
+
+        <div class="order-modal">
+
+            <div class="order-modal-header">
+
+                <h2>Order Details</h2>
+
+                <button
+                    class="close-order-modal"
+                    id="closeOrderModal"
+                    type="button">
+                    &times;
+                </button>
+
+            </div>
+
+            <div class="order-modal-content" id="orderModalContent">
+                <!-- Order details will load here -->
+            </div>
+
+        </div>
+
+    </div>
+
 
     <!-- JAVASCRIPT -->
     <script>
@@ -192,6 +219,34 @@
         // CHECK CUSTOMER LOGIN
         const token = localStorage.getItem("greenbroToken");
         const savedUser = localStorage.getItem("greenbroUser");
+
+// SIDEBAR TOGGLE
+const sidebarToggle = document.getElementById("sidebarToggle");
+const dashboardSidebar = document.querySelector(".dashboard-sidebar");
+
+// Start with sidebar closed on mobile
+if (window.innerWidth <= 650) {
+    dashboardSidebar.classList.add("sidebar-collapsed");
+    document.body.classList.add("sidebar-closed");
+    sidebarToggle.setAttribute("aria-expanded", "false");
+}
+
+sidebarToggle.addEventListener("click", function () {
+
+    dashboardSidebar.classList.toggle("sidebar-collapsed");
+
+    document.body.classList.toggle("sidebar-closed");
+
+    const isOpen = !dashboardSidebar.classList.contains("sidebar-collapsed");
+
+    sidebarToggle.setAttribute("aria-expanded", isOpen);
+
+    sidebarToggle.setAttribute(
+        "aria-label",
+        isOpen ? "Close navigation menu" : "Open navigation menu"
+    );
+
+});
 
 
         // CUSTOMER AUTHENTICATION
@@ -205,6 +260,7 @@
             let user;
 
             try {
+
                 user = JSON.parse(savedUser);
 
                 if (!user || !user.fullName) {
@@ -243,6 +299,7 @@
         }
 
 
+        // LOAD CUSTOMER ORDERS FROM BACKEND
         async function loadCustomerOrders() {
 
             const emptyMessage = document.getElementById("ordersEmpty");
@@ -250,25 +307,23 @@
 
             try {
 
-                const response = await fetch("/api/orders/my-orders", {
-
-                    method: "GET",
-
-                    headers: {
-                        "Authorization": "Bearer " + token
+                const response = await fetch(
+                    "http://localhost:5000/api/orders/my-orders",
+                    {
+                        method: "GET",
+                        headers: {
+                            "Authorization": "Bearer " + token
+                        }
                     }
-
-                });
+                );
 
 
                 const data = await response.json();
 
                 if (!response.ok) {
-
                     throw new Error(
                         data.message || "Unable to load your orders."
                     );
-
                 }
 
 
@@ -280,13 +335,19 @@
                     orders.length;
 
                 document.getElementById("pendingOrdersCount").textContent =
-                    orders.filter(order => order.orderStatus === "Pending").length;
+                    orders.filter(order =>
+                        order.orderStatus === "Pending"
+                    ).length;
 
                 document.getElementById("processingOrdersCount").textContent =
-                    orders.filter(order => order.orderStatus === "Processing").length;
+                    orders.filter(order =>
+                        order.orderStatus === "Processing"
+                    ).length;
 
                 document.getElementById("deliveredOrdersCount").textContent =
-                    orders.filter(order => order.orderStatus === "Delivered").length;
+                    orders.filter(order =>
+                        order.orderStatus === "Delivered"
+                    ).length;
 
 
                 // CHECK IF CUSTOMER HAS ORDERS
@@ -295,114 +356,111 @@
                     emptyMessage.style.display = "block";
                     ordersList.innerHTML = "";
 
+                    window.customerOrders = [];
+
                     return;
 
                 }
 
 
-                // HIDE EMPTY MESSAGE WHEN ORDERS EXIST
+                // HIDE EMPTY MESSAGE
                 emptyMessage.style.display = "none";
 
 
-                // DISPLAY ORDER HISTORY
-                ordersList.innerHTML = orders.map(order => {
-
-                    const orderDate = new Date(order.createdAt).toLocaleDateString(
-                        "en-NG",
-                        {
-                            day: "numeric",
-                            month: "long",
-                            year: "numeric"
-                        }
-                    );
+                // SAVE ORDERS FOR VIEW DETAILS
+                window.customerOrders = orders;
 
 
-                    // DISPLAY ORDER ITEMS
-                    const itemsHTML = order.items.map(item => {
+                // DISPLAY ORDERS TABLE
+                ordersList.innerHTML = `
 
-                        const itemTotal = Number(item.price) * Number(item.quantity);
+                    <div class="customer-orders-table-wrapper">
 
-                        return `
+                        <table class="customer-orders-table">
 
-                            <div class="order-item">
+                            <thead>
+                                <tr>
+                                    <th>Order Reference</th>
+                                    <th>Date</th>
+                                    <th>Total Amount</th>
+                                    <th>Order Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
 
-                                <span>
-                                    ${item.productName}
-                                    ${item.size
-                                        ? "(" + item.size + " " + item.unit + ")"
-                                        : "(" + item.unit + ")"
-                                    }
-                                    × ${item.quantity}
-                                </span>
+                            <tbody>
 
-                                <strong>
-                                    ₦${itemTotal.toLocaleString("en-NG", {
-                                        minimumFractionDigits: 2,
-                                        maximumFractionDigits: 2
-                                    })}
-                                </strong>
+                                ${orders.map((order, index) => {
 
-                            </div>
-
-                        `;
-
-                    }).join("");
-
-
-                    // DISPLAY COMPLETE ORDER CARD
-                    return `
-
-                        <div class="customer-order-card">
-
-                            <div class="customer-order-header">
-
-                                <div>
-
-                                    <h3>
-                                        Order #${order._id.slice(-8).toUpperCase()}
-                                    </h3>
-
-                                    <p>${orderDate}</p>
-
-                                </div>
-
-                                <span class="order-status">
-                                    ${order.orderStatus}
-                                </span>
-
-                            </div>
-
-
-                            <div class="customer-order-items">
-
-                                ${itemsHTML}
-
-                            </div>
-
-
-                            <div class="customer-order-footer">
-
-                                <span>
-                                    Payment: ${order.paymentStatus}
-                                </span>
-
-                                <strong>
-                                    Total: ₦${Number(order.totalAmount).toLocaleString(
+                                    const orderDate = new Date(
+                                        order.createdAt
+                                    ).toLocaleDateString(
                                         "en-NG",
                                         {
-                                            minimumFractionDigits: 2,
-                                            maximumFractionDigits: 2
+                                            day: "numeric",
+                                            month: "short",
+                                            year: "numeric"
                                         }
-                                    )}
-                                </strong>
+                                    );
 
-                            </div>
+                                    const statusClass = (
+                                        order.orderStatus || "Pending"
+                                    )
+                                        .toLowerCase()
+                                        .replace(/\s+/g, "-");
 
-                        </div>
+                                    return `
 
-                    `;
+                                        <tr>
 
-                }).join("");
+                                            <td class="order-reference">
+                                                ${order.orderNumber || "Reference Pending"}
+                                            </td>
+
+                                            <td>
+                                                ${orderDate}
+                                            </td>
+
+                                            <td class="order-total">
+                                                ₦${Number(
+                                                    order.totalAmount || 0
+                                                ).toLocaleString(
+                                                    "en-NG",
+                                                    {
+                                                        minimumFractionDigits: 2,
+                                                        maximumFractionDigits: 2
+                                                    }
+                                                )}
+                                            </td>
+
+                                            <td>
+                                                <span class="order-status ${statusClass}">
+                                                    ${order.orderStatus || "Pending"}
+                                                </span>
+                                            </td>
+
+                                            <td>
+                                                <button
+                                                    class="view-order-btn"
+                                                    type="button"
+                                                    onclick="viewOrderDetails(${index})">
+                                                    View Details
+                                                </button>
+                                            </td>
+
+                                        </tr>
+
+                                    `;
+
+                                }).join("")}
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                `;
 
 
             } catch (error) {
@@ -421,10 +479,381 @@
         }
 
 
+        // ESCAPE HTML CONTENT
+        function escapeHTML(value) {
+
+            return String(value ?? "").replace(/[&<>"']/g, char => ({
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#39;"
+            })[char]);
+
+        }
+
+
+        // VIEW COMPLETE ORDER DETAILS
+        function viewOrderDetails(index) {
+
+            const order = window.customerOrders[index];
+
+            if (!order) {
+                alert("Unable to find this order.");
+                return;
+            }
+
+
+            const modal = document.getElementById("orderModal");
+            const modalContent = document.getElementById("orderModalContent");
+
+
+            // ORDER DATE
+            const orderDate = new Date(
+                order.createdAt
+            ).toLocaleString(
+                "en-NG",
+                {
+                    day: "numeric",
+                    month: "long",
+                    year: "numeric",
+                    hour: "numeric",
+                    minute: "2-digit"
+                }
+            );
+
+
+            // ORDER ITEMS
+            const itemsHTML = (order.items || []).map(item => {
+
+                const quantity = Number(item.quantity) || 0;
+                const price = Number(item.price) || 0;
+                const total = quantity * price;
+
+                const itemSize = item.size
+                    ? item.size + " " + (item.unit || "")
+                    : (item.unit || "");
+
+                return `
+
+                    <tr>
+
+                        <td>
+                            ${escapeHTML(item.productName)}
+                        </td>
+
+                        <td>
+                            ${escapeHTML(itemSize)}
+                        </td>
+
+                        <td>
+                            ${quantity}
+                        </td>
+
+                        <td>
+                            ₦${price.toLocaleString("en-NG")}
+                        </td>
+
+                        <td>
+                            ₦${total.toLocaleString("en-NG")}
+                        </td>
+
+                    </tr>
+
+                `;
+
+            }).join("");
+
+
+            // DELIVERY INFORMATION
+            const delivery = order.deliveryDetails || {};
+
+            const deliveryHTML = Object.entries(delivery)
+
+                .filter(([key, value]) =>
+                    value !== null &&
+                    value !== undefined &&
+                    value !== "" &&
+                    !["_id", "__v"].includes(key)
+                )
+
+                .map(([key, value]) => {
+
+                    const label = key
+                        .replace(/([A-Z])/g, " $1")
+                        .replace(/^./, char => char.toUpperCase());
+
+                    const displayValue =
+                        typeof value === "object"
+                            ? JSON.stringify(value)
+                            : value;
+
+                    return `
+
+                        <p>
+                            <strong>${escapeHTML(label)}:</strong>
+                            ${escapeHTML(displayValue)}
+                        </p>
+
+                    `;
+
+                }).join("");
+
+
+            // ORDER TRACKING
+            const currentStatus = (
+                order.orderStatus || "Pending"
+            ).toLowerCase();
+
+
+            const trackingSteps = [
+
+                {
+                    name: "Order Placed",
+                    description: "Your order has been received."
+                },
+
+                {
+                    name: "Processing",
+                    description: "Your order is being prepared."
+                },
+
+                {
+                    name: "Out for Delivery",
+                    description: "Your order is on its way."
+                },
+
+                {
+                    name: "Delivered",
+                    description: "Your order has been delivered."
+                }
+
+            ];
+
+
+            let currentStep = 0;
+
+
+            if (currentStatus === "processing") {
+
+                currentStep = 1;
+
+            } else if (
+                currentStatus === "shipped" ||
+                currentStatus === "out for delivery"
+            ) {
+
+                currentStep = 2;
+
+            } else if (currentStatus === "delivered") {
+
+                currentStep = 3;
+
+            }
+
+
+            let trackingHTML = "";
+
+
+            if (currentStatus === "cancelled") {
+
+                trackingHTML = `
+
+                    <p class="order-status cancelled">
+                        Order Cancelled
+                    </p>
+
+                    <p>This order has been cancelled.</p>
+
+                `;
+
+            } else {
+
+                trackingHTML = `
+
+                    <div class="tracking-chain">
+
+                        ${trackingSteps.map((step, index) => {
+
+                            const completed = index <= currentStep;
+
+                            return `
+
+                                <div class="tracking-step ${completed ? "completed" : ""}">
+
+                                    <div class="tracking-marker">
+
+                                        <div class="tracking-circle"></div>
+
+                                        ${index < trackingSteps.length - 1
+                                            ? '<div class="tracking-line"></div>'
+                                            : ''
+                                        }
+
+                                    </div>
+
+                                    <div class="tracking-description">
+
+                                        <strong>
+                                            ${step.name}
+                                        </strong>
+
+                                        <p>
+                                            ${step.description}
+                                        </p>
+
+                                    </div>
+
+                                </div>
+
+                            `;
+
+                        }).join("")}
+
+                    </div>
+
+                `;
+
+            }
+
+
+            // DISPLAY POPUP CONTENT
+            modalContent.innerHTML = `
+
+                <div class="order-details-section">
+
+                    <h3>Order Information</h3>
+
+                    <p>
+                        <strong>Reference:</strong>
+                        ${escapeHTML(order.orderNumber || "Reference Pending")}
+                    </p>
+
+                    <p>
+                        <strong>Date:</strong>
+                        ${escapeHTML(orderDate)}
+                    </p>
+
+                    <p>
+                        <strong>Order Status:</strong>
+                        ${escapeHTML(order.orderStatus || "Pending")}
+                    </p>
+
+                    <p>
+                        <strong>Payment Status:</strong>
+                        ${escapeHTML(order.paymentStatus || "Unpaid")}
+                    </p>
+
+                </div>
+
+
+                <div class="order-details-section">
+
+                    <h3>Items Ordered</h3>
+
+                    <div class="customer-orders-table-wrapper">
+
+                        <table class="customer-orders-table">
+
+                            <thead>
+                                <tr>
+                                    <th>Product</th>
+                                    <th>Size</th>
+                                    <th>Quantity</th>
+                                    <th>Price</th>
+                                    <th>Total</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                ${itemsHTML || `
+                                    <tr>
+                                        <td colspan="5">
+                                            No order items available.
+                                        </td>
+                                    </tr>
+                                `}
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                    <h3>
+                        Total Amount: ₦${Number(
+                            order.totalAmount || 0
+                        ).toLocaleString(
+                            "en-NG",
+                            {
+                                minimumFractionDigits: 2,
+                                maximumFractionDigits: 2
+                            }
+                        )}
+                    </h3>
+
+                </div>
+
+
+                <div class="order-details-section">
+
+                    <h3>Delivery Information</h3>
+
+                    ${deliveryHTML || `
+                        <p>No delivery information available.</p>
+                    `}
+
+                </div>
+
+
+                <div class="order-tracking">
+
+                    <h3>Order Tracking</h3>
+
+                    ${trackingHTML}
+
+                </div>
+
+            `;
+
+
+            // OPEN POPUP
+            modal.classList.add("active");
+            console.log("Order popup opened successfully");
+console.log(modal);
+
+        }
+
+
+        // CLOSE ORDER DETAILS POPUP
+        document.getElementById("closeOrderModal").addEventListener(
+            "click",
+            function() {
+
+                document.getElementById("orderModal").classList.remove("active");
+
+            }
+        );
+
+
+        // CLOSE POPUP WHEN BACKGROUND IS CLICKED
+        document.getElementById("orderModal").addEventListener(
+            "click",
+            function(event) {
+
+                if (event.target === this) {
+                    this.classList.remove("active");
+                }
+
+            }
+        );
+
+
         // START CUSTOMER ORDERS PAGE
         initializeOrdersPage();
 
     </script>
-<script src="script.js"></script>
+
+    <script src="script.js"></script>
+
 </body>
 </html>

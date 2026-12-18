@@ -1,0 +1,807 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delivery Locations | GREENBRO AGRO</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .delivery-location-content {
+            padding: 25px;
+        }
+
+        .delivery-location-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 25px;
+        }
+
+        .delivery-location-header h2 {
+            margin-bottom: 6px;
+        }
+
+        .delivery-location-header p {
+            color: #777;
+            margin: 0;
+        }
+
+        .location-primary-btn {
+            background: #168044;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 7px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .location-primary-btn:hover {
+            background: #106535;
+        }
+
+        .location-table-card {
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+        }
+
+        .location-search {
+            width: 100%;
+            max-width: 350px;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 7px;
+            margin-bottom: 20px;
+            box-sizing: border-box;
+        }
+
+        .location-table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        .location-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 650px;
+        }
+
+        .location-table th,
+        .location-table td {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+            text-align: left;
+        }
+
+        .location-table th {
+            background: #f5f9f6;
+            color: #333;
+        }
+
+        .location-status {
+            padding: 6px 11px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .location-active {
+            background: #e4f7eb;
+            color: #168044;
+        }
+
+        .location-inactive {
+            background: #ffe9e9;
+            color: #c0392b;
+        }
+
+        .location-action-btn {
+            border: none;
+            padding: 8px 12px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 3px;
+        }
+
+        .location-edit-btn {
+            background: #e8f1ff;
+            color: #1761b0;
+        }
+
+        .location-status-btn {
+            background: #f0f0f0;
+            color: #333;
+        }
+
+        .location-empty {
+            text-align: center !important;
+            padding: 30px !important;
+            color: #777;
+        }
+
+        .location-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.55);
+            z-index: 9999;
+            align-items: center;
+            justify-content: center;
+            padding: 15px;
+        }
+
+        .location-modal.active {
+            display: flex;
+        }
+
+        .location-modal-content {
+            background: white;
+            width: 100%;
+            max-width: 450px;
+            padding: 25px;
+            border-radius: 12px;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .location-modal-content h3 {
+            margin-top: 0;
+        }
+
+        .location-form-group {
+            margin-bottom: 18px;
+        }
+
+        .location-form-group label {
+            display: block;
+            margin-bottom: 7px;
+            font-weight: 600;
+        }
+
+        .location-form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 7px;
+            box-sizing: border-box;
+        }
+
+        .location-modal-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .location-modal-actions button {
+            flex: 1;
+        }
+
+        .location-cancel-btn {
+            background: #eee;
+            color: #333;
+            border: none;
+            padding: 12px;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        .location-message {
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+
+        @media (max-width: 600px) {
+            .delivery-location-content {
+                padding: 15px;
+            }
+
+            .location-table-card {
+                padding: 15px;
+            }
+
+            .delivery-location-header {
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+
+<body class="admin-dashboard">
+
+   <!-- ADMIN SIDEBAR -->
+<aside class="dashboard-sidebar">
+
+    <!-- LOGO -->
+    <div class="dashboard-logo">
+        <a href="admin-dashboard.html">
+            <img src="image/logo.png" alt="GREENBRO AGRO Logo">
+        </a>
+    </div>
+
+    <nav class="sidebar-nav">
+
+        <!-- HOME -->
+        <a href="admin-dashboard.html" class="sidebar-link">
+            <span class="sidebar-icon">⌂</span>
+            <span>Home</span>
+        </a>
+
+        <!-- MANAGE SHOP -->
+        <div class="sidebar-menu-group">
+
+            <button type="button"
+                class="sidebar-dropdown-toggle"
+                data-menu="shopSubmenu"
+                aria-expanded="false">
+
+                <span class="sidebar-menu-title">
+                    <span class="sidebar-icon">▤</span>
+                    <span>Manage Shop</span>
+                </span>
+
+                <span class="sidebar-arrow">⌄</span>
+            </button>
+
+            <div class="sidebar-submenu" id="shopSubmenu">
+
+                <a href="admin-products.html" class="sidebar-sublink">
+                    Manage Products
+                </a>
+
+                <a href="admin-orders.html" class="sidebar-sublink">
+                    Manage Orders
+                </a>
+
+            </div>
+        </div>
+
+        <!-- MANAGE CONTRIBUTION -->
+        <div class="sidebar-menu-group">
+
+            <button type="button"
+                class="sidebar-dropdown-toggle"
+                data-menu="contributionSubmenu"
+                aria-expanded="false">
+
+                <span class="sidebar-menu-title">
+                    <span class="sidebar-icon">▣</span>
+                    <span>Manage Contribution</span>
+                </span>
+
+                <span class="sidebar-arrow">⌄</span>
+            </button>
+
+            <div class="sidebar-submenu" id="contributionSubmenu">
+
+                <a href="admin-contribution-packages.html"
+                   class="sidebar-sublink">
+                    Manage Contribution Packages
+                </a>
+
+                <a href="admin-contribution-orders.html"
+                   class="sidebar-sublink">
+                    Manage Contribution Orders
+                </a>
+
+            </div>
+                </div>
+
+        <!-- MANAGE LOCATION REQUESTS -->
+        <a href="admin-location-requests.html"
+           class="sidebar-link">
+
+            <span class="sidebar-icon">⌖</span>
+            <span>Manage Location Requests</span>
+        </a>
+
+        <!-- CUSTOMERS -->
+        <a href="admin-customers.html" class="sidebar-link">
+            <span class="sidebar-icon">♙</span>
+            <span>Customers</span>
+        </a>
+
+        <!-- DELIVERY LOCATIONS -->
+        <a href="admin-delivery-locations.html"
+           class="sidebar-link active">
+            <span class="sidebar-icon">⌖</span>
+            <span>Delivery Locations</span>
+        </a>
+
+        <!-- SUPER ADMIN ONLY -->
+        <a href="admin-management.html"
+           id="adminManagementLink"
+           class="sidebar-link"
+           style="display: none;">
+
+            <span class="sidebar-icon">♙</span>
+            <span>Admin Management</span>
+        </a>
+
+        <!-- VIEW WEBSITE -->
+        <a href="index.html" class="sidebar-link">
+            <span class="sidebar-icon">↗</span>
+            <span>View Website</span>
+        </a>
+
+    </nav>
+
+    <button type="button"
+        id="adminLogout"
+        class="sidebar-logout">
+        Logout
+    </button>
+
+</aside>
+
+    <main class="dashboard-main">
+
+        <header class="dashboard-topbar">
+            <h2>Delivery Locations</h2>
+        </header>
+
+        <section class="delivery-location-content">
+
+            <div class="delivery-location-header">
+                <div>
+                    <h2>Manage Delivery Areas</h2>
+                    <p>Add delivery areas and set different delivery fees.</p>
+                </div>
+
+                <button class="location-primary-btn" onclick="openLocationModal()">
+                    + Add Delivery Area
+                </button>
+            </div>
+
+            <div class="location-table-card">
+
+                <input
+                    type="text"
+                    id="locationSearch"
+                    class="location-search"
+                    placeholder="Search delivery area..."
+                >
+
+                <div class="location-table-wrapper">
+
+                    <table class="location-table">
+
+                        <thead>
+                            <tr>
+                                <th>S/N</th>
+                                <th>Delivery Area</th>
+                                <th>Delivery Fee</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="locationTableBody">
+                            <tr>
+                                <td colspan="5" class="location-empty">
+                                    Loading delivery areas...
+                                </td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- ADD / EDIT MODAL -->
+
+    <div class="location-modal" id="locationModal">
+
+        <div class="location-modal-content">
+
+            <h3 id="locationModalTitle">Add Delivery Area</h3>
+
+            <div id="locationMessage" class="location-message"></div>
+
+            <form id="locationForm">
+
+                <div class="location-form-group">
+                    <label for="areaName">Delivery Area</label>
+                    <input
+                        type="text"
+                        id="areaName"
+                        placeholder="e.g. Ikeja"
+                        required
+                    >
+                </div>
+
+                <div class="location-form-group">
+                    <label for="deliveryFee">Delivery Fee (₦)</label>
+                    <input
+                        type="number"
+                        id="deliveryFee"
+                        placeholder="e.g. 2500"
+                        min="0"
+                        step="0.01"
+                        required
+                    >
+                </div>
+
+                <div class="location-modal-actions">
+
+                    <button type="button"
+                        class="location-cancel-btn"
+                        onclick="closeLocationModal()">
+                        Cancel
+                    </button>
+
+                    <button type="submit"
+                        class="location-primary-btn"
+                        id="locationSaveBtn">
+                        Save Location
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <script>
+        const API_BASE =
+            window.location.hostname === "localhost" ||
+            window.location.hostname === "127.0.0.1"
+                ? "http://localhost:5000/api"
+                : "/api";
+
+        const token = localStorage.getItem("greenbroToken");
+
+        let currentUser = null;
+        let locations = [];
+        let editingLocationId = null;
+
+        try {
+            currentUser = JSON.parse(
+                localStorage.getItem("greenbroUser")
+            );
+        } catch (error) {
+            currentUser = null;
+        }
+
+        if (!token || !currentUser ||
+            !["admin", "superadmin"].includes(currentUser.role)) {
+
+            window.location.href = "login.html";
+
+        } else {
+
+            if (currentUser.role === "superadmin") {
+                document.getElementById("adminManagementLink").style.display = "block";
+            }
+
+            loadLocations();
+        }
+
+        function escapeHTML(value) {
+            return String(value ?? "").replace(/[&<>"']/g, function(char) {
+                return {
+                    "&": "&amp;",
+                    "<": "&lt;",
+                    ">": "&gt;",
+                    '"': "&quot;",
+                    "'": "&#039;"
+                }[char];
+            });
+        }
+
+        function formatMoney(amount) {
+            return "₦" + Number(amount || 0).toLocaleString("en-NG", {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            });
+        }
+
+        async function loadLocations() {
+            const tableBody = document.getElementById("locationTableBody");
+
+            try {
+                const response = await fetch(
+                    API_BASE + "/delivery-locations/admin/all",
+                    {
+                        headers: {
+                            Authorization: "Bearer " + token
+                        }
+                    }
+                );
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(data.message || "Unable to load locations.");
+                }
+
+                locations = Array.isArray(data) ? data : [];
+
+                renderLocations();
+
+            } catch (error) {
+                console.error(error);
+
+                tableBody.innerHTML = `
+                    <tr>
+                        <td colspan="5" class="location-empty">
+                            ${escapeHTML(error.message)}
+                        </td>
+                    </tr>
+                `;
+            }
+        }
+
+        function renderLocations() {
+            const tableBody = document.getElementById("locationTableBody");
+
+            const search = document.getElementById("locationSearch")
+                .value.trim().toLowerCase();
+
+            const filteredLocations = locations.filter(location =>
+                location.areaName.toLowerCase().includes(search)
+            );
+
+            if (filteredLocations.length === 0) {
+                tableBody.innerHTML = `
+                    <tr>
+                        <td colspan="5" class="location-empty">
+                            No delivery areas found.
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            tableBody.innerHTML = filteredLocations.map((location, index) => `
+                <tr>
+                    <td>${index + 1}</td>
+
+                    <td>
+                        <strong>${escapeHTML(location.areaName)}</strong>
+                    </td>
+
+                    <td>${formatMoney(location.deliveryFee)}</td>
+
+                    <td>
+                        <span class="location-status ${
+                            location.isActive
+                                ? "location-active"
+                                : "location-inactive"
+                        }">
+                            ${location.isActive ? "Active" : "Inactive"}
+                        </span>
+                    </td>
+
+                    <td>
+                        <button
+                            class="location-action-btn location-edit-btn"
+                            onclick="editLocation('${location._id}')">
+                            Edit
+                        </button>
+
+                        <button
+                            class="location-action-btn location-status-btn"
+                            onclick="toggleLocationStatus('${location._id}')">
+                            ${location.isActive ? "Deactivate" : "Activate"}
+                        </button>
+                    </td>
+                </tr>
+            `).join("");
+        }
+
+        document.getElementById("locationSearch")
+            .addEventListener("input", renderLocations);
+
+        function openLocationModal() {
+            editingLocationId = null;
+
+            document.getElementById("locationForm").reset();
+            document.getElementById("locationModalTitle").textContent =
+                "Add Delivery Area";
+
+            document.getElementById("locationSaveBtn").textContent =
+                "Save Location";
+
+            document.getElementById("locationMessage").textContent = "";
+
+            document.getElementById("locationModal").classList.add("active");
+        }
+
+        function closeLocationModal() {
+            document.getElementById("locationModal").classList.remove("active");
+        }
+
+        function editLocation(id) {
+            const location = locations.find(item => item._id === id);
+
+            if (!location) return;
+
+            editingLocationId = id;
+
+            document.getElementById("areaName").value = location.areaName;
+            document.getElementById("deliveryFee").value = location.deliveryFee;
+
+            document.getElementById("locationModalTitle").textContent =
+                "Edit Delivery Area";
+
+            document.getElementById("locationSaveBtn").textContent =
+                "Update Location";
+
+            document.getElementById("locationMessage").textContent = "";
+
+            document.getElementById("locationModal").classList.add("active");
+        }
+
+        document.getElementById("locationForm")
+            .addEventListener("submit", async function(event) {
+
+                event.preventDefault();
+
+                const areaName = document.getElementById("areaName").value.trim();
+                const deliveryFee = document.getElementById("deliveryFee").value;
+
+                const message = document.getElementById("locationMessage");
+                const saveBtn = document.getElementById("locationSaveBtn");
+
+                if (!areaName || deliveryFee === "" ||
+                    !Number.isFinite(Number(deliveryFee)) ||
+                    Number(deliveryFee) < 0) {
+
+                    message.textContent = "Please enter a valid area and delivery fee.";
+                    return;
+                }
+
+                saveBtn.disabled = true;
+                saveBtn.textContent = "Saving...";
+
+                try {
+                    const url = editingLocationId
+                        ? API_BASE + "/delivery-locations/" + editingLocationId
+                        : API_BASE + "/delivery-locations";
+
+                    const response = await fetch(url, {
+                        method: editingLocationId ? "PUT" : "POST",
+
+                        headers: {
+                            "Content-Type": "application/json",
+                            Authorization: "Bearer " + token
+                        },
+
+                        body: JSON.stringify({
+                            areaName,
+                            deliveryFee: Number(deliveryFee)
+                        })
+                    });
+
+                    const data = await response.json();
+
+                    if (!response.ok) {
+                        throw new Error(data.message || "Unable to save location.");
+                    }
+
+                    closeLocationModal();
+
+                    await loadLocations();
+
+                    alert(data.message || "Location saved successfully.");
+
+                } catch (error) {
+                    message.textContent = error.message;
+
+                } finally {
+                    saveBtn.disabled = false;
+                    saveBtn.textContent = editingLocationId
+                        ? "Update Location"
+                        : "Save Location";
+                }
+            });
+
+        async function toggleLocationStatus(id) {
+            const location = locations.find(item => item._id === id);
+
+            if (!location) return;
+
+            const action = location.isActive ? "deactivate" : "activate";
+
+            if (!confirm(`Are you sure you want to ${action} ${location.areaName}?`)) {
+                return;
+            }
+
+            try {
+                const response = await fetch(
+                    API_BASE + "/delivery-locations/" + id + "/status",
+                    {
+                        method: "PATCH",
+
+                        headers: {
+                            "Content-Type": "application/json",
+                            Authorization: "Bearer " + token
+                        },
+
+                        body: JSON.stringify({
+                            isActive: !location.isActive
+                        })
+                    }
+                );
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(data.message || "Unable to update status.");
+                }
+
+                await loadLocations();
+
+            } catch (error) {
+                alert(error.message);
+            }
+        }
+
+        document.getElementById("adminLogout").addEventListener("click", function(event) {
+            event.preventDefault();
+
+            localStorage.removeItem("greenbroToken");
+            localStorage.removeItem("greenbroUser");
+
+            window.location.href = "login.html";
+        });
+
+        document.getElementById("locationModal")
+            .addEventListener("click", function(event) {
+                if (event.target === this) {
+                    closeLocationModal();
+                }
+            });
+    </script>
+<script>
+    // ADMIN SIDEBAR DROPDOWN FUNCTIONALITY
+
+    document.querySelectorAll(".sidebar-dropdown-toggle").forEach(button => {
+
+        button.addEventListener("click", function () {
+
+            const menuId = this.getAttribute("data-menu");
+            const submenu = document.getElementById(menuId);
+
+            if (!submenu) return;
+
+            const shouldOpen = !submenu.classList.contains("show");
+
+            document.querySelectorAll(".sidebar-submenu").forEach(menu => {
+                menu.classList.remove("show");
+            });
+
+            document.querySelectorAll(".sidebar-dropdown-toggle").forEach(toggle => {
+                toggle.classList.remove("open");
+                toggle.setAttribute("aria-expanded", "false");
+            });
+
+            if (shouldOpen) {
+                submenu.classList.add("show");
+                this.classList.add("open");
+                this.setAttribute("aria-expanded", "true");
+            }
+
+        });
+
+    });
+</script>
+
+<script src="admin-permissions.js"></script>
+</body>
+</html>

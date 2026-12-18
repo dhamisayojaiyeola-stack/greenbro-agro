@@ -1,78 +1,695 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>My Contributions | GREENBRO AGRO</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
     <link rel="stylesheet" href="style.css">
+
+    <style>
+        .contributions-page {
+            width: 100%;
+            max-width: 1250px;
+            padding: 25px;
+            margin: auto;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            color: #26382b;
+        }
+
+        .contributions-page-heading {
+            margin-bottom: 25px;
+        }
+
+        .contributions-page-heading h1 {
+            color: #14532d;
+            font-size: 25px;
+            font-weight: 800;
+            margin: 0 0 8px;
+        }
+
+        .contributions-page-heading p {
+            color: #7b867e;
+            font-size: 12px;
+            line-height: 1.7;
+            margin: 0;
+        }
+
+        /* SUMMARY CARDS */
+
+        .contribution-summary {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 17px;
+            margin-bottom: 28px;
+        }
+
+        .contribution-card {
+            background: #fff;
+            padding: 21px;
+            border-radius: 13px;
+            border: 1px solid #e8eee9;
+            box-shadow: 0 3px 12px rgba(0,0,0,.035);
+            min-width: 0;
+        }
+
+        .contribution-card h3 {
+            color: #77827a;
+            font-size: 11px;
+            font-weight: 700;
+            margin: 0 0 13px;
+        }
+
+        .contribution-card p {
+            color: #176b35;
+            font-size: 23px;
+            font-weight: 800;
+            margin: 0;
+            overflow-wrap: anywhere;
+        }
+
+        .contribution-card small {
+            display: block;
+            color: #9aa39c;
+            font-size: 9px;
+            margin-top: 7px;
+        }
+
+        /* CONTRIBUTIONS SECTION */
+
+        .contributions-section {
+            background: #fff;
+            padding: 25px;
+            border-radius: 14px;
+            border: 1px solid #e8eee9;
+            box-shadow: 0 3px 12px rgba(0,0,0,.035);
+        }
+
+        .contributions-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .contributions-heading h2 {
+            color: #174d2a;
+            font-size: 17px;
+            font-weight: 800;
+            margin: 0 0 7px;
+        }
+
+        .contributions-heading p {
+            color: #89938c;
+            font-size: 11px;
+            margin: 0;
+        }
+
+        .shop-now-btn {
+            display: inline-block;
+            background: #176333;
+            color: #fff;
+            padding: 11px 17px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 11px;
+            font-weight: 800;
+            white-space: nowrap;
+            transition: background .2s ease;
+        }
+
+        .shop-now-btn:hover {
+            background: #104b25;
+        }
+
+        /* LOADING AND EMPTY STATES */
+
+        .contributions-loading,
+        .contributions-empty,
+        .contributions-error {
+            text-align: center;
+            padding: 45px 20px;
+        }
+
+        .contributions-loading {
+            color: #7b867e;
+            font-size: 12px;
+        }
+
+        .contributions-empty {
+            display: none;
+        }
+
+        .contributions-empty .empty-icon {
+            font-size: 42px;
+            color: #238342;
+            margin-bottom: 14px;
+        }
+
+        .contributions-empty h3 {
+            color: #26382b;
+            font-size: 16px;
+            margin: 0 0 10px;
+        }
+
+        .contributions-empty p {
+            color: #89938c;
+            font-size: 11px;
+            line-height: 1.8;
+            max-width: 430px;
+            margin: 0 auto 20px;
+        }
+
+        .contributions-error {
+            display: none;
+            color: #a12626;
+            background: #fff5f5;
+            border: 1px solid #f2dada;
+            border-radius: 10px;
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+
+        /* CONTRIBUTION TABLE */
+
+        .contribution-table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+            border: 1px solid #e8eee9;
+            border-radius: 10px;
+        }
+
+        .contribution-table {
+            width: 100%;
+            min-width: 700px;
+            border-collapse: collapse;
+            background: #fff;
+        }
+
+        .contribution-table th {
+            background: #f1f7f2;
+            color: #245c35;
+            padding: 15px;
+            text-align: left;
+            font-size: 11px;
+            font-weight: 800;
+            white-space: nowrap;
+        }
+
+        .contribution-table td {
+            padding: 15px;
+            border-bottom: 1px solid #edf1ed;
+            color: #58655c;
+            font-size: 11px;
+        }
+
+        .contribution-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .contribution-table tbody tr:hover {
+            background: #fafcf9;
+        }
+
+        .contribution-table .cycle-code {
+            color: #14532d;
+            font-weight: 800;
+        }
+
+        .contribution-table .package-name {
+            color: #26382b;
+            font-weight: 700;
+        }
+
+        .contribution-table .table-amount {
+            color: #14532d;
+            font-weight: 800;
+            white-space: nowrap;
+        }
+
+        .contribution-table .view-contribution-btn {
+            white-space: nowrap;
+            padding: 9px 13px;
+        }
+
+        @media (max-width: 650px) {
+            .contribution-table th,
+            .contribution-table td {
+                padding: 12px;
+            }
+        }
+
+        /* CONTRIBUTION ORDER CARD */
+
+        .contribution-order-list {
+            display: grid;
+            gap: 19px;
+        }
+
+        .customer-contribution-card {
+            border: 1px solid #e5ece6;
+            border-radius: 13px;
+            padding: 20px;
+            background: #fff;
+            min-width: 0;
+        }
+
+        .contribution-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 15px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid #edf1ed;
+        }
+
+        .contribution-cycle-code {
+            color: #14532d;
+            font-size: 13px;
+            font-weight: 800;
+            margin-bottom: 6px;
+        }
+
+        .contribution-order-date {
+            color: #89938c;
+            font-size: 10px;
+        }
+
+        .contribution-status {
+            display: inline-block;
+            padding: 7px 11px;
+            border-radius: 20px;
+            font-size: 9px;
+            font-weight: 800;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+
+        .status-active {
+            color: #176333;
+            background: #eaf6ed;
+        }
+
+        .status-pending {
+            color: #946200;
+            background: #fff5d9;
+        }
+
+        .status-completed {
+            color: #145a8d;
+            background: #e9f4fc;
+        }
+
+        .status-cancelled {
+            color: #a12626;
+            background: #fff0f0;
+        }
+
+        .status-default {
+            color: #59665d;
+            background: #f0f3f0;
+        }
+
+        .contribution-package-heading {
+            margin: 18px 0;
+        }
+
+        .contribution-package-heading h3 {
+            color: #174d2a;
+            font-size: 16px;
+            font-weight: 800;
+            margin: 0 0 7px;
+        }
+
+        .contribution-package-heading p {
+            color: #89938c;
+            font-size: 10px;
+            line-height: 1.7;
+            margin: 0;
+        }
+
+        .contribution-package-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+            margin-top: 12px;
+        }
+
+        .contribution-meta-tag {
+            background: #f1f7f2;
+            color: #176333;
+            padding: 7px 10px;
+            border-radius: 7px;
+            font-size: 9px;
+            font-weight: 700;
+        }
+
+        /* FOOD ITEMS */
+
+        .contribution-items-heading {
+            color: #174d2a;
+            font-size: 11px;
+            font-weight: 800;
+            margin: 20px 0 10px;
+        }
+
+        .contribution-items-list {
+            display: grid;
+            gap: 0;
+            border: 1px solid #edf1ed;
+            border-radius: 9px;
+            overflow: hidden;
+        }
+
+        .contribution-item-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            padding: 11px 13px;
+            border-bottom: 1px solid #edf1ed;
+            font-size: 10px;
+        }
+
+        .contribution-item-row:last-child {
+            border-bottom: 0;
+        }
+
+        .contribution-item-row span {
+            color: #58655c;
+        }
+
+        .contribution-item-row strong {
+            color: #26382b;
+            text-align: right;
+        }
+
+        /* PAYMENT PROGRESS */
+
+        .contribution-progress-section {
+            background: #f8faf8;
+            padding: 16px;
+            border-radius: 10px;
+            margin-top: 19px;
+        }
+
+        .contribution-progress-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .contribution-progress-heading strong {
+            color: #174d2a;
+            font-size: 11px;
+        }
+
+        .contribution-progress-heading span {
+            color: #176333;
+            font-size: 11px;
+            font-weight: 800;
+        }
+
+        .contribution-progress-track {
+            width: 100%;
+            height: 8px;
+            background: #e4ebe5;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .contribution-progress-fill {
+            height: 100%;
+            background: #238342;
+            border-radius: 20px;
+            transition: width .3s ease;
+        }
+
+        .contribution-progress-details {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            margin-top: 10px;
+        }
+
+        .contribution-progress-details span {
+            color: #7c887f;
+            font-size: 9px;
+        }
+
+        .contribution-progress-details strong {
+            color: #344b39;
+        }
+
+        /* DELIVERY PAYMENT */
+
+        .contribution-delivery-box {
+            margin-top: 15px;
+            border: 1px solid #e5ece6;
+            border-radius: 10px;
+            padding: 15px;
+        }
+
+        .contribution-delivery-box h4 {
+            color: #174d2a;
+            font-size: 11px;
+            font-weight: 800;
+            margin: 0 0 12px;
+        }
+
+        .contribution-detail-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 7px 0;
+            font-size: 10px;
+            border-bottom: 1px solid #f0f3f0;
+        }
+
+        .contribution-detail-row:last-child {
+            border-bottom: 0;
+        }
+
+        .contribution-detail-row span {
+            color: #7b867e;
+        }
+
+        .contribution-detail-row strong {
+            color: #344b39;
+            text-align: right;
+            overflow-wrap: anywhere;
+        }
+
+        /* NEXT PAYMENT */
+
+        .next-payment-notice {
+            background: #f0f7f1;
+            color: #176333;
+            padding: 12px;
+            border-radius: 9px;
+            font-size: 10px;
+            line-height: 1.7;
+            margin-top: 14px;
+        }
+
+        .contribution-card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 16px;
+        }
+
+        .contribution-card-footer small {
+            color: #89938c;
+            font-size: 9px;
+        }
+
+        .contribution-card-footer strong {
+            color: #14532d;
+            font-size: 13px;
+        }
+
+                .contribution-actions {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 18px;
+            padding-top: 15px;
+            border-top: 1px solid #edf1ed;
+        }
+
+        .view-contribution-btn {
+            display: inline-block;
+            background: #176333;
+            color: #fff;
+            padding: 11px 18px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 11px;
+            font-weight: 800;
+            transition: background .2s ease;
+        }
+
+        .view-contribution-btn:hover {
+            background: #104b25;
+        }
+
+        @media (max-width: 950px) {
+            .contribution-summary {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 650px) {
+            .contributions-page {
+                padding: 15px;
+            }
+
+            .contributions-page-heading h1 {
+                font-size: 21px;
+            }
+
+            .contribution-summary {
+                gap: 10px;
+                margin-bottom: 18px;
+            }
+
+            .contribution-card {
+                padding: 15px;
+            }
+
+            .contribution-card h3 {
+                font-size: 10px;
+            }
+
+            .contribution-card p {
+                font-size: 19px;
+            }
+
+            .contributions-section {
+                padding: 16px;
+            }
+
+            .contributions-heading {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .customer-contribution-card {
+                padding: 15px;
+            }
+
+            .contribution-card-header {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .contribution-order-date {
+                line-height: 1.6;
+            }
+
+            .contribution-progress-details {
+                flex-direction: column;
+                gap: 6px;
+            }
+        }
+    </style>
 </head>
 
 <body class="customer-dashboard">
 
- 
-<aside class="dashboard-sidebar">
 
-    <div class="dashboard-logo">
-        <a href="dashboard.html">
-            <img src="image/logo.png" alt="GREENBRO AGRO">
-        </a>
-    </div>
+    <!-- CUSTOMER SIDEBAR -->
 
-    <div class="sidebar-menu">
+    <aside class="dashboard-sidebar">
 
-        <p class="menu-heading">MAIN MENU</p>
+        <div class="dashboard-logo">
+            <a href="dashboard.html">
+                <img src="image/logo.png" alt="GREENBRO AGRO">
+            </a>
+        </div>
 
-        <a href="dashboard.html" class="sidebar-link">
-            <span>⌂</span> Home
-        </a>
 
-        <a href="wallet.html" class="sidebar-link">
-            <span>▣</span> My Wallet
-        </a>
+        <div class="sidebar-menu">
 
-        <a href="shop.html" class="sidebar-link">
-            <span>▤</span> List of Items
-        </a>
+            <p class="menu-heading">MAIN MENU</p>
 
-      <a href="cart.html" class="sidebar-link">
-    <span>🛒</span> My Cart
-    (<span class="cart-count">0</span>)
-</a>
+            <a href="dashboard.html" class="sidebar-link">
+                <span>⌂</span> Home
+            </a>
 
-        <a href="orders.html" class="sidebar-link">
-            <span>▣</span> My Orders
-        </a>
+            <a href="shop.html" class="sidebar-link">
+                <span>▤</span> Shop
+            </a>
 
-        <a href="contributions.html" class="sidebar-link active">
-            <span>◉</span> My Contributions
-        </a>
+            <a href="orders.html" class="sidebar-link">
+                <span>▣</span> My Orders
+            </a>
 
-        <p class="menu-heading account-heading">ACCOUNT</p>
+            <a href="contributions.html" class="sidebar-link active">
+                <span>◉</span> My Contributions
+            </a>
 
-        <a href="profile.html" class="sidebar-link">
-            <span>♙</span> My Profile
-        </a>
+            <a href="wallet.html" class="sidebar-link">
+                <span>▣</span> My Wallet
+            </a>
 
-        <a href="delivery-details.html" class="sidebar-link">
-            <span>⌖</span> Delivery Details
-        </a>
+            <p class="menu-heading account-heading">ACCOUNT</p>
 
-        <a href="settings.html" class="sidebar-link">
-            <span>⚙</span> Settings
-        </a>
+            <a href="profile.html" class="sidebar-link">
+                <span>♙</span> My Profile
+            </a>
 
-    </div>
+            <a href="delivery-details.html" class="sidebar-link">
+                <span>⌖</span> Delivery Details
+            </a>
 
-    <button class="sidebar-logout" id="logoutButton">
-        ⇥ Logout
-    </button>
+            <a href="settings.html" class="sidebar-link">
+                <span>⚙</span> Settings
+            </a>
 
-</aside>
+        </div>
+
+
+        <button class="sidebar-logout" id="logoutButton">
+            ⇥ Logout
+        </button>
+
+    </aside>
+
+
+
+    <!-- MAIN CONTENT -->
 
     <main class="dashboard-main">
 
+
+        <!-- TOPBAR -->
+
         <header class="dashboard-topbar">
+
+            <button
+                type="button"
+                id="sidebarToggle"
+                class="sidebar-toggle"
+                aria-label="Open navigation menu"
+                aria-expanded="true"
+            >
+                ☰
+            </button>
+
             <div>
                 <h2>My Contributions</h2>
                 <p>Manage your foodstuff contribution plans.</p>
@@ -81,117 +698,635 @@
             <div class="dashboard-user" id="customerName">
                 Customer
             </div>
+
         </header>
 
-        <section class="dashboard-welcome">
-            <h1>My Contributions</h1>
-            <p>Pay gradually towards the foodstuffs you want.</p>
-        </section>
 
-        
-<section class="contribution-summary">
 
-    <div class="contribution-card">
-        <h3>Total Contributed</h3>
-        <p>₦0.00</p>
-    </div>
+        <div class="contributions-page">
 
-    <div class="contribution-card">
-        <h3>Items Subscribed</h3>
-        <p>0</p>
-        <small>Product types selected</small>
-    </div>
 
-    <div class="contribution-card">
-        <h3>Active Plans</h3>
-        <p>0</p>
-    </div>
+            <!-- PAGE HEADING -->
 
-    <div class="contribution-card">
-        <h3>Outstanding Balance</h3>
-        <p>₦0.00</p>
-    </div>
+            <section class="contributions-page-heading">
 
-</section>
-
-        <section class="contributions-section">
-
-            <div class="contributions-heading">
-                <div>
-                    <h2>My Contribution Plans</h2>
-                    <p>Track the progress of your foodstuff plans.</p>
-                </div>
-
-                <a href="start-contribution.html" class="shop-now-btn">
-                    Start a Contribution
-                </a>
-            </div>
-
-            <div class="contributions-empty">
-
-                <div class="empty-icon">◉</div>
-
-                <h3>No Active Contributions</h3>
+                <h1>My Contributions</h1>
 
                 <p>
-                    You haven't started any foodstuff contribution plan yet.
-                    Choose the foodstuffs you want and start paying gradually.
+                    Track your subscriptions, payments, delivery arrangements
+                    and contribution progress.
                 </p>
 
-                <a href="shop.html" class="shop-now-btn">
-                    Explore Foodstuffs
-                </a>
+            </section>
 
-            </div>
 
-        </section>
+
+            <!-- CONTRIBUTION SUMMARY -->
+
+            <section class="contribution-summary">
+
+                <div class="contribution-card">
+
+                    <h3>Total Contributed</h3>
+
+                    <p id="totalContributedValue">
+                        ₦0.00
+                    </p>
+
+                    <small>Foodstuff contributions paid</small>
+
+                </div>
+
+
+                <div class="contribution-card">
+
+                    <h3>Food Item Types</h3>
+
+                    <p id="foodItemTypesValue">
+                        0
+                    </p>
+
+                    <small>Across your subscribed packages</small>
+
+                </div>
+
+
+                <div class="contribution-card">
+
+                    <h3>Active Plans</h3>
+
+                    <p id="activePlansValue">
+                        0
+                    </p>
+
+                    <small>Currently active subscriptions</small>
+
+                </div>
+
+
+                <div class="contribution-card">
+
+                    <h3>Outstanding Balance</h3>
+
+                    <p id="outstandingBalanceValue">
+                        ₦0.00
+                    </p>
+
+                    <small>Foodstuff and delivery balance</small>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- SUBSCRIPTION HISTORY -->
+
+            <section class="contributions-section">
+
+                <div class="contributions-heading">
+
+                    <div>
+                        <h2>My Contribution Plans</h2>
+
+                        <p>
+                            View your subscribed packages and payment progress.
+                        </p>
+                    </div>
+
+                    <a
+                        href="start-contribution.html"
+                        class="shop-now-btn"
+                    >
+                        Start a Contribution
+                    </a>
+
+                </div>
+
+
+
+                <!-- LOADING -->
+
+                <div
+                    class="contributions-loading"
+                    id="contributionsLoading"
+                >
+                    Loading your contribution subscriptions...
+                </div>
+
+
+
+                <!-- ERROR -->
+
+                <div
+                    class="contributions-error"
+                    id="contributionsError"
+                ></div>
+
+
+
+                <!-- EMPTY STATE -->
+
+                <div
+                    class="contributions-empty"
+                    id="contributionsEmpty"
+                >
+
+                    <div class="empty-icon">◉</div>
+
+                    <h3>No Contributions Yet</h3>
+
+                    <p>
+                        You haven't subscribed to any contribution package yet.
+                        Explore our ready-made foodstuff packages and start
+                        your contribution today.
+                    </p>
+
+                    <a
+                        href="start-contribution.html"
+                        class="shop-now-btn"
+                    >
+                        Explore Contribution Packages
+                    </a>
+
+                </div>
+
+
+
+                <!-- CONTRIBUTION ORDERS -->
+
+              <div class="contribution-table-wrapper" id="contributionTableWrapper">
+    <table class="contribution-table">
+        <thead>
+            <tr>
+                <th>GBC Cycle Code</th>
+                <th>Package Name</th>
+                <th>Total Package Value</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody id="contributionOrdersList"></tbody>
+    </table>
+</div>
+            </section>
+
+        </div>
 
     </main>
 
+
+
+    <!-- MOBILE NAVIGATION -->
+
     <nav class="mobile-dashboard-nav">
 
-    <a href="dashboard.html" class="mobile-nav-link">
-        <span>⌂</span> Home
-    </a>
+        <a href="dashboard.html" class="mobile-nav-link">
+            <span>⌂</span> Home
+        </a>
 
-    <a href="shop.html" class="mobile-nav-link">
-        <span>▤</span> Shop
-    </a>
+        <a href="shop.html" class="mobile-nav-link">
+            <span>▤</span> Shop
+        </a>
 
-    <a href="cart.html" class="mobile-nav-link">
-        <span>🛒</span> Cart
-    </a>
+        <a href="orders.html" class="mobile-nav-link">
+            <span>▣</span> Orders
+        </a>
 
-    <a href="orders.html" class="mobile-nav-link">
-        <span>▣</span> Orders
-    </a>
+        <a href="wallet.html" class="mobile-nav-link">
+            <span>▣</span> Wallet
+        </a>
 
-    <a href="profile.html" class="mobile-nav-link">
-        <span>♙</span> Profile
-    </a>
+        <a href="more.html" class="mobile-nav-link active">
+            <span>☰</span> More
+        </a>
 
-</nav>
+    </nav>
+
+
+
+    <!-- JAVASCRIPT -->
 
     <script>
-        const token = localStorage.getItem("greenbroToken");
-        const savedUser = localStorage.getItem("greenbroUser");
+    
+(function () {
 
-        if (!token || !savedUser) {
-            window.location.href = "login.html";
-        } else {
-            const user = JSON.parse(savedUser);
+    "use strict";
 
-            document.getElementById("customerName").textContent =
-                user.fullName.split(" ")[0];
-        }
+    // ==========================================
+    // API CONFIGURATION
+    // ==========================================
 
-        document.getElementById("logoutButton").addEventListener("click", function() {
+    const API_BASE =
+        window.location.hostname === "localhost" ||
+        window.location.hostname === "127.0.0.1"
+            ? "http://localhost:5000"
+            : "https://greenbro-agro.onrender.com";
+
+
+    // ==========================================
+    // CUSTOMER LOGIN
+    // ==========================================
+
+    const token = localStorage.getItem("greenbroToken");
+    const savedUser = localStorage.getItem("greenbroUser");
+
+    let user = null;
+
+    try {
+        user = JSON.parse(savedUser);
+    } catch (error) {
+        user = null;
+    }
+
+    if (!token || !user) {
+        window.location.href = "login.html";
+        return;
+    }
+
+    document.getElementById("customerName").textContent =
+        user.fullName
+            ? user.fullName.split(" ")[0]
+            : "Customer";
+
+
+    // ==========================================
+    // SIDEBAR TOGGLE
+    // ==========================================
+
+    const sidebarToggle =
+        document.getElementById("sidebarToggle");
+
+    const dashboardSidebar =
+        document.querySelector(".dashboard-sidebar");
+
+    if (window.innerWidth <= 650) {
+        dashboardSidebar.classList.add("sidebar-collapsed");
+        document.body.classList.add("sidebar-closed");
+
+        sidebarToggle.setAttribute("aria-expanded", "false");
+    }
+
+    sidebarToggle.addEventListener("click", function () {
+
+        dashboardSidebar.classList.toggle("sidebar-collapsed");
+        document.body.classList.toggle("sidebar-closed");
+
+        const isOpen =
+            !dashboardSidebar.classList.contains("sidebar-collapsed");
+
+        sidebarToggle.setAttribute("aria-expanded", String(isOpen));
+
+        sidebarToggle.setAttribute(
+            "aria-label",
+            isOpen ? "Close navigation menu" : "Open navigation menu"
+        );
+
+    });
+
+
+    // ==========================================
+    // LOGOUT
+    // ==========================================
+
+    document.getElementById("logoutButton")
+        .addEventListener("click", function () {
+
             localStorage.removeItem("greenbroToken");
             localStorage.removeItem("greenbroUser");
 
             window.location.href = "login.html";
+
         });
+
+
+    // ==========================================
+    // HTML ESCAPING
+    // ==========================================
+
+    function escapeHTML(value) {
+
+        return String(value ?? "").replace(
+            /[&<>"']/g,
+            function (character) {
+
+                return {
+                    "&": "&amp;",
+                    "<": "&lt;",
+                    ">": "&gt;",
+                    '"': "&quot;",
+                    "'": "&#039;"
+                }[character];
+
+            }
+        );
+
+    }
+
+
+    // ==========================================
+    // MONEY FORMAT
+    // ==========================================
+
+    function formatMoney(amount) {
+
+        const value = Number(amount);
+
+        return "₦" + (
+            Number.isFinite(value) ? value : 0
+        ).toLocaleString("en-NG", {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2
+        });
+
+    }
+
+
+    // ==========================================
+    // STATUS FORMAT
+    // ==========================================
+
+    function getStatusDetails(status) {
+
+        const normalized =
+            String(status || "").toLowerCase();
+
+        const statuses = {
+
+            active: {
+                label: "Active",
+                className: "status-active"
+            },
+
+            pending: {
+                label: "Pending Payment",
+                className: "status-pending"
+            },
+
+            completed: {
+                label: "Completed",
+                className: "status-completed"
+            },
+
+            cancelled: {
+                label: "Cancelled",
+                className: "status-cancelled"
+            }
+
+        };
+
+        return statuses[normalized] || {
+            label: normalized
+                ? normalized.replace(/_/g, " ")
+                : "Unknown",
+            className: "status-default"
+        };
+
+    }
+
+
+    // ==========================================
+    // LOAD CUSTOMER CONTRIBUTIONS
+    // ==========================================
+
+    async function loadCustomerContributions() {
+
+        const loadingElement =
+            document.getElementById("contributionsLoading");
+
+        const emptyElement =
+            document.getElementById("contributionsEmpty");
+
+        const errorElement =
+            document.getElementById("contributionsError");
+
+        const ordersList =
+            document.getElementById("contributionOrdersList");
+
+        loadingElement.style.display = "block";
+        emptyElement.style.display = "none";
+        errorElement.style.display = "none";
+
+        ordersList.innerHTML = "";
+
+        try {
+
+            const response = await fetch(
+                `${API_BASE}/api/contribution-orders/my-orders`,
+                {
+                    method: "GET",
+                    headers: {
+                        "Authorization": `Bearer ${token}`
+                    }
+                }
+            );
+
+            const data = await response.json().catch(() => ({}));
+
+            if (!response.ok) {
+                throw new Error(
+                    data.message ||
+                    data.error ||
+                    "Unable to load your contribution subscriptions."
+                );
+            }
+
+            const orders = Array.isArray(data.orders)
+                ? data.orders
+                : [];
+
+            updateContributionSummary(orders);
+
+            loadingElement.style.display = "none";
+
+            if (orders.length === 0) {
+
+                emptyElement.style.display = "block";
+                return;
+
+            }
+
+            emptyElement.style.display = "none";
+
+            ordersList.innerHTML = orders.map(
+                createContributionRow
+            ).join("");
+
+        } catch (error) {
+
+            console.error(
+                "Customer contribution loading error:",
+                error
+            );
+
+            loadingElement.style.display = "none";
+            errorElement.style.display = "block";
+
+            errorElement.textContent =
+                error.message ||
+                "Something went wrong while loading your contributions. Please refresh the page.";
+
+        }
+
+    }
+
+
+    // ==========================================
+    // UPDATE CONTRIBUTION SUMMARY
+    // ==========================================
+
+    function updateContributionSummary(orders) {
+
+        let totalContributed = 0;
+        let totalOutstanding = 0;
+        let activePlans = 0;
+
+        const foodItemTypes = new Set();
+
+        orders.forEach(function (order) {
+
+            const amountPaid =
+                Number(order.amountPaid || 0);
+
+            const foodOutstanding =
+                Number(order.outstandingBalance || 0);
+
+            const delivery =
+                order.delivery || {};
+
+            const deliveryOutstanding =
+                Number(
+                    delivery.deliveryOutstandingBalance || 0
+                );
+
+            totalContributed += amountPaid;
+
+            totalOutstanding +=
+                foodOutstanding + deliveryOutstanding;
+
+            if (
+                String(order.status || "").toLowerCase() === "active"
+            ) {
+                activePlans++;
+            }
+
+            const snapshot =
+                order.packageSnapshot || {};
+
+            const items = Array.isArray(snapshot.items)
+                ? snapshot.items
+                : [];
+
+            items.forEach(function (item) {
+
+                const itemName =
+                    String(
+                        item.itemName ||
+                        item.productName ||
+                        ""
+                    ).trim().toLowerCase();
+
+                if (itemName) {
+                    foodItemTypes.add(itemName);
+                }
+
+            });
+
+        });
+
+        document.getElementById("totalContributedValue")
+            .textContent = formatMoney(totalContributed);
+
+        document.getElementById("foodItemTypesValue")
+            .textContent = foodItemTypes.size;
+
+        document.getElementById("activePlansValue")
+            .textContent = activePlans;
+
+        document.getElementById("outstandingBalanceValue")
+            .textContent = formatMoney(totalOutstanding);
+
+    }
+
+
+    // ==========================================
+    // CREATE CONTRIBUTION TABLE ROW
+    // ==========================================
+
+    function createContributionRow(order) {
+
+        const snapshot =
+            order.packageSnapshot || {};
+
+        const cycleCode =
+            order.contributionNumber || "Awaiting activation";
+
+        const packageName =
+            snapshot.name ||
+            order.contributionPackage?.name ||
+            "Contribution Package";
+
+        const totalAmount =
+            Number(order.totalAmount || snapshot.totalPrice || 0);
+
+        const status =
+            getStatusDetails(order.status);
+
+        return `
+            <tr>
+
+                <td>
+                    <span class="cycle-code">
+                        ${escapeHTML(cycleCode)}
+                    </span>
+                </td>
+
+                <td>
+                    <span class="package-name">
+                        ${escapeHTML(packageName)}
+                    </span>
+                </td>
+
+                <td>
+                    <span class="table-amount">
+                        ${formatMoney(totalAmount)}
+                    </span>
+                </td>
+
+                <td>
+                    <span class="contribution-status ${status.className}">
+                        ${escapeHTML(status.label)}
+                    </span>
+                </td>
+
+                <td>
+                    <a
+                        href="contribution-details.html?id=${encodeURIComponent(order._id)}"
+                        class="view-contribution-btn"
+                    >
+                        View Details
+                    </a>
+                </td>
+
+            </tr>
+        `;
+
+    }
+
+
+    // ==========================================
+    // INITIALIZE CONTRIBUTIONS PAGE
+    // ==========================================
+
+    loadCustomerContributions();
+
+})();
+
     </script>
-<script src="script.js"></script>
+
+
+    <script src="script.js"></script>
+
 </body>
 </html>

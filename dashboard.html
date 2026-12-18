@@ -10,73 +10,76 @@
 
 <body class="customer-dashboard">
 
-    <!-- SIDEBAR -->
-    <aside class="dashboard-sidebar">
+   
 
-        <div class="dashboard-logo">
-            <a href="dashboard.html">
-                <img src="image/logo.png" alt="GREENBRO AGRO">
-            </a>
-        </div>
+<!-- SIDEBAR -->
+<aside class="dashboard-sidebar">
 
-        <div class="sidebar-menu">
+    <!-- LOGO -->
+    <div class="dashboard-logo">
+        <a href="dashboard.html">
+            <img src="image/logo.png" alt="GREENBRO AGRO">
+        </a>
+    </div>
 
-            <p class="menu-heading">MAIN MENU</p>
+    <!-- SIDEBAR MENU -->
+    <div class="sidebar-menu">
 
-            <a href="dashboard.html" class="sidebar-link active">
-                <span>⌂</span> Home
-            </a>
+        <p class="menu-heading">MAIN MENU</p>
 
-            <a href="wallet.html" class="sidebar-link">
-                <span>▣</span> My Wallet
-            </a>
+        <a href="dashboard.html" class="sidebar-link active">
+            <span>⌂</span> Home
+        </a>
 
-            <a href="shop.html" class="sidebar-link">
-                <span>▤</span> List of Items
-            </a>
+        <a href="shop.html" class="sidebar-link">
+            <span>▤</span> Shop
+        </a>
 
-            <a href="cart.html" class="sidebar-link">
-                <span>🛒</span> My Cart
-                (<span class="cart-count">0</span>)
-            </a>
+        <a href="orders.html" class="sidebar-link">
+            <span>▣</span> My Orders
+        </a>
 
-            <a href="orders.html" class="sidebar-link">
-                <span>▣</span> My Orders
-            </a>
+        <a href="contributions.html" class="sidebar-link">
+            <span>◉</span> My Contributions
+        </a>
 
-            <a href="contributions.html" class="sidebar-link">
-                <span>◉</span> My Contributions
-            </a>
+        <a href="wallet.html" class="sidebar-link">
+            <span>▣</span> My Wallet
+        </a>
 
-            <p class="menu-heading account-heading">ACCOUNT</p>
+        <p class="menu-heading account-heading">ACCOUNT</p>
 
-            <a href="profile.html" class="sidebar-link">
-                <span>♙</span> My Profile
-            </a>
+        <a href="profile.html" class="sidebar-link">
+            <span>♙</span> My Profile
+        </a>
 
-            <a href="delivery-details.html" class="sidebar-link">
-                <span>⌖</span> Delivery Details
-            </a>
+        <a href="delivery-details.html" class="sidebar-link">
+            <span>⌖</span> Delivery Details
+        </a>
 
-            <a href="settings.html" class="sidebar-link">
-                <span>⚙</span> Settings
-            </a>
+        <a href="settings.html" class="sidebar-link">
+            <span>⚙</span> Settings
+        </a>
 
-        </div>
+    </div>
 
-        <button id="logoutButton" class="sidebar-logout">
-            ⇥ Logout
-        </button>
+    <!-- LOGOUT -->
+    <button id="logoutButton" class="sidebar-logout">
+        ⇥ Logout
+    </button>
 
-    </aside>
-
+</aside>
 
     <!-- MAIN DASHBOARD -->
     <main class="dashboard-main">
 
         <!-- TOP BAR -->
         <header class="dashboard-topbar">
-
+            <button type="button" id="sidebarToggle" class="sidebar-toggle"
+    aria-label="Open navigation menu"
+    aria-expanded="true">
+    ☰
+</button>
             <div>
                 <h2>Dashboard</h2>
                 <p>Welcome to your GREENBRO AGRO account.</p>
@@ -190,15 +193,6 @@
 
                 </a>
 
-
-                <a href="profile.html" class="dashboard-action">
-
-                    <h3>My Profile</h3>
-
-                    <p>Manage your personal information.</p>
-
-                </a>
-
             </div>
 
         </section>
@@ -206,33 +200,32 @@
     </main>
 
 
-    <!-- MOBILE NAVIGATION -->
-    <nav class="mobile-dashboard-nav">
+<!-- MOBILE NAVIGATION -->
+<nav class="mobile-dashboard-nav">
 
-        <a href="dashboard.html" class="mobile-nav-link active">
-            <span>⌂</span> Home
-        </a>
+    <a href="dashboard.html" class="mobile-nav-link active">
+        <span>⌂</span> Home
+    </a>
 
-        <a href="wallet.html" class="mobile-nav-link">
-            <span>▣</span> Wallet
-        </a>
+    <a href="shop.html" class="mobile-nav-link">
+        <span>▤</span> Shop
+    </a>
 
-        <a href="shop.html" class="mobile-nav-link">
-            <span>▤</span> Shop
-        </a>
+    <a href="orders.html" class="mobile-nav-link">
+        <span>▣</span> Orders
+    </a>
 
-        <a href="orders.html" class="mobile-nav-link">
-            <span>▣</span> Orders
-        </a>
+    <a href="wallet.html" class="mobile-nav-link">
+        <span>▣</span> Wallet
+    </a>
 
-        <a href="profile.html" class="mobile-nav-link">
-            <span>♙</span> Profile
-        </a>
+   <a href="more.html" class="mobile-nav-link">
+    <span>☰</span> More
+</a>
 
-    </nav>
+</nav>
 
-
-    <!-- DASHBOARD SCRIPT -->
+<!-- DASHBOARD SCRIPT -->
     <script>
 
         const token = localStorage.getItem("greenbroToken");
@@ -340,6 +333,48 @@
 
         }
 
+
+// SIDEBAR TOGGLE
+const sidebarToggle = document.getElementById("sidebarToggle");
+const dashboardSidebar = document.querySelector(".dashboard-sidebar");
+
+// Start with sidebar closed on mobile
+if (window.innerWidth <= 650) {
+    dashboardSidebar.classList.add("sidebar-collapsed");
+    document.body.classList.add("sidebar-closed");
+    sidebarToggle.setAttribute("aria-expanded", "false");
+}
+
+sidebarToggle.addEventListener("click", function () {
+
+    dashboardSidebar.classList.toggle("sidebar-collapsed");
+
+    document.body.classList.toggle("sidebar-closed");
+
+    const isOpen = !dashboardSidebar.classList.contains("sidebar-collapsed");
+
+    sidebarToggle.setAttribute("aria-expanded", isOpen);
+
+    sidebarToggle.setAttribute(
+        "aria-label",
+        isOpen ? "Close navigation menu" : "Open navigation menu"
+    );
+
+});
+
+mobileLogoutButton.addEventListener("click", function () {
+    document.getElementById("logoutButton").click();
+});
+
+mobileMoreToggle.addEventListener("click", function () {
+
+    const isOpen = mobileMoreToggle.getAttribute("aria-expanded") === "true";
+
+    mobileMoreMenu.hidden = isOpen;
+
+    mobileMoreToggle.setAttribute("aria-expanded", !isOpen);
+
+});
 
         // CUSTOMER LOGOUT
         document.getElementById("logoutButton").addEventListener(

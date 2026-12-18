@@ -18,50 +18,46 @@
             </a>
         </div>
 
-        <div class="sidebar-menu">
+       
+<div class="sidebar-menu">
 
-            <p class="menu-heading">MAIN MENU</p>
+    <p class="menu-heading">MAIN MENU</p>
 
-            <a href="dashboard.html" class="sidebar-link">
-                <span>⌂</span> Home
-            </a>
+    <a href="dashboard.html" class="sidebar-link">
+        <span>⌂</span> Home
+    </a>
 
-            <a href="wallet.html" class="sidebar-link">
-                <span>▣</span> My Wallet
-            </a>
+    <a href="shop.html" class="sidebar-link">
+        <span>▤</span> Shop
+    </a>
 
-            <a href="shop.html" class="sidebar-link">
-                <span>▤</span> List of Items
-            </a>
+    <a href="orders.html" class="sidebar-link">
+        <span>▣</span> My Orders
+    </a>
 
-            <a href="cart.html" class="sidebar-link">
-                <span>🛒</span> My Cart
-                (<span class="cart-count">0</span>)
-            </a>
+    <a href="contributions.html" class="sidebar-link">
+        <span>◉</span> My Contributions
+    </a>
 
-            <a href="orders.html" class="sidebar-link">
-                <span>▣</span> My Orders
-            </a>
+    <a href="wallet.html" class="sidebar-link">
+        <span>▣</span> My Wallet
+    </a>
 
-            <a href="contributions.html" class="sidebar-link">
-                <span>◉</span> My Contributions
-            </a>
+    <p class="menu-heading account-heading">ACCOUNT</p>
 
-            <p class="menu-heading account-heading">ACCOUNT</p>
+    <a href="profile.html" class="sidebar-link active">
+        <span>♙</span> My Profile
+    </a>
 
-            <a href="profile.html" class="sidebar-link active">
-                <span>♙</span> My Profile
-            </a>
+    <a href="delivery-details.html" class="sidebar-link">
+        <span>⌖</span> Delivery Details
+    </a>
 
-            <a href="delivery-details.html" class="sidebar-link">
-                <span>⌖</span> Delivery Details
-            </a>
+    <a href="settings.html" class="sidebar-link">
+        <span>⚙</span> Settings
+    </a>
 
-            <a href="settings.html" class="sidebar-link">
-                <span>⚙</span> Settings
-            </a>
-
-        </div>
+</div>
 
         <button id="logoutButton" class="sidebar-logout">
             ⇥ Logout
@@ -71,11 +67,18 @@
 
     <main class="dashboard-main">
 
-        <header class="dashboard-topbar">
-            <div>
-                <h2>My Profile</h2>
-                <p>Manage your personal information and account details.</p>
-            </div>
+       <header class="dashboard-topbar">
+
+    <button type="button" id="sidebarToggle" class="sidebar-toggle"
+        aria-label="Open navigation menu"
+        aria-expanded="true">
+        ☰
+    </button>
+
+    <div>
+        <h2>My Profile</h2>
+        <p>Manage your personal information and account details.</p>
+    </div>
 
             <div class="dashboard-user">
                 <span id="topCustomerName">Customer</span>
@@ -89,12 +92,55 @@
 
         <section class="profile-container">
 
-            <div class="profile-card">
-                <div class="profile-avatar">👤</div>
-                <h2 id="profile-name">Customer</h2>
-                <p id="profile-email"></p>
-            </div>
+   
+<div class="profile-card">
 
+    <div class="profile-identity">
+
+        <div class="profile-avatar">
+            <img
+                id="profile-picture"
+                src=""
+                alt="Profile Picture"
+                style="display: none;"
+            >
+            <span id="profile-placeholder">👤</span>
+        </div>
+
+        <div class="profile-user-info">
+            <h2 id="profile-name">Customer</h2>
+            <p id="profile-email"></p>
+        </div>
+
+    </div>
+
+    <div class="profile-picture-actions">
+
+        <input
+            type="file"
+            id="profile-picture-input"
+            accept="image/jpeg,image/png,image/webp"
+            hidden
+        >
+
+        <button type="button" id="choose-picture">
+            Choose Picture
+        </button>
+
+        <button type="button" id="upload-picture" disabled>
+            Upload Picture
+        </button>
+
+        <button type="button" id="remove-picture" style="display: none;">
+            Remove Picture
+        </button>
+
+        <p id="picture-message"></p>
+
+    </div>
+
+</div>
+>
             <div class="profile-details">
 
                 <h2>Account Details</h2>
@@ -126,145 +172,441 @@
 
     </main>
 
-    <nav class="mobile-dashboard-nav">
+   <!-- MOBILE NAVIGATION -->
+<nav class="mobile-dashboard-nav">
 
-        <a href="dashboard.html" class="mobile-nav-link">
-            <span>⌂</span> Home
-        </a>
+    <a href="dashboard.html" class="mobile-nav-link">
+        <span>⌂</span> Home
+    </a>
 
-        <a href="shop.html" class="mobile-nav-link">
-            <span>▤</span> Shop
-        </a>
+    <a href="shop.html" class="mobile-nav-link">
+        <span>▤</span> Shop
+    </a>
 
-        <a href="cart.html" class="mobile-nav-link">
-            <span>🛒</span> Cart
-        </a>
+    <a href="orders.html" class="mobile-nav-link">
+        <span>▣</span> Orders
+    </a>
 
-        <a href="orders.html" class="mobile-nav-link">
-            <span>▣</span> Orders
-        </a>
+    <a href="wallet.html" class="mobile-nav-link">
+        <span>▣</span> Wallet
+    </a>
 
-        <a href="profile.html" class="mobile-nav-link active">
-            <span>♙</span> Profile
-        </a>
+    <a href="more.html" class="mobile-nav-link active">
+        <span>☰</span> More
+    </a>
 
-    </nav>
+</nav>
 
     <script>
-        const token = localStorage.getItem("greenbroToken");
-        const savedUser = localStorage.getItem("greenbroUser");
+        
+const token = localStorage.getItem("greenbroToken");
+const savedUser = localStorage.getItem("greenbroUser");
 
-        if (!token || !savedUser) {
-            window.location.href = "login.html";
+
+// SIDEBAR TOGGLE
+const sidebarToggle = document.getElementById("sidebarToggle");
+const dashboardSidebar = document.querySelector(".dashboard-sidebar");
+
+// Start with sidebar closed on mobile
+if (window.innerWidth <= 650) {
+    dashboardSidebar.classList.add("sidebar-collapsed");
+    document.body.classList.add("sidebar-closed");
+    sidebarToggle.setAttribute("aria-expanded", "false");
+}
+
+sidebarToggle.addEventListener("click", function () {
+
+    dashboardSidebar.classList.toggle("sidebar-collapsed");
+
+    document.body.classList.toggle("sidebar-closed");
+
+    const isOpen = !dashboardSidebar.classList.contains("sidebar-collapsed");
+
+    sidebarToggle.setAttribute("aria-expanded", isOpen);
+
+    sidebarToggle.setAttribute(
+        "aria-label",
+        isOpen ? "Close navigation menu" : "Open navigation menu"
+    );
+
+});
+
+
+// API CONNECTION
+const apiBase =
+    window.location.hostname === "localhost" ||
+    window.location.hostname === "127.0.0.1"
+        ? "http://localhost:5000"
+        : "";
+
+// PROFILE PICTURE ELEMENTS
+const pictureInput = document.getElementById("profile-picture-input");
+const choosePictureButton = document.getElementById("choose-picture");
+const uploadPictureButton = document.getElementById("upload-picture");
+const removePictureButton = document.getElementById("remove-picture");
+const profilePicture = document.getElementById("profile-picture");
+const profilePlaceholder = document.getElementById("profile-placeholder");
+const pictureMessage = document.getElementById("picture-message");
+
+// CHECK LOGIN
+if (!token || !savedUser) {
+    window.location.href = "login.html";
+
+} else {
+
+    let user = null;
+
+    try {
+        user = JSON.parse(savedUser);
+    } catch (error) {
+        localStorage.removeItem("greenbroToken");
+        localStorage.removeItem("greenbroUser");
+        window.location.href = "login.html";
+    }
+
+    if (user) {
+
+        if (user.role === "admin") {
+            window.location.href = "admin-dashboard.html";
         } else {
-            try {
-                const user = JSON.parse(savedUser);
 
-                if (user.role === "admin") {
-                    window.location.href = "admin-dashboard.html";
-                } else {
-                    document.getElementById("topCustomerName").textContent =
-                        user.fullName || "Customer";
+            // LOAD CUSTOMER DETAILS
+            document.getElementById("topCustomerName").textContent =
+                user.fullName || "Customer";
 
-                    document.getElementById("profile-name").textContent =
-                        user.fullName || "Customer";
+            document.getElementById("profile-name").textContent =
+                user.fullName || "Customer";
 
-                    document.getElementById("profile-email").textContent =
-                        user.email || "";
+            document.getElementById("profile-email").textContent =
+                user.email || "";
 
-                    document.getElementById("full-name").value =
-                        user.fullName || "";
+            document.getElementById("full-name").value =
+                user.fullName || "";
 
-                    document.getElementById("email").value =
-                        user.email || "";
+            document.getElementById("email").value =
+                user.email || "";
 
-                    document.getElementById("phone").value =
-                        user.phone || "";
-                }
+            document.getElementById("phone").value =
+                user.phone || "";
 
-            } catch (error) {
-                localStorage.removeItem("greenbroToken");
-                localStorage.removeItem("greenbroUser");
-                window.location.href = "login.html";
+            // LOAD SAVED PROFILE PICTURE
+            if (user.profilePicture) {
+                profilePicture.src = user.profilePicture;
+                profilePicture.style.display = "block";
+                profilePlaceholder.style.display = "none";
+                removePictureButton.style.display = "inline-block";
+            } else {
+                profilePicture.style.display = "none";
+                profilePlaceholder.style.display = "block";
+                removePictureButton.style.display = "none";
             }
         }
+    }
+}
 
-        // SAVE PROFILE CHANGES
-document.getElementById("save-profile").addEventListener("click", async function() {
-    const fullName = document.getElementById("full-name").value.trim();
-    const phone = document.getElementById("phone").value.trim();
-    const message = document.getElementById("profile-message");
-    const saveButton = this;
 
-    if (!fullName) {
-        message.textContent = "Please enter your full name.";
-        message.style.color = "red";
+// OPEN FILE SELECTOR
+choosePictureButton.addEventListener("click", function() {
+    pictureInput.click();
+});
+
+
+// PREVIEW SELECTED PICTURE
+pictureInput.addEventListener("change", function() {
+
+    const file = this.files[0];
+
+    if (!file) return;
+
+    const allowedTypes = [
+        "image/jpeg",
+        "image/png",
+        "image/webp"
+    ];
+
+    if (!allowedTypes.includes(file.type)) {
+        pictureMessage.textContent =
+            "Please select a JPG, PNG or WEBP image.";
+
+        pictureMessage.style.color = "red";
+        this.value = "";
+        uploadPictureButton.disabled = true;
         return;
     }
 
-    const token = localStorage.getItem("greenbroToken");
+    if (file.size > 5 * 1024 * 1024) {
+        pictureMessage.textContent =
+            "Image must not exceed 5MB.";
 
-    const apiBase =
-        window.location.hostname === "localhost" ||
-        window.location.hostname === "127.0.0.1"
-            ? "http://localhost:5000"
-            : "";
+        pictureMessage.style.color = "red";
+        this.value = "";
+        uploadPictureButton.disabled = true;
+        return;
+    }
 
-    saveButton.disabled = true;
-    saveButton.textContent = "Saving...";
+    profilePicture.src = URL.createObjectURL(file);
+    profilePicture.style.display = "block";
+    profilePlaceholder.style.display = "none";
+
+    uploadPictureButton.disabled = false;
+
+    pictureMessage.textContent =
+        "Picture selected. Click Upload Picture to save.";
+
+    pictureMessage.style.color = "green";
+});
+
+
+// UPLOAD PROFILE PICTURE
+uploadPictureButton.addEventListener("click", async function() {
+
+    const file = pictureInput.files[0];
+
+    if (!file) {
+        pictureMessage.textContent =
+            "Please choose a picture first.";
+
+        pictureMessage.style.color = "red";
+        return;
+    }
+
+    const currentToken = localStorage.getItem("greenbroToken");
+
+    const formData = new FormData();
+    formData.append("profilePicture", file);
+
+    uploadPictureButton.disabled = true;
+    uploadPictureButton.textContent = "Uploading...";
 
     try {
-        const response = await fetch(`${apiBase}/api/auth/profile`, {
-            method: "PUT",
-            headers: {
-                "Content-Type": "application/json",
-                "Authorization": `Bearer ${token}`
-            },
-            body: JSON.stringify({
-                fullName,
-                phone
-            })
-        });
+
+        const response = await fetch(
+            `${apiBase}/api/auth/profile-picture`,
+            {
+                method: "POST",
+                headers: {
+                    "Authorization": `Bearer ${currentToken}`
+                },
+                body: formData
+            }
+        );
 
         const data = await response.json();
 
         if (!response.ok) {
-            throw new Error(data.message || "Unable to update profile.");
+            throw new Error(
+                data.message || "Picture upload failed."
+            );
         }
 
-        const savedUser = JSON.parse(
+        // UPDATE SAVED USER
+        const updatedUser = JSON.parse(
             localStorage.getItem("greenbroUser") || "{}"
         );
 
-        savedUser.fullName = data.user.fullName;
-        savedUser.phone = data.user.phone || "";
+        updatedUser.profilePicture = data.user.profilePicture;
+        updatedUser.profilePicturePublicId =
+            data.user.profilePicturePublicId;
 
-        localStorage.setItem("greenbroUser", JSON.stringify(savedUser));
+        localStorage.setItem(
+            "greenbroUser",
+            JSON.stringify(updatedUser)
+        );
 
-        document.getElementById("profile-name").textContent =
-            data.user.fullName;
+        // DISPLAY UPLOADED PICTURE
+        profilePicture.src = data.user.profilePicture;
+        profilePicture.style.display = "block";
+        profilePlaceholder.style.display = "none";
 
-        document.getElementById("topCustomerName").textContent =
-            data.user.fullName;
+        removePictureButton.style.display = "inline-block";
 
-        message.textContent = "Profile updated successfully!";
-        message.style.color = "green";
+        pictureInput.value = "";
+
+        pictureMessage.textContent =
+            "Profile picture uploaded successfully!";
+
+        pictureMessage.style.color = "green";
 
     } catch (error) {
-        message.textContent = error.message;
-        message.style.color = "red";
+
+        pictureMessage.textContent = error.message;
+        pictureMessage.style.color = "red";
 
     } finally {
-        saveButton.disabled = false;
-        saveButton.textContent = "Save Changes";
+
+        uploadPictureButton.disabled = true;
+        uploadPictureButton.textContent = "Upload Picture";
     }
 });
 
-        document.getElementById("logoutButton").addEventListener("click", function() {
-            localStorage.removeItem("greenbroToken");
-            localStorage.removeItem("greenbroUser");
-            window.location.href = "login.html";
-        });
+
+// REMOVE PROFILE PICTURE
+removePictureButton.addEventListener("click", async function() {
+
+    const currentToken = localStorage.getItem("greenbroToken");
+
+    removePictureButton.disabled = true;
+    removePictureButton.textContent = "Removing...";
+
+    try {
+
+        const response = await fetch(
+            `${apiBase}/api/auth/profile-picture`,
+            {
+                method: "DELETE",
+                headers: {
+                    "Authorization": `Bearer ${currentToken}`
+                }
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(
+                data.message || "Unable to remove picture."
+            );
+        }
+
+        // UPDATE SAVED USER
+        const updatedUser = JSON.parse(
+            localStorage.getItem("greenbroUser") || "{}"
+        );
+
+        updatedUser.profilePicture = "";
+        updatedUser.profilePicturePublicId = "";
+
+        localStorage.setItem(
+            "greenbroUser",
+            JSON.stringify(updatedUser)
+        );
+
+        // REMOVE DISPLAYED PICTURE
+        profilePicture.src = "";
+        profilePicture.style.display = "none";
+
+        profilePlaceholder.style.display = "block";
+        removePictureButton.style.display = "none";
+
+        pictureInput.value = "";
+
+        pictureMessage.textContent =
+            "Profile picture removed successfully!";
+
+        pictureMessage.style.color = "green";
+
+    } catch (error) {
+
+        pictureMessage.textContent = error.message;
+        pictureMessage.style.color = "red";
+
+    } finally {
+
+        removePictureButton.disabled = false;
+        removePictureButton.textContent = "Remove Picture";
+    }
+});
+
+
+// SAVE PROFILE CHANGES
+document.getElementById("save-profile").addEventListener(
+    "click",
+    async function() {
+
+        const fullName =
+            document.getElementById("full-name").value.trim();
+
+        const phone =
+            document.getElementById("phone").value.trim();
+
+        const message =
+            document.getElementById("profile-message");
+
+        const saveButton = this;
+
+        if (!fullName) {
+            message.textContent = "Please enter your full name.";
+            message.style.color = "red";
+            return;
+        }
+
+        const currentToken = localStorage.getItem("greenbroToken");
+
+        saveButton.disabled = true;
+        saveButton.textContent = "Saving...";
+
+        try {
+
+            const response = await fetch(
+                `${apiBase}/api/auth/profile`,
+                {
+                    method: "PUT",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "Authorization": `Bearer ${currentToken}`
+                    },
+                    body: JSON.stringify({
+                        fullName: fullName,
+                        phone: phone
+                    })
+                }
+            );
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(
+                    data.message || "Unable to update profile."
+                );
+            }
+
+            // UPDATE LOCAL USER DETAILS
+            const updatedUser = JSON.parse(
+                localStorage.getItem("greenbroUser") || "{}"
+            );
+
+            updatedUser.fullName = data.user.fullName;
+            updatedUser.phone = data.user.phone || "";
+
+            localStorage.setItem(
+                "greenbroUser",
+                JSON.stringify(updatedUser)
+            );
+
+            document.getElementById("profile-name").textContent =
+                data.user.fullName;
+
+            document.getElementById("topCustomerName").textContent =
+                data.user.fullName;
+
+            message.textContent = "Profile updated successfully!";
+            message.style.color = "green";
+
+        } catch (error) {
+
+            message.textContent = error.message;
+            message.style.color = "red";
+
+        } finally {
+
+            saveButton.disabled = false;
+            saveButton.textContent = "Save Changes";
+        }
+    }
+);
+
+
+// LOGOUT
+document.getElementById("logoutButton").addEventListener(
+    "click",
+    function() {
+
+        localStorage.removeItem("greenbroToken");
+        localStorage.removeItem("greenbroUser");
+
+        window.location.href = "login.html";
+    }
+);
     </script>
 
     <script src="script.js"></script>

@@ -1,0 +1,1193 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Location Requests | GREENBRO AGRO</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .location-page {
+            --location-green: #174d2a;
+        }
+
+        .location-section {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            border: 1px solid #e5ebe5;
+        }
+
+        .location-toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .location-toolbar h2 {
+            color: var(--location-green);
+            margin-bottom: 7px;
+        }
+
+        .location-toolbar p {
+            color: #777;
+            font-size: 13px;
+        }
+
+        .location-filters {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .location-filters select,
+        .location-filters input {
+            padding: 11px 13px;
+            border: 1px solid #ccd8ce;
+            border-radius: 7px;
+            font: inherit;
+            font-size: 13px;
+        }
+
+        .location-table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        .location-table {
+            width: 100%;
+            min-width: 950px;
+            border-collapse: collapse;
+        }
+
+        .location-table th {
+            background: #f1f6f2;
+            color: var(--location-green);
+            padding: 15px 12px;
+            text-align: left;
+            font-size: 12px;
+            white-space: nowrap;
+        }
+
+        .location-table td {
+            padding: 15px 12px;
+            border-bottom: 1px solid #edf0ed;
+            color: #444;
+            font-size: 13px;
+        }
+
+        .location-table tbody tr:hover {
+            background: #f9fcf9;
+        }
+
+        .location-status {
+            display: inline-block;
+            padding: 6px 11px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: bold;
+            text-transform: capitalize;
+        }
+
+        .location-status.pending {
+            background: #fff2d6;
+            color: #946200;
+        }
+
+        .location-status.approved {
+            background: #dff3e4;
+            color: #176b35;
+        }
+
+        .location-status.rejected {
+            background: #ffe5e5;
+            color: #a83232;
+        }
+
+        .location-action-button {
+            background: var(--location-green);
+            color: white;
+            padding: 9px 14px;
+            border-radius: 6px;
+            font-size: 12px;
+            cursor: pointer;
+            border: none;
+        }
+
+        .location-action-button:hover {
+            background: #286b3d;
+        }
+
+        .location-action-button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .location-message {
+            margin-bottom: 15px;
+            font-size: 13px;
+            color: #555;
+        }
+
+        .location-empty {
+            text-align: center;
+            padding: 35px 15px !important;
+            color: #777 !important;
+        }
+
+        /* REQUEST REVIEW MODAL */
+
+        .location-modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            padding: 20px;
+            background: rgba(0,0,0,0.55);
+            align-items: center;
+            justify-content: center;
+            z-index: 99999;
+            box-sizing: border-box;
+        }
+
+        .location-modal-overlay.active {
+            display: flex;
+        }
+
+        .location-modal {
+            background: white;
+            width: 100%;
+            max-width: 750px;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 25px;
+            border-radius: 13px;
+            box-sizing: border-box;
+        }
+
+        .location-modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            border-bottom: 1px solid #e5ebe5;
+            padding-bottom: 15px;
+        }
+
+        .location-modal-header h2 {
+            color: var(--location-green);
+            font-size: 20px;
+        }
+
+        .location-close {
+            width: 35px;
+            height: 35px;
+            border: none;
+            border-radius: 50%;
+            background: #eee;
+            font-size: 22px;
+            cursor: pointer;
+        }
+
+        .location-detail-section {
+            margin-top: 23px;
+        }
+
+        .location-detail-section h3 {
+            color: var(--location-green);
+            font-size: 15px;
+            margin-bottom: 12px;
+        }
+
+        .location-detail-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+        }
+
+        .location-detail-box {
+            background: #f5f8f5;
+            padding: 13px;
+            border-radius: 8px;
+            overflow-wrap: anywhere;
+        }
+
+        .location-detail-box small {
+            display: block;
+            color: #777;
+            margin-bottom: 6px;
+        }
+
+        .location-detail-box strong {
+            color: var(--location-green);
+            font-size: 13px;
+        }
+
+        .location-admin-note {
+            width: 100%;
+            min-height: 90px;
+            box-sizing: border-box;
+            padding: 12px;
+            border: 1px solid #ccd8ce;
+            border-radius: 7px;
+            font: inherit;
+            margin-top: 8px;
+        }
+
+        .location-review-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 18px;
+        }
+
+        .location-approve {
+            background: #176b35;
+        }
+
+        .location-reject {
+            background: #a83232;
+        }
+
+        .location-review-message {
+            margin-top: 12px;
+            font-size: 13px;
+        }
+
+        @media (max-width: 600px) {
+            .location-section {
+                padding: 16px;
+            }
+
+            .location-toolbar {
+                align-items: flex-start;
+            }
+
+            .location-filters {
+                width: 100%;
+                flex-direction: column;
+            }
+
+            .location-filters select,
+            .location-filters input,
+            .location-filters button {
+                width: 100%;
+                box-sizing: border-box;
+            }
+
+            .location-modal {
+                padding: 17px;
+            }
+
+            .location-detail-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body class="admin-dashboard location-page">
+
+    <!-- ADMIN SIDEBAR -->
+    <aside class="dashboard-sidebar">
+
+        <div class="dashboard-logo">
+            <a href="admin-dashboard.html">
+                <img src="image/logo.png" alt="GREENBRO AGRO Logo">
+            </a>
+        </div>
+
+        <nav class="sidebar-nav">
+
+            <a href="admin-dashboard.html" class="sidebar-link">
+                <span class="sidebar-icon">⌂</span>
+                <span>Home</span>
+            </a>
+
+            <!-- MANAGE SHOP -->
+            <div class="sidebar-menu-group">
+                <button type="button"
+                    class="sidebar-dropdown-toggle"
+                    data-menu="shopSubmenu"
+                    aria-expanded="false">
+
+                    <span class="sidebar-menu-title">
+                        <span class="sidebar-icon">▤</span>
+                        <span>Manage Shop</span>
+                    </span>
+
+                    <span class="sidebar-arrow">⌄</span>
+                </button>
+
+                <div class="sidebar-submenu" id="shopSubmenu">
+                    <a href="admin-products.html" class="sidebar-sublink">
+                        Manage Products
+                    </a>
+
+                    <a href="admin-orders.html" class="sidebar-sublink">
+                        Manage Orders
+                    </a>
+                </div>
+            </div>
+
+            <!-- MANAGE CONTRIBUTION -->
+            <div class="sidebar-menu-group">
+                <button type="button"
+                    class="sidebar-dropdown-toggle"
+                    data-menu="contributionSubmenu"
+                    aria-expanded="false">
+
+                    <span class="sidebar-menu-title">
+                        <span class="sidebar-icon">▣</span>
+                        <span>Manage Contribution</span>
+                    </span>
+
+                    <span class="sidebar-arrow">⌄</span>
+                </button>
+
+                <div class="sidebar-submenu" id="contributionSubmenu">
+                    <a href="admin-contribution-packages.html"
+                       class="sidebar-sublink">
+                        Manage Contribution Packages
+                    </a>
+
+                    <a href="admin-contribution-orders.html"
+                       class="sidebar-sublink">
+                        Manage Contribution Orders
+                    </a>
+                </div>
+            </div>
+
+            <!-- LOCATION REQUESTS -->
+            <a href="admin-location-requests.html"
+               class="sidebar-link active">
+                <span class="sidebar-icon">⌖</span>
+                <span>Manage Location Requests</span>
+            </a>
+
+            <!-- CUSTOMERS -->
+            <a href="admin-customers.html" class="sidebar-link">
+                <span class="sidebar-icon">♙</span>
+                <span>Customers</span>
+            </a>
+
+            <!-- DELIVERY LOCATIONS -->
+            <a href="admin-delivery-locations.html" class="sidebar-link">
+                <span class="sidebar-icon">⌖</span>
+                <span>Delivery Locations</span>
+            </a>
+
+            <!-- ADMIN MANAGEMENT -->
+            <a href="admin-management.html"
+               id="adminManagementLink"
+               class="sidebar-link"
+               style="display:none;">
+
+                <span class="sidebar-icon">♙</span>
+                <span>Admin Management</span>
+            </a>
+
+            <a href="index.html" class="sidebar-link">
+                <span class="sidebar-icon">↗</span>
+                <span>View Website</span>
+            </a>
+
+        </nav>
+
+        <button type="button" id="logoutButton">Logout</button>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="dashboard-main">
+
+        <header class="dashboard-header">
+            <h1>Manage Location Requests</h1>
+            <p>Review and manage customer requests to change their contribution delivery locations.</p>
+        </header>
+
+        <section class="location-section">
+
+            <div class="location-toolbar">
+
+                <div>
+                    <h2>Delivery Location Change Requests</h2>
+                    <p>Review requested delivery details, fee adjustments and refunds.</p>
+                </div>
+
+                <div class="location-filters">
+
+                    <input type="search"
+                        id="locationRequestSearch"
+                        placeholder="Search customer or reference...">
+
+                    <select id="locationRequestStatus">
+                        <option value="">All Requests</option>
+                        <option value="pending">Pending</option>
+                        <option value="approved">Approved</option>
+                        <option value="rejected">Rejected</option>
+                    </select>
+
+                    <button type="button"
+                        class="location-action-button"
+                        id="refreshLocationRequests">
+                        Refresh
+                    </button>
+
+                </div>
+
+            </div>
+
+            <p class="location-message" id="locationRequestsMessage"></p>
+
+            <div class="location-table-wrapper">
+
+                <table class="location-table">
+
+                    <thead>
+                        <tr>
+                            <th>Request Date</th>
+                            <th>Customer</th>
+                            <th>Contribution Ref.</th>
+                            <th>Current Location</th>
+                            <th>Requested Location</th>
+                            <th>Refund Method</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="locationRequestList">
+                        <tr>
+                            <td colspan="8" class="location-empty">
+                                Loading location requests...
+                            </td>
+                        </tr>
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- LOCATION REQUEST REVIEW MODAL -->
+    <div class="location-modal-overlay" id="locationRequestModal">
+
+        <div class="location-modal">
+
+            <div class="location-modal-header">
+                <h2>Review Location Request</h2>
+
+                <button type="button"
+                    class="location-close"
+                    id="closeLocationRequestModal">
+                    &times;
+                </button>
+            </div>
+
+            <div id="locationRequestDetails">
+                Loading request details...
+            </div>
+
+            <div class="location-detail-section">
+                <label for="locationRequestAdminNote">
+                    <strong>Admin Note</strong>
+                </label>
+
+                <textarea
+                    id="locationRequestAdminNote"
+                    class="location-admin-note"
+                    placeholder="Enter your review note..."></textarea>
+            </div>
+
+            <div class="location-review-actions"
+                 id="locationRequestReviewActions">
+
+                <button type="button"
+                    class="location-action-button location-approve"
+                    id="approveLocationRequest">
+                    Approve Request
+                </button>
+
+                <button type="button"
+                    class="location-action-button location-reject"
+                    id="rejectLocationRequest">
+                    Reject Request
+                </button>
+
+            </div>
+
+            <p class="location-review-message"
+               id="locationRequestReviewMessage"></p>
+
+        </div>
+
+    </div>
+
+
+    <script>
+        // =====================================
+        // AUTHENTICATION
+        // =====================================
+
+        const token = localStorage.getItem("greenbroToken");
+        const savedUser = localStorage.getItem("greenbroUser");
+
+        let authorized = false;
+
+        if (!token || !savedUser) {
+            window.location.href = "login.html";
+        } else {
+            try {
+                const user = JSON.parse(savedUser);
+
+                if (["admin", "superadmin"].includes(user.role)) {
+                    authorized = true;
+
+                    if (user.role === "superadmin") {
+                        document.getElementById("adminManagementLink").style.display = "flex";
+                    }
+                } else {
+                    window.location.href = "dashboard.html";
+                }
+
+            } catch (error) {
+                localStorage.removeItem("greenbroToken");
+                localStorage.removeItem("greenbroUser");
+                window.location.href = "login.html";
+            }
+        }
+
+
+        // =====================================
+        // API CONNECTION
+        // =====================================
+
+        const API_BASE =
+            window.location.hostname === "localhost" ||
+            window.location.hostname === "127.0.0.1"
+                ? "http://localhost:5000"
+                : "";
+
+        const LOCATION_REQUEST_API =
+            API_BASE + "/api/contribution-location-requests";
+
+
+        // =====================================
+        // PAGE STATE
+        // =====================================
+
+        let allLocationRequests = [];
+        let selectedLocationRequestId = null;
+
+
+        // =====================================
+        // HELPERS
+        // =====================================
+
+        function escapeHTML(value) {
+            return String(value ?? "—").replace(/[&<>"']/g, character => ({
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#039;"
+            })[character]);
+        }
+
+        function formatMoney(value) {
+            return "₦" + Number(value || 0).toLocaleString("en-NG", {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            });
+        }
+
+        function formatDate(value) {
+            if (!value) return "Not available";
+
+            const date = new Date(value);
+
+            if (Number.isNaN(date.getTime())) return "Not available";
+
+            return date.toLocaleString("en-NG", {
+                dateStyle: "medium",
+                timeStyle: "short"
+            });
+        }
+
+        function getCustomerName(customer) {
+            if (!customer) return "Unknown customer";
+            return customer.fullName || customer.name || "Unknown customer";
+        }
+
+
+        // =====================================
+        // LOAD LOCATION REQUESTS
+        // =====================================
+
+        async function loadLocationRequests() {
+
+            const tableBody = document.getElementById("locationRequestList");
+            const message = document.getElementById("locationRequestsMessage");
+
+            tableBody.innerHTML = `
+                <tr>
+                    <td colspan="8" class="location-empty">
+                        Loading location requests...
+                    </td>
+                </tr>
+            `;
+
+            try {
+                const response = await fetch(
+                    `${LOCATION_REQUEST_API}/admin/all`,
+                    {
+                        headers: {
+                            Authorization: `Bearer ${token}`
+                        }
+                    }
+                );
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(data.message || "Unable to load location requests.");
+                }
+
+                allLocationRequests = Array.isArray(data.requests)
+                    ? data.requests
+                    : Array.isArray(data)
+                        ? data
+                        : [];
+
+                renderLocationRequests();
+
+                message.textContent = "";
+
+            } catch (error) {
+                console.error("Location requests error:", error);
+
+                tableBody.innerHTML = `
+                    <tr>
+                        <td colspan="8" class="location-empty">
+                            ${escapeHTML(error.message)}
+                        </td>
+                    </tr>
+                `;
+
+                message.textContent = error.message;
+            }
+        }
+
+
+        // =====================================
+        // RENDER REQUESTS
+        // =====================================
+
+        function renderLocationRequests() {
+
+            const tableBody = document.getElementById("locationRequestList");
+
+            const search = document.getElementById("locationRequestSearch")
+                .value.trim().toLowerCase();
+
+            const status = document.getElementById("locationRequestStatus").value;
+
+            const filtered = allLocationRequests.filter(request => {
+
+                const customerName = getCustomerName(request.customer).toLowerCase();
+
+                const reference = String(
+                    request.contributionOrder?.contributionNumber || ""
+                ).toLowerCase();
+
+                const currentArea = String(
+                    request.currentDetails?.areaName || ""
+                ).toLowerCase();
+
+                const requestedArea = String(
+                    request.requestedAreaName ||
+                    request.requestedDeliveryLocation?.areaName || ""
+                ).toLowerCase();
+
+                const matchesSearch =
+                    customerName.includes(search) ||
+                    reference.includes(search) ||
+                    currentArea.includes(search) ||
+                    requestedArea.includes(search);
+
+                const matchesStatus =
+                    !status || request.status === status;
+
+                return matchesSearch && matchesStatus;
+            });
+
+            if (!filtered.length) {
+                tableBody.innerHTML = `
+                    <tr>
+                        <td colspan="8" class="location-empty">
+                            No location requests found.
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            tableBody.innerHTML = filtered.map(request => {
+
+                const requestStatus = ["pending", "approved", "rejected"]
+                    .includes(request.status)
+                        ? request.status
+                        : "pending";
+
+                return `
+                    <tr>
+                        <td>${escapeHTML(formatDate(request.createdAt))}</td>
+
+                        <td>${escapeHTML(getCustomerName(request.customer))}</td>
+
+                        <td>${escapeHTML(
+                            request.contributionOrder?.contributionNumber || "—"
+                        )}</td>
+
+                        <td>${escapeHTML(
+                            request.currentDetails?.areaName || "—"
+                        )}</td>
+
+                        <td>${escapeHTML(
+                            request.requestedAreaName ||
+                            request.requestedDeliveryLocation?.areaName || "—"
+                        )}</td>
+
+                        <td>${request.refundMethod === "bank_account"
+                            ? "Bank Account"
+                            : "Original Payment"}</td>
+
+                        <td>
+                            <span class="location-status ${requestStatus}">
+                                ${escapeHTML(requestStatus)}
+                            </span>
+                        </td>
+
+                        <td>
+                            <button type="button"
+                                class="location-action-button"
+                                data-request-id="${escapeHTML(request._id)}">
+                                View
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            }).join("");
+
+            tableBody.querySelectorAll("[data-request-id]")
+                .forEach(button => {
+                    button.addEventListener("click", () => {
+                        viewLocationRequest(button.dataset.requestId);
+                    });
+                });
+        }
+
+
+        // =====================================
+        // VIEW REQUEST DETAILS
+        // =====================================
+
+        async function viewLocationRequest(requestId) {
+
+            const modal = document.getElementById("locationRequestModal");
+            const details = document.getElementById("locationRequestDetails");
+            const message = document.getElementById("locationRequestReviewMessage");
+
+            selectedLocationRequestId = requestId;
+
+            modal.classList.add("active");
+            details.textContent = "Loading request details...";
+            message.textContent = "";
+
+            try {
+                const response = await fetch(
+                    `${LOCATION_REQUEST_API}/admin/${requestId}`,
+                    {
+                        headers: {
+                            Authorization: `Bearer ${token}`
+                        }
+                    }
+                );
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(data.message || "Unable to load request details.");
+                }
+
+                const request = data.request || data;
+                const current = request.currentDetails || {};
+                const bank = request.bankDetails || {};
+
+                const requestedLocation =
+                    request.requestedDeliveryLocation?.areaName ||
+                    request.requestedAreaName || "—";
+
+                details.innerHTML = `
+
+                    <div class="location-detail-section">
+                        <h3>Request Information</h3>
+                        <div class="location-detail-grid">
+
+                            <div class="location-detail-box">
+                                <small>Customer</small>
+                                <strong>${escapeHTML(getCustomerName(request.customer))}</strong>
+                            </div>
+
+                            <div class="location-detail-box">
+                                <small>Contribution Reference</small>
+                                <strong>${escapeHTML(
+                                    request.contributionOrder?.contributionNumber || "—"
+                                )}</strong>
+                            </div>
+
+                            <div class="location-detail-box">
+                                <small>Request Date</small>
+                                <strong>${escapeHTML(formatDate(request.createdAt))}</strong>
+                            </div>
+
+                            <div class="location-detail-box">
+                                <small>Status</small>
+                                <strong>${escapeHTML(request.status)}</strong>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <div class="location-detail-section">
+                        <h3>Current Delivery Details</h3>
+                        <div class="location-detail-grid">
+
+                            <div class="location-detail-box">
+                                <small>Area</small>
+                                <strong>${escapeHTML(current.areaName)}</strong>
+                            </div>
+
+                            <div class="location-detail-box">
+                                <small>Recipient</small>
+                                <strong>${escapeHTML(current.recipientName)}</strong>
+                            </div>
+
+                            <div class="location-detail-box">
+                                <small>Phone</small>
+                                <strong>${escapeHTML(current.recipientPhone)}</strong>
+                            </div>
+
+                            <div class="location-detail-box">
+                                <small>Address</small>
+                                <strong>${escapeHTML(current.deliveryAddress)}</strong>
+                            </div>
+
+                            <div class="location-detail-box">
+                                <small>Landmark</small>
+                                <strong>${escapeHTML(current.landmark)}</strong>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <div class="location-detail-section">
+                        <h3>Requested Delivery Details</h3>
+                        <div class="location-detail-grid">
+
+                            <div class="location-detail-box">
+                                <small>New Area</small>
+                                <strong>${escapeHTML(requestedLocation)}</strong>
+                            </div>
+
+                            <div class="location-detail-box">
+                                <small>New Recipient</small>
+                                <strong>${escapeHTML(request.requestedRecipientName)}</strong>
+                            </div>
+
+                            <div class="location-detail-box">
+                                <small>New Phone</small>
+                                <strong>${escapeHTML(request.requestedRecipientPhone)}</strong>
+                            </div>
+
+                            <div class="location-detail-box">
+                                <small>New Address</small>
+                                <strong>${escapeHTML(request.requestedDeliveryAddress)}</strong>
+                            </div>
+
+                            <div class="location-detail-box">
+                                <small>New Landmark</small>
+                                <strong>${escapeHTML(request.requestedLandmark)}</strong>
+                            </div>
+
+                            <div class="location-detail-box">
+                                <small>Reason for Change</small>
+                                <strong>${escapeHTML(request.reason)}</strong>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <div class="location-detail-section">
+                        <h3>Delivery Fee Adjustment</h3>
+                        <div class="location-detail-grid">
+
+                            <div class="location-detail-box">
+                                <small>Previous Delivery Fee</small>
+                                <strong>${formatMoney(request.oldDeliveryFee)}</strong>
+                            </div>
+
+                            <div class="location-detail-box">
+                                <small>New Delivery Fee</small>
+                                <strong>${formatMoney(request.newDeliveryFee)}</strong>
+                            </div>
+
+                            <div class="location-detail-box">
+                                <small>Additional Payment</small>
+                                <strong>${formatMoney(request.additionalDeliveryAmount)}</strong>
+                            </div>
+
+                            <div class="location-detail-box">
+                                <small>Refund Amount</small>
+                                <strong>${formatMoney(request.refundAmount)}</strong>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <div class="location-detail-section">
+                        <h3>Refund Information</h3>
+                        <div class="location-detail-grid">
+
+                            <div class="location-detail-box">
+                                <small>Refund Method</small>
+                                <strong>${request.refundMethod === "bank_account"
+                                    ? "Bank Account"
+                                    : "Original Payment Method"}</strong>
+                            </div>
+
+                            <div class="location-detail-box">
+                                <small>Refund Status</small>
+                                <strong>${escapeHTML(request.refundStatus)}</strong>
+                            </div>
+
+                            <div class="location-detail-box">
+                                <small>Additional Payment Status</small>
+                                <strong>${escapeHTML(request.additionalPaymentStatus)}</strong>
+                            </div>
+
+                            ${request.refundMethod === "bank_account" ? `
+                                <div class="location-detail-box">
+                                    <small>Account Name</small>
+                                    <strong>${escapeHTML(bank.accountName)}</strong>
+                                </div>
+
+                                <div class="location-detail-box">
+                                    <small>Bank</small>
+                                    <strong>${escapeHTML(bank.bankName)}</strong>
+                                </div>
+
+                                <div class="location-detail-box">
+                                    <small>Account Number</small>
+                                    <strong>${escapeHTML(bank.accountNumber)}</strong>
+                                </div>
+                            ` : ""}
+
+                        </div>
+                    </div>
+
+                `;
+
+                document.getElementById("locationRequestAdminNote").value =
+                    request.adminNote || "";
+
+                document.getElementById("locationRequestReviewActions").style.display =
+                    request.status === "pending" ? "flex" : "none";
+
+            } catch (error) {
+                console.error("View location request error:", error);
+                details.textContent = error.message;
+            }
+        }
+
+
+        // =====================================
+        // CLOSE MODAL
+        // =====================================
+
+        function closeLocationRequestModal() {
+            document.getElementById("locationRequestModal")
+                .classList.remove("active");
+
+            selectedLocationRequestId = null;
+        }
+
+        document.getElementById("closeLocationRequestModal")
+            .addEventListener("click", closeLocationRequestModal);
+
+        document.getElementById("locationRequestModal")
+            .addEventListener("click", event => {
+                if (event.target.id === "locationRequestModal") {
+                    closeLocationRequestModal();
+                }
+            });
+
+
+        // =====================================
+        // APPROVE / REJECT REQUEST
+        // =====================================
+
+        async function reviewLocationRequest(action) {
+
+            if (!selectedLocationRequestId) {
+                alert("No location request selected.");
+                return;
+            }
+
+            const actionText = action === "approve" ? "approve" : "reject";
+
+            if (!confirm(`Are you sure you want to ${actionText} this request?`)) {
+                return;
+            }
+
+            const approveButton = document.getElementById("approveLocationRequest");
+            const rejectButton = document.getElementById("rejectLocationRequest");
+            const message = document.getElementById("locationRequestReviewMessage");
+
+            const adminNote = document.getElementById("locationRequestAdminNote")
+                .value.trim();
+
+            approveButton.disabled = true;
+            rejectButton.disabled = true;
+            message.textContent = "Processing request...";
+
+            try {
+                const response = await fetch(
+                    `${LOCATION_REQUEST_API}/admin/${selectedLocationRequestId}/${action}`,
+                    {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json",
+                            Authorization: `Bearer ${token}`
+                        },
+                        body: JSON.stringify({ adminNote })
+                    }
+                );
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(data.message || `Unable to ${actionText} request.`);
+                }
+
+                alert(data.message || `Request ${action}d successfully.`);
+
+                closeLocationRequestModal();
+                await loadLocationRequests();
+
+            } catch (error) {
+                console.error("Review location request error:", error);
+                message.textContent = error.message;
+
+            } finally {
+                approveButton.disabled = false;
+                rejectButton.disabled = false;
+            }
+        }
+
+        document.getElementById("approveLocationRequest")
+            .addEventListener("click", () => reviewLocationRequest("approve"));
+
+        document.getElementById("rejectLocationRequest")
+            .addEventListener("click", () => reviewLocationRequest("reject"));
+
+
+        // =====================================
+        // SEARCH AND FILTER
+        // =====================================
+
+        document.getElementById("locationRequestSearch")
+            .addEventListener("input", renderLocationRequests);
+
+        document.getElementById("locationRequestStatus")
+            .addEventListener("change", renderLocationRequests);
+
+        document.getElementById("refreshLocationRequests")
+            .addEventListener("click", loadLocationRequests);
+
+
+        // =====================================
+        // SIDEBAR DROPDOWNS
+        // =====================================
+
+        document.querySelectorAll(".sidebar-dropdown-toggle")
+            .forEach(button => {
+
+                button.addEventListener("click", function () {
+
+                    const menuId = this.getAttribute("data-menu");
+                    const submenu = document.getElementById(menuId);
+
+                    if (!submenu) return;
+
+                    const shouldOpen = !submenu.classList.contains("show");
+
+                    document.querySelectorAll(".sidebar-submenu")
+                        .forEach(menu => menu.classList.remove("show"));
+
+                    document.querySelectorAll(".sidebar-dropdown-toggle")
+                        .forEach(toggle => {
+                            toggle.classList.remove("open");
+                            toggle.setAttribute("aria-expanded", "false");
+                        });
+
+                    if (shouldOpen) {
+                        submenu.classList.add("show");
+                        this.classList.add("open");
+                        this.setAttribute("aria-expanded", "true");
+                    }
+                });
+            });
+
+
+        // =====================================
+        // LOGOUT
+        // =====================================
+
+        document.getElementById("logoutButton")
+            .addEventListener("click", function () {
+                localStorage.removeItem("greenbroToken");
+                localStorage.removeItem("greenbroUser");
+                window.location.href = "login.html";
+            });
+
+
+        // =====================================
+        // INITIALIZE
+        // =====================================
+
+        if (authorized) {
+            loadLocationRequests();
+        }
+
+        document.addEventListener("keydown", event => {
+            if (event.key === "Escape") {
+                closeLocationRequestModal();
+            }
+        });
+
+    </script>
+
+    <script src="admin-permissions.js"></script>
+
+</body>
+</html>

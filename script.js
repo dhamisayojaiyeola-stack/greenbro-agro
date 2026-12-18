@@ -27,6 +27,8 @@ function saveCart() {
 }
 
 // Add products
+const addButtons = document.querySelectorAll(".add-cart-btn");
+
 addButtons.forEach(function(button) {
 
     button.addEventListener("click", function() {

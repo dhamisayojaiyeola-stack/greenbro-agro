@@ -1,0 +1,1376 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Contribution Orders | GREENBRO AGRO</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .contribution-orders-page .order-stats {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 18px;
+            margin-bottom: 25px;
+        }
+
+        .order-stat-card {
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            border: 1px solid #e5ebe5;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.04);
+        }
+
+        .order-stat-card h3 {
+            color: #777;
+            font-size: 13px;
+            margin-bottom: 12px;
+        }
+
+        .order-stat-card p {
+            color: #174d2a;
+            font-size: 27px;
+            font-weight: bold;
+            margin: 0;
+        }
+
+        .contribution-orders-section {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            border: 1px solid #e5ebe5;
+        }
+
+        .contribution-orders-toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 22px;
+        }
+
+        .contribution-orders-toolbar h2 {
+            color: #174d2a;
+            margin-bottom: 7px;
+        }
+
+        .contribution-orders-toolbar p {
+            color: #777;
+            font-size: 13px;
+        }
+
+        .contribution-order-filters {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .contribution-order-filters input,
+        .contribution-order-filters select {
+            padding: 11px 13px;
+            border: 1px solid #ccd8ce;
+            border-radius: 7px;
+            font: inherit;
+            font-size: 13px;
+        }
+
+        .contribution-order-filters input {
+            min-width: 230px;
+        }
+
+        .contribution-order-table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        .contribution-order-table {
+            width: 100%;
+            min-width: 1050px;
+            border-collapse: collapse;
+        }
+
+        .contribution-order-table th {
+            background: #f1f6f2;
+            color: #174d2a;
+            padding: 15px 12px;
+            text-align: left;
+            font-size: 12px;
+            white-space: nowrap;
+        }
+
+        .contribution-order-table td {
+            padding: 15px 12px;
+            border-bottom: 1px solid #edf0ed;
+            color: #444;
+            font-size: 13px;
+            white-space: nowrap;
+        }
+
+        .contribution-order-table tbody tr:hover {
+            background: #f9fcf9;
+        }
+
+        .contribution-reference {
+            color: #174d2a;
+            font-weight: bold;
+        }
+
+        .contribution-status {
+            display: inline-block;
+            padding: 6px 11px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: bold;
+            text-transform: capitalize;
+        }
+
+        .contribution-status.pending {
+            background: #fff2d6;
+            color: #946200;
+        }
+
+        .contribution-status.active {
+            background: #dff3e4;
+            color: #176b35;
+        }
+
+        .contribution-status.completed {
+            background: #dcecff;
+            color: #245b94;
+        }
+
+        .contribution-status.cancelled {
+            background: #ffe5e5;
+            color: #a83232;
+        }
+
+        .view-contribution-button {
+            background: #174d2a;
+            color: white;
+            padding: 9px 14px;
+            border-radius: 6px;
+            font-size: 12px;
+            border: none;
+            cursor: pointer;
+        }
+
+        .view-contribution-button:hover {
+            background: #286b3d;
+        }
+
+        .contribution-empty {
+            text-align: center;
+            padding: 35px 15px !important;
+            color: #777 !important;
+        }
+
+        /* DETAILS MODAL */
+
+        .contribution-detail-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            padding: 20px;
+            background: rgba(0,0,0,0.55);
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            box-sizing: border-box;
+        }
+
+        .contribution-detail-overlay.active {
+            display: flex;
+        }
+
+        .contribution-detail-modal {
+            width: 100%;
+            max-width: 850px;
+            max-height: 90vh;
+            overflow-y: auto;
+            background: white;
+            padding: 28px;
+            border-radius: 14px;
+            box-sizing: border-box;
+        }
+
+        .contribution-detail-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 15px;
+            padding-bottom: 18px;
+            border-bottom: 1px solid #e5ebe5;
+        }
+
+        .contribution-detail-header h2 {
+            color: #174d2a;
+            margin-bottom: 7px;
+        }
+
+        .contribution-detail-header p {
+            color: #777;
+            font-size: 13px;
+        }
+
+        .close-contribution-details {
+            background: #eeeeee;
+            color: #333;
+            width: 35px;
+            height: 35px;
+            padding: 0;
+            border-radius: 50%;
+            font-size: 22px;
+            flex-shrink: 0;
+            border: none;
+            cursor: pointer;
+        }
+
+        .contribution-detail-section {
+            margin-top: 25px;
+        }
+
+        .contribution-detail-section h3 {
+            color: #174d2a;
+            font-size: 16px;
+            margin-bottom: 15px;
+        }
+
+        .contribution-detail-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 13px;
+        }
+
+        .contribution-detail-box {
+            background: #f5f8f5;
+            padding: 15px;
+            border-radius: 9px;
+        }
+
+        .contribution-detail-box small {
+            display: block;
+            color: #777;
+            margin-bottom: 7px;
+        }
+
+        .contribution-detail-box strong {
+            color: #174d2a;
+            overflow-wrap: anywhere;
+        }
+
+        .contribution-detail-table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        .contribution-detail-table {
+            width: 100%;
+            min-width: 550px;
+            border-collapse: collapse;
+        }
+
+        .contribution-detail-table th,
+        .contribution-detail-table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #e5ebe5;
+            font-size: 12px;
+        }
+
+        .contribution-detail-table th {
+            color: #174d2a;
+            background: #f1f6f2;
+        }
+
+        .contribution-payment-history {
+            background: #f8faf8;
+            padding: 16px;
+            border-radius: 9px;
+            margin-bottom: 10px;
+        }
+
+        .contribution-payment-history p {
+            margin: 7px 0;
+            color: #555;
+            font-size: 13px;
+        }
+
+        .contribution-payment-history strong {
+            color: #174d2a;
+        }
+
+        .no-payment-history {
+            background: #f8faf8;
+            padding: 20px;
+            text-align: center;
+            color: #777;
+            border-radius: 9px;
+            font-size: 13px;
+        }
+
+        #contributionOrdersMessage {
+            margin-bottom: 15px;
+            font-size: 13px;
+        }
+
+        @media (max-width: 900px) {
+            .contribution-orders-page .order-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .contribution-orders-section {
+                padding: 16px;
+            }
+
+            .contribution-orders-page .order-stats {
+                gap: 10px;
+            }
+
+            .contribution-orders-page .order-stat-card {
+                padding: 16px;
+            }
+
+            .order-stat-card p {
+                font-size: 22px;
+            }
+
+            .contribution-orders-toolbar {
+                align-items: flex-start;
+            }
+
+            .contribution-order-filters {
+                width: 100%;
+                flex-direction: column;
+            }
+
+            .contribution-order-filters input,
+            .contribution-order-filters select {
+                width: 100%;
+                box-sizing: border-box;
+            }
+
+            .contribution-detail-modal {
+                padding: 17px;
+            }
+
+            .contribution-detail-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body class="admin-dashboard contribution-orders-page">
+
+    <!-- ADMIN SIDEBAR -->
+    <aside class="dashboard-sidebar">
+
+        <div class="dashboard-logo">
+            <a href="admin-dashboard.html">
+                <img src="image/logo.png" alt="GREENBRO AGRO Logo">
+            </a>
+        </div>
+
+        <nav class="sidebar-nav">
+
+            <a href="admin-dashboard.html" class="sidebar-link">
+                <span class="sidebar-icon">⌂</span>
+                <span>Home</span>
+            </a>
+
+            <!-- MANAGE SHOP -->
+            <div class="sidebar-menu-group">
+
+                <button type="button"
+                    class="sidebar-dropdown-toggle"
+                    data-menu="shopSubmenu"
+                    aria-expanded="false">
+
+                    <span class="sidebar-menu-title">
+                        <span class="sidebar-icon">▤</span>
+                        <span>Manage Shop</span>
+                    </span>
+
+                    <span class="sidebar-arrow">⌄</span>
+                </button>
+
+                <div class="sidebar-submenu" id="shopSubmenu">
+
+                    <a href="admin-products.html" class="sidebar-sublink">
+                        Manage Products
+                    </a>
+
+                    <a href="admin-orders.html" class="sidebar-sublink">
+                        Manage Orders
+                    </a>
+
+                </div>
+            </div>
+
+            <!-- MANAGE CONTRIBUTION -->
+            <div class="sidebar-menu-group">
+
+                <button type="button"
+                    class="sidebar-dropdown-toggle open"
+                    data-menu="contributionSubmenu"
+                    aria-expanded="true">
+
+                    <span class="sidebar-menu-title">
+                        <span class="sidebar-icon">▣</span>
+                        <span>Manage Contribution</span>
+                    </span>
+
+                    <span class="sidebar-arrow">⌄</span>
+                </button>
+
+                <div class="sidebar-submenu show" id="contributionSubmenu">
+
+                    <a href="admin-contribution-packages.html"
+                       class="sidebar-sublink">
+                        Manage Contribution Packages
+                    </a>
+
+                    <a href="admin-contribution-orders.html"
+                       class="sidebar-sublink active">
+                        Manage Contribution Orders
+                    </a>
+
+                </div>
+            </div>
+
+            <!-- MANAGE LOCATION REQUESTS -->
+            <a href="admin-location-requests.html"
+               id="locationRequestsLink"
+               class="sidebar-link">
+
+                <span class="sidebar-icon">⌖</span>
+                <span>Manage Location Requests</span>
+            </a>
+
+            <!-- CUSTOMERS -->
+            <a href="admin-customers.html" class="sidebar-link">
+                <span class="sidebar-icon">♙</span>
+                <span>Customers</span>
+            </a>
+
+            <!-- DELIVERY LOCATIONS -->
+            <a href="admin-delivery-locations.html" class="sidebar-link">
+                <span class="sidebar-icon">⌖</span>
+                <span>Delivery Locations</span>
+            </a>
+
+            <!-- SUPER ADMIN -->
+            <a href="admin-management.html"
+               id="adminManagementLink"
+               class="sidebar-link"
+               style="display:none;">
+
+                <span class="sidebar-icon">♙</span>
+                <span>Admin Management</span>
+            </a>
+
+            <!-- VIEW WEBSITE -->
+            <a href="index.html" class="sidebar-link">
+                <span class="sidebar-icon">↗</span>
+                <span>View Website</span>
+            </a>
+
+        </nav>
+
+        <button type="button" id="logoutButton">Logout</button>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="dashboard-main">
+
+        <header class="dashboard-header">
+            <h1>Manage Contribution Orders</h1>
+            <p>Monitor customer subscriptions, contributions and outstanding balances.</p>
+        </header>
+
+        <!-- SUMMARY -->
+        <section class="order-stats">
+
+            <div class="order-stat-card">
+                <h3>Total Subscriptions</h3>
+                <p id="totalContributionOrders">0</p>
+            </div>
+
+            <div class="order-stat-card">
+                <h3>Pending</h3>
+                <p id="pendingContributionOrders">0</p>
+            </div>
+
+            <div class="order-stat-card">
+                <h3>Active</h3>
+                <p id="activeContributionOrders">0</p>
+            </div>
+
+            <div class="order-stat-card">
+                <h3>Completed</h3>
+                <p id="completedContributionOrders">0</p>
+            </div>
+
+        </section>
+
+
+        <!-- CONTRIBUTION ORDERS TABLE -->
+        <section class="contribution-orders-section">
+
+            <div class="contribution-orders-toolbar">
+
+                <div>
+                    <h2>All Contribution Subscriptions</h2>
+                    <p>View customer contribution details and payment records.</p>
+                </div>
+
+                <div class="contribution-order-filters">
+
+                    <input type="search"
+                        id="contributionOrderSearch"
+                        placeholder="Search reference or customer...">
+
+                    <select id="contributionOrderStatus">
+                        <option value="">All Statuses</option>
+                        <option value="pending">Pending</option>
+                        <option value="active">Active</option>
+                        <option value="completed">Completed</option>
+                        <option value="cancelled">Cancelled</option>
+                    </select>
+
+                </div>
+
+            </div>
+
+            <p id="contributionOrdersMessage"></p>
+
+            <div class="contribution-order-table-wrapper">
+
+                <table class="contribution-order-table">
+
+                    <thead>
+                        <tr>
+                            <th>Contribution Ref.</th>
+                            <th>Customer</th>
+                            <th>Package</th>
+                            <th>Total Price</th>
+                            <th>Amount Paid</th>
+                            <th>Outstanding</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="contributionOrderList">
+                        <tr>
+                            <td colspan="8" class="contribution-empty">
+                                Loading contribution orders...
+                            </td>
+                        </tr>
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- CONTRIBUTION DETAILS MODAL -->
+    <div class="contribution-detail-overlay" id="contributionDetailsModal">
+
+        <div class="contribution-detail-modal">
+
+            <div class="contribution-detail-header">
+
+                <div>
+                    <h2 id="detailContributionNumber">Contribution Details</h2>
+                    <p id="detailContributionDate"></p>
+                </div>
+
+                <button type="button"
+                    class="close-contribution-details"
+                    id="closeContributionDetails">
+                    &times;
+                </button>
+
+            </div>
+
+
+            <!-- CUSTOMER INFORMATION -->
+            <div class="contribution-detail-section">
+
+                <h3>Customer Information</h3>
+
+                <div class="contribution-detail-grid">
+
+                    <div class="contribution-detail-box">
+                        <small>Customer Name</small>
+                        <strong id="detailCustomerName"></strong>
+                    </div>
+
+                    <div class="contribution-detail-box">
+                        <small>Email Address</small>
+                        <strong id="detailCustomerEmail"></strong>
+                    </div>
+
+                    <div class="contribution-detail-box">
+                        <small>Phone Number</small>
+                        <strong id="detailCustomerPhone"></strong>
+                    </div>
+
+                    <div class="contribution-detail-box">
+                        <small>Contribution Status</small>
+                        <strong id="detailContributionStatus"></strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- PACKAGE INFORMATION -->
+            <div class="contribution-detail-section">
+
+                <h3>Package Information</h3>
+
+                <div class="contribution-detail-grid">
+
+                    <div class="contribution-detail-box">
+                        <small>Package Name</small>
+                        <strong id="detailPackageName"></strong>
+                    </div>
+
+                    <div class="contribution-detail-box">
+                        <small>Duration</small>
+                        <strong id="detailPackageDuration"></strong>
+                    </div>
+
+                    <div class="contribution-detail-box">
+                        <small>Original Package Price</small>
+                        <strong id="detailPackagePrice"></strong>
+                    </div>
+
+                    <div class="contribution-detail-box">
+                        <small>Suggested Monthly Contribution</small>
+                        <strong id="detailMonthlyContribution"></strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- FOOD ITEMS -->
+            <div class="contribution-detail-section">
+
+                <h3>Package Food Items</h3>
+
+                <div class="contribution-detail-table-wrapper">
+
+                    <table class="contribution-detail-table">
+
+                        <thead>
+                            <tr>
+                                <th>Product</th>
+                                <th>Size / Unit</th>
+                                <th>Quantity</th>
+                                <th>Unit Price</th>
+                                <th>Subtotal</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="detailContributionItems"></tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+
+            <!-- PAYMENT SUMMARY -->
+            <div class="contribution-detail-section">
+
+                <h3>Payment Summary</h3>
+
+                <div class="contribution-detail-grid">
+
+                    <div class="contribution-detail-box">
+                        <small>Total Package Price</small>
+                        <strong id="detailTotalAmount"></strong>
+                    </div>
+
+                    <div class="contribution-detail-box">
+                        <small>Total Amount Paid</small>
+                        <strong id="detailAmountPaid"></strong>
+                    </div>
+
+                    <div class="contribution-detail-box">
+                        <small>Outstanding Balance</small>
+                        <strong id="detailOutstandingBalance"></strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- PAYMENT HISTORY -->
+            <div class="contribution-detail-section">
+
+                <h3>Payment History</h3>
+
+                <div id="detailPaymentHistory"></div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <script>
+
+        // =====================================
+        // AUTHENTICATION
+        // =====================================
+
+        const token = localStorage.getItem("greenbroToken");
+        const savedUser = localStorage.getItem("greenbroUser");
+
+        let authorized = false;
+
+        if (!token || !savedUser) {
+
+            window.location.href = "login.html";
+
+        } else {
+
+            try {
+
+                const user = JSON.parse(savedUser);
+
+                if (["admin", "superadmin"].includes(user.role)) {
+
+                    authorized = true;
+
+                    if (user.role === "superadmin") {
+                        document.getElementById("adminManagementLink").style.display = "flex";
+                    }
+
+                } else {
+
+                    window.location.href = "dashboard.html";
+
+                }
+
+            } catch (error) {
+
+                localStorage.removeItem("greenbroToken");
+                localStorage.removeItem("greenbroUser");
+
+                window.location.href = "login.html";
+
+            }
+
+        }
+
+
+        // =====================================
+        // API CONNECTION
+        // =====================================
+
+        const API_BASE =
+            window.location.hostname === "localhost" ||
+            window.location.hostname === "127.0.0.1"
+                ? "http://localhost:5000"
+                : "";
+
+        const CONTRIBUTION_ORDER_API =
+            API_BASE + "/api/contribution-orders";
+
+
+        // =====================================
+        // PAGE ELEMENTS
+        // =====================================
+
+        const contributionOrderList =
+            document.getElementById("contributionOrderList");
+
+        const contributionDetailsModal =
+            document.getElementById("contributionDetailsModal");
+
+        let allContributionOrders = [];
+
+
+        // =====================================
+        // HELPERS
+        // =====================================
+
+        function escapeHTML(value) {
+
+            return String(value ?? "").replace(/[&<>"']/g, character => ({
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#039;"
+            })[character]);
+
+        }
+
+
+        function formatMoney(value) {
+
+            return "₦" + Number(value || 0).toLocaleString("en-NG");
+
+        }
+
+
+        function formatDate(value) {
+
+            if (!value) return "Not available";
+
+            const date = new Date(value);
+
+            if (Number.isNaN(date.getTime())) return "Not available";
+
+            return date.toLocaleString("en-NG", {
+                dateStyle: "medium",
+                timeStyle: "short"
+            });
+
+        }
+
+
+        function getStatusClass(status) {
+
+            const allowed = [
+                "pending",
+                "active",
+                "completed",
+                "cancelled"
+            ];
+
+            return allowed.includes(status) ? status : "pending";
+
+        }
+
+
+        function getCustomerName(customer) {
+
+            if (!customer) return "Unknown customer";
+
+            return customer.fullName || "Unknown customer";
+
+        }
+
+
+        // =====================================
+        // API REQUEST
+        // =====================================
+
+        async function contributionOrderRequest(url) {
+
+            const response = await fetch(url, {
+                headers: {
+                    Authorization: "Bearer " + token
+                }
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(
+                    data.message || "Unable to retrieve contribution orders."
+                );
+            }
+
+            return data;
+
+        }
+
+
+        // =====================================
+        // UPDATE SUMMARY CARDS
+        // =====================================
+
+        function updateContributionOrderStats(orders) {
+
+            document.getElementById("totalContributionOrders").textContent =
+                orders.length;
+
+            document.getElementById("pendingContributionOrders").textContent =
+                orders.filter(order => order.status === "pending").length;
+
+            document.getElementById("activeContributionOrders").textContent =
+                orders.filter(order => order.status === "active").length;
+
+            document.getElementById("completedContributionOrders").textContent =
+                orders.filter(order => order.status === "completed").length;
+
+        }
+
+
+        // =====================================
+        // RENDER CONTRIBUTION ORDERS
+        // =====================================
+
+        function renderContributionOrders(orders) {
+
+            contributionOrderList.innerHTML = "";
+
+            if (!orders.length) {
+
+                contributionOrderList.innerHTML = `
+                    <tr>
+                        <td colspan="8" class="contribution-empty">
+                            No contribution orders found.
+                        </td>
+                    </tr>
+                `;
+
+                return;
+
+            }
+
+            orders.forEach(order => {
+
+                const customerName = getCustomerName(order.customer);
+
+                const packageName =
+                    order.packageSnapshot?.name ||
+                    order.contributionPackage?.name ||
+                    "Unknown package";
+
+                const status = getStatusClass(order.status);
+
+                const row = document.createElement("tr");
+
+                row.innerHTML = `
+
+                    <td class="contribution-reference">
+                        ${escapeHTML(order.contributionNumber)}
+                    </td>
+
+                    <td>
+                        ${escapeHTML(customerName)}
+                    </td>
+
+                    <td>
+                        ${escapeHTML(packageName)}
+                    </td>
+
+                    <td>
+                        ${formatMoney(order.totalAmount)}
+                    </td>
+
+                    <td>
+                        ${formatMoney(order.amountPaid)}
+                    </td>
+
+                    <td>
+                        ${formatMoney(order.outstandingBalance)}
+                    </td>
+
+                    <td>
+                        <span class="contribution-status ${status}">
+                            ${escapeHTML(order.status)}
+                        </span>
+                    </td>
+
+                    <td>
+                        <button type="button"
+                            class="view-contribution-button">
+                            View Details
+                        </button>
+                    </td>
+
+                `;
+
+                row.querySelector(".view-contribution-button")
+                    .addEventListener("click", () => {
+                        showContributionDetails(order._id);
+                    });
+
+                contributionOrderList.appendChild(row);
+
+            });
+
+        }
+
+
+        // =====================================
+        // SEARCH AND FILTER
+        // =====================================
+
+        function filterContributionOrders() {
+
+            const search =
+                document.getElementById("contributionOrderSearch")
+                    .value.trim().toLowerCase();
+
+            const status =
+                document.getElementById("contributionOrderStatus").value;
+
+            const filtered = allContributionOrders.filter(order => {
+
+                const customerName =
+                    getCustomerName(order.customer).toLowerCase();
+
+                const packageName =
+                    String(
+                        order.packageSnapshot?.name ||
+                        order.contributionPackage?.name || ""
+                    ).toLowerCase();
+
+                const reference =
+                    String(order.contributionNumber || "").toLowerCase();
+
+                const matchesSearch =
+                    customerName.includes(search) ||
+                    packageName.includes(search) ||
+                    reference.includes(search);
+
+                const matchesStatus =
+                    !status || order.status === status;
+
+                return matchesSearch && matchesStatus;
+
+            });
+
+            renderContributionOrders(filtered);
+
+        }
+
+
+        document.getElementById("contributionOrderSearch")
+            .addEventListener("input", filterContributionOrders);
+
+        document.getElementById("contributionOrderStatus")
+            .addEventListener("change", filterContributionOrders);
+
+
+        // =====================================
+        // LOAD CONTRIBUTION ORDERS
+        // =====================================
+
+        async function loadContributionOrders() {
+
+            try {
+
+                contributionOrderList.innerHTML = `
+                    <tr>
+                        <td colspan="8" class="contribution-empty">
+                            Loading contribution orders...
+                        </td>
+                    </tr>
+                `;
+
+                const data = await contributionOrderRequest(
+                    CONTRIBUTION_ORDER_API + "/admin/all"
+                );
+
+                allContributionOrders = Array.isArray(data.orders)
+                    ? data.orders
+                    : [];
+
+                updateContributionOrderStats(allContributionOrders);
+
+                filterContributionOrders();
+
+            } catch (error) {
+
+                console.error("Load contribution orders error:", error);
+
+                contributionOrderList.innerHTML = `
+                    <tr>
+                        <td colspan="8" class="contribution-empty">
+                            ${escapeHTML(error.message)}
+                        </td>
+                    </tr>
+                `;
+
+            }
+
+        }
+
+
+        // =====================================
+        // VIEW CONTRIBUTION DETAILS
+        // =====================================
+
+        async function showContributionDetails(orderId) {
+
+            try {
+
+                const data = await contributionOrderRequest(
+                    CONTRIBUTION_ORDER_API + "/admin/" + orderId
+                );
+
+                const order = data.order;
+
+                const payments = Array.isArray(data.payments)
+                    ? data.payments
+                    : [];
+
+                if (!order) {
+                    throw new Error("Contribution order not found.");
+                }
+
+                const customer = order.customer || {};
+                const snapshot = order.packageSnapshot || {};
+
+                document.getElementById("detailContributionNumber")
+                    .textContent = order.contributionNumber || "Contribution Details";
+
+                document.getElementById("detailContributionDate")
+                    .textContent = "Created: " + formatDate(order.createdAt);
+
+                document.getElementById("detailCustomerName")
+                    .textContent = customer.fullName || "Unknown customer";
+
+                document.getElementById("detailCustomerEmail")
+                    .textContent = customer.email || "Not available";
+
+                document.getElementById("detailCustomerPhone")
+                    .textContent = customer.phone || "Not provided";
+
+                document.getElementById("detailContributionStatus")
+                    .textContent = order.status || "Pending";
+
+                document.getElementById("detailPackageName")
+                    .textContent = snapshot.name || "Unknown package";
+
+                document.getElementById("detailPackageDuration")
+                    .textContent =
+                        Number(snapshot.contributionDuration || 0) + " months";
+
+                document.getElementById("detailPackagePrice")
+                    .textContent = formatMoney(snapshot.totalPrice);
+
+                document.getElementById("detailMonthlyContribution")
+                    .textContent = formatMoney(snapshot.monthlyContribution);
+
+
+                // FOOD ITEMS
+
+                const itemsContainer =
+                    document.getElementById("detailContributionItems");
+
+                itemsContainer.innerHTML = "";
+
+                (snapshot.items || []).forEach(item => {
+
+                    const row = document.createElement("tr");
+
+                    row.innerHTML = `
+                        <td>${escapeHTML(item.productName)}</td>
+
+                        <td>
+                            ${escapeHTML(item.variantSize || "")}
+                            ${escapeHTML(item.variantUnit || "")}
+                        </td>
+
+                        <td>${Number(item.quantity || 0)}</td>
+
+                        <td>${formatMoney(item.unitPrice)}</td>
+
+                        <td>${formatMoney(item.subtotal)}</td>
+                    `;
+
+                    itemsContainer.appendChild(row);
+
+                });
+
+                if (!(snapshot.items || []).length) {
+
+                    itemsContainer.innerHTML = `
+                        <tr>
+                            <td colspan="5">No package items available.</td>
+                        </tr>
+                    `;
+
+                }
+
+
+                // PAYMENT SUMMARY
+
+                document.getElementById("detailTotalAmount")
+                    .textContent = formatMoney(order.totalAmount);
+
+                document.getElementById("detailAmountPaid")
+                    .textContent = formatMoney(order.amountPaid);
+
+                document.getElementById("detailOutstandingBalance")
+                    .textContent = formatMoney(order.outstandingBalance);
+
+
+                // PAYMENT HISTORY
+
+                const historyContainer =
+                    document.getElementById("detailPaymentHistory");
+
+                if (!payments.length) {
+
+                    historyContainer.innerHTML = `
+                        <div class="no-payment-history">
+                            No payments have been recorded for this contribution yet.
+                        </div>
+                    `;
+
+                } else {
+
+                    historyContainer.innerHTML = payments.map(payment => `
+
+                        <div class="contribution-payment-history">
+
+                            <p>
+                                <strong>Reference:</strong>
+                                ${escapeHTML(payment.reference)}
+                            </p>
+
+                            <p>
+                                <strong>Amount:</strong>
+                                ${formatMoney(payment.amount)}
+                            </p>
+
+                            <p>
+                                <strong>Status:</strong>
+                                ${escapeHTML(payment.status)}
+                            </p>
+
+                            <p>
+                                <strong>Date:</strong>
+                                ${formatDate(payment.paidAt || payment.createdAt)}
+                            </p>
+
+                        </div>
+
+                    `).join("");
+
+                }
+
+                contributionDetailsModal.classList.add("active");
+
+            } catch (error) {
+
+                console.error("Contribution details error:", error);
+
+                alert(error.message);
+
+            }
+
+        }
+
+
+        // =====================================
+        // CLOSE MODAL
+        // =====================================
+
+        function closeContributionDetails() {
+
+            contributionDetailsModal.classList.remove("active");
+
+        }
+
+        document.getElementById("closeContributionDetails")
+            .addEventListener("click", closeContributionDetails);
+
+        contributionDetailsModal.addEventListener("click", event => {
+
+            if (event.target === contributionDetailsModal) {
+                closeContributionDetails();
+            }
+
+        });
+
+        document.addEventListener("keydown", event => {
+
+            if (event.key === "Escape") {
+                closeContributionDetails();
+            }
+
+        });
+
+
+        // =====================================
+        // LOGOUT
+        // =====================================
+
+        document.getElementById("logoutButton")
+            .addEventListener("click", function () {
+
+                localStorage.removeItem("greenbroToken");
+                localStorage.removeItem("greenbroUser");
+
+                window.location.href = "login.html";
+
+            });
+
+
+        // =====================================
+        // SIDEBAR DROPDOWNS
+        // =====================================
+
+        document.querySelectorAll(".sidebar-dropdown-toggle")
+            .forEach(button => {
+
+                button.addEventListener("click", function () {
+
+                    const menuId = this.getAttribute("data-menu");
+                    const submenu = document.getElementById(menuId);
+
+                    if (!submenu) return;
+
+                    const shouldOpen =
+                        !submenu.classList.contains("show");
+
+                    document.querySelectorAll(".sidebar-submenu")
+                        .forEach(menu => menu.classList.remove("show"));
+
+                    document.querySelectorAll(".sidebar-dropdown-toggle")
+                        .forEach(toggle => {
+
+                            toggle.classList.remove("open");
+                            toggle.setAttribute("aria-expanded", "false");
+
+                        });
+
+                    if (shouldOpen) {
+
+                        submenu.classList.add("show");
+                        this.classList.add("open");
+                        this.setAttribute("aria-expanded", "true");
+
+                    }
+
+                });
+
+            });
+
+
+        // =====================================
+        // INITIALIZE
+        // =====================================
+
+        if (authorized) {
+            loadContributionOrders();
+        }
+
+    </script>
+
+    <script src="admin-permissions.js"></script>
+
+</body>
+</html>

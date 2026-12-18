@@ -18,50 +18,46 @@
             </a>
         </div>
 
-        <div class="sidebar-menu">
+       
+<div class="sidebar-menu">
 
-            <p class="menu-heading">MAIN MENU</p>
+    <p class="menu-heading">MAIN MENU</p>
 
-            <a href="dashboard.html" class="sidebar-link">
-                <span>⌂</span> Home
-            </a>
+    <a href="dashboard.html" class="sidebar-link">
+        <span>⌂</span> Home
+    </a>
 
-            <a href="wallet.html" class="sidebar-link active">
-                <span>▣</span> My Wallet
-            </a>
+    <a href="shop.html" class="sidebar-link">
+        <span>▤</span> Shop
+    </a>
 
-            <a href="shop.html" class="sidebar-link">
-                <span>▤</span> List of Items
-            </a>
+    <a href="orders.html" class="sidebar-link">
+        <span>▣</span> My Orders
+    </a>
 
-            <a href="cart.html" class="sidebar-link">
-                <span>🛒</span> My Cart
-                (<span class="cart-count">0</span>)
-            </a>
+    <a href="contributions.html" class="sidebar-link">
+        <span>◉</span> My Contributions
+    </a>
 
-            <a href="orders.html" class="sidebar-link">
-                <span>▣</span> My Orders
-            </a>
+    <a href="wallet.html" class="sidebar-link active">
+        <span>▣</span> My Wallet
+    </a>
 
-            <a href="contributions.html" class="sidebar-link">
-                <span>◉</span> My Contributions
-            </a>
+    <p class="menu-heading account-heading">ACCOUNT</p>
 
-            <p class="menu-heading account-heading">ACCOUNT</p>
+    <a href="profile.html" class="sidebar-link">
+        <span>♙</span> My Profile
+    </a>
 
-            <a href="profile.html" class="sidebar-link">
-                <span>♙</span> My Profile
-            </a>
+    <a href="delivery-details.html" class="sidebar-link">
+        <span>⌖</span> Delivery Details
+    </a>
 
-            <a href="delivery-details.html" class="sidebar-link">
-                <span>⌖</span> Delivery Details
-            </a>
+    <a href="settings.html" class="sidebar-link">
+        <span>⚙</span> Settings
+    </a>
 
-            <a href="settings.html" class="sidebar-link">
-                <span>⚙</span> Settings
-            </a>
-
-        </div>
+</div>
 
         <button id="logoutButton" class="sidebar-logout">
             ⇥ Logout
@@ -72,10 +68,17 @@
     <main class="dashboard-main">
 
         <header class="dashboard-topbar">
-            <div>
-                <h2>My Wallet</h2>
-                <p>Manage your GREENBRO AGRO wallet.</p>
-            </div>
+
+    <button type="button" id="sidebarToggle" class="sidebar-toggle"
+        aria-label="Open navigation menu"
+        aria-expanded="true">
+        ☰
+    </button>
+
+    <div>
+        <h2>My Wallet</h2>
+        <p>Manage your GREENBRO AGRO wallet.</p>
+    </div>
 
             <div class="dashboard-user">
                 <span id="topCustomerName">Customer</span>
@@ -149,35 +152,63 @@
 
     </main>
 
-    <nav class="mobile-dashboard-nav">
+   <!-- MOBILE NAVIGATION -->
+<nav class="mobile-dashboard-nav">
 
-        <a href="dashboard.html" class="mobile-nav-link">
-            <span>⌂</span> Home
-        </a>
+    <a href="dashboard.html" class="mobile-nav-link">
+        <span>⌂</span> Home
+    </a>
 
-        <a href="wallet.html" class="mobile-nav-link active">
-            <span>▣</span> Wallet
-        </a>
+    <a href="shop.html" class="mobile-nav-link">
+        <span>▤</span> Shop
+    </a>
 
-        <a href="shop.html" class="mobile-nav-link">
-            <span>▤</span> Shop
-        </a>
+    <a href="orders.html" class="mobile-nav-link">
+        <span>▣</span> Orders
+    </a>
 
-        <a href="orders.html" class="mobile-nav-link">
-            <span>▣</span> Orders
-        </a>
+    <a href="wallet.html" class="mobile-nav-link active">
+        <span>▣</span> Wallet
+    </a>
 
-        <a href="profile.html" class="mobile-nav-link">
-            <span>♙</span> Profile
-        </a>
+    <a href="more.html" class="mobile-nav-link">
+        <span>☰</span> More
+    </a>
 
-    </nav>
-
-
+</nav>
 
 <script>
     const token = localStorage.getItem("greenbroToken");
     const savedUser = localStorage.getItem("greenbroUser");
+
+
+// SIDEBAR TOGGLE
+const sidebarToggle = document.getElementById("sidebarToggle");
+const dashboardSidebar = document.querySelector(".dashboard-sidebar");
+
+// Start with sidebar closed on mobile
+if (window.innerWidth <= 650) {
+    dashboardSidebar.classList.add("sidebar-collapsed");
+    document.body.classList.add("sidebar-closed");
+    sidebarToggle.setAttribute("aria-expanded", "false");
+}
+
+sidebarToggle.addEventListener("click", function () {
+
+    dashboardSidebar.classList.toggle("sidebar-collapsed");
+
+    document.body.classList.toggle("sidebar-closed");
+
+    const isOpen = !dashboardSidebar.classList.contains("sidebar-collapsed");
+
+    sidebarToggle.setAttribute("aria-expanded", isOpen);
+
+    sidebarToggle.setAttribute(
+        "aria-label",
+        isOpen ? "Close navigation menu" : "Open navigation menu"
+    );
+
+});
 
     const API_BASE =
         window.location.hostname === "localhost" ||
