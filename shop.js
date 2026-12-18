@@ -15,15 +15,25 @@ const addFoodButton = document.getElementById("addFoodButton");
 const proceedToCart = document.getElementById("proceedToCart");
 
 
+
 // LOAD PRODUCTS FROM DATABASE
 
 async function loadShopProducts() {
     try {
-        const response = await fetch("http://localhost:5000/api/products");
+        const API_BASE =
+            window.location.hostname === "localhost" ||
+            window.location.hostname === "127.0.0.1"
+                ? "http://localhost:5000"
+                : "https://greenbro-agro.onrender.com";
+
+        const response = await fetch(`${API_BASE}/api/products`);
+
         const products = await response.json();
 
         if (!response.ok) {
-            throw new Error("Unable to load products.");
+            throw new Error(
+                "Unable to load products."
+            );
         }
 
         allProducts = products.filter(function(product) {
@@ -54,11 +64,11 @@ async function loadShopProducts() {
         foodSelector.innerHTML =
             '<option value="">Unable to load products</option>';
 
-        console.error(error);
+        console.error("Product loading error:", error);
+
         alert("Could not load products. Please refresh the page.");
     }
 }
-
 
 // SHOW PRODUCT OPTIONS
 
