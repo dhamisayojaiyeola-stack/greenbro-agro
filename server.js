@@ -55,10 +55,11 @@ mongoose.connect(process.env.MONGO_URI)
     .then(() => {
         console.log("GREENBRO AGRO connected to MongoDB successfully!");
 
-        app.listen(PORT, () => {
+        app.listen(PORT, "0.0.0.0", () => {
             console.log(`GREENBRO AGRO server running on port ${PORT}`);
         });
     })
     .catch((error) => {
         console.error("MongoDB connection failed:", error.message);
+        process.exit(1);
     });
