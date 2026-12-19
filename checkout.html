@@ -1,15 +1,22 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Checkout | GREENBRO AGRO</title>
+
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body class="customer-dashboard">
 
-    <aside class="dashboard-sidebar">
+    <!-- ======================================
+         CUSTOMER SIDEBAR
+    ======================================= -->
+
+    <aside class="dashboard-sidebar" id="dashboardSidebar">
 
         <div class="dashboard-logo">
             <a href="dashboard.html">
@@ -22,68 +29,109 @@
             <p class="menu-heading">MAIN MENU</p>
 
             <a href="dashboard.html" class="sidebar-link">
-                <span>⌂</span> Home
-            </a>
-
-            <a href="orders.html" class="sidebar-link">
-                <span>▣</span> My Orders
-            </a>
-
-            <a href="contributions.html" class="sidebar-link">
-                <span>◉</span> My Contributions
+                <span>⌂</span>
+                <span>Home</span>
             </a>
 
             <a href="shop.html" class="sidebar-link">
-                <span>▤</span> List of Items
+                <span>▤</span>
+                <span>Shop</span>
             </a>
 
-            <a href="cart.html" class="sidebar-link">
-                <span>🛒</span> My Cart
+            <a href="orders.html" class="sidebar-link">
+                <span>▣</span>
+                <span>My Orders</span>
             </a>
 
-            <a href="delivery-details.html" class="sidebar-link">
-                <span>📍</span> Delivery Details
+            <a href="contributions.html" class="sidebar-link">
+                <span>◉</span>
+                <span>My Contributions</span>
+            </a>
+
+            <a href="wallet.html" class="sidebar-link">
+                <span>▣</span>
+                <span>My Wallet</span>
             </a>
 
             <p class="menu-heading account-heading">ACCOUNT</p>
 
             <a href="profile.html" class="sidebar-link">
-                <span>♙</span> My Profile
+                <span>♙</span>
+                <span>My Profile</span>
+            </a>
+
+            <a href="delivery-details.html" class="sidebar-link">
+                <span>⌖</span>
+                <span>Delivery Details</span>
             </a>
 
             <a href="settings.html" class="sidebar-link">
-                <span>⚙</span> Settings
+                <span>⚙</span>
+                <span>Settings</span>
             </a>
 
         </div>
 
-        <button id="logoutButton" class="sidebar-logout">
+        <button
+            type="button"
+            id="logoutButton"
+            class="sidebar-logout"
+        >
             ⇥ Logout
         </button>
 
     </aside>
 
 
+    <!-- ======================================
+         MAIN CONTENT
+    ======================================= -->
+
     <main class="dashboard-main">
 
         <header class="dashboard-topbar">
+
+            <button
+                type="button"
+                id="sidebarToggle"
+                class="sidebar-toggle"
+                aria-label="Open navigation menu"
+                aria-expanded="true"
+            >
+                ☰
+            </button>
+
             <div>
                 <h2>Checkout</h2>
-                <p>Review your order before confirming.</p>
+                <p>Review your order before making payment.</p>
             </div>
 
             <div class="dashboard-user">
                 <span id="topCustomerName">Customer</span>
             </div>
+
         </header>
 
+
+        <!-- ======================================
+             CHECKOUT CONTENT
+        ======================================= -->
 
         <section class="cart-page">
 
             <div class="section-heading">
-                <p class="section-tagline">COMPLETE YOUR ORDER</p>
+
+                <p class="section-tagline">
+                    COMPLETE YOUR ORDER
+                </p>
+
                 <h2>Checkout</h2>
-                <p>Review your items and confirm your delivery address.</p>
+
+                <p>
+                    Review your shopping list and confirm your
+                    saved delivery information.
+                </p>
+
             </div>
 
 
@@ -98,30 +146,40 @@
                 </div>
 
                 <div class="checkout-total">
+
                     <h3>
                         Shopping Total:
                         <span id="checkoutTotal">₦0</span>
                     </h3>
+
                 </div>
 
             </div>
 
 
-            <!-- DELIVERY ADDRESS -->
+            <!-- DELIVERY INFORMATION -->
 
             <div class="checkout-section">
 
                 <h3>Delivery Information</h3>
 
-                <p>Is your saved delivery information still correct?</p>
+                <p>
+                    Is your saved delivery information still correct?
+                </p>
 
                 <div id="checkoutAddress">
                     Loading your delivery details...
                 </div>
 
-                <div id="addressChoice" style="display:none;">
+                <div
+                    id="addressChoice"
+                    style="display:none;"
+                >
 
-                    <button type="button" id="sameAddressButton">
+                    <button
+                        type="button"
+                        id="sameAddressButton"
+                    >
                         Yes, use this address
                     </button>
 
@@ -136,13 +194,21 @@
             </div>
 
 
-            <!-- CONFIRM ORDER -->
+            <!-- PAYMENT BUTTON -->
 
-            <button type="button" id="confirmOrderButton" disabled>
-                Confirm Order
+            <button
+                type="button"
+                id="confirmOrderButton"
+                class="checkout-button"
+                disabled
+            >
+                Continue to Secure Payment
             </button>
 
-            <p id="confirmationMessage"></p>
+            <p
+                id="confirmationMessage"
+                aria-live="polite"
+            ></p>
 
             <a href="cart.html" class="continue-shopping">
                 Back to Cart
@@ -152,94 +218,278 @@
 
     </main>
 
-    <!-- MOBILE NAVIGATION -->
-<nav class="mobile-dashboard-nav">
 
-    <a href="dashboard.html" class="mobile-nav-link">
-        <span>⌂</span> Home
-    </a>
+    <!-- ======================================
+         MOBILE BOTTOM NAVIGATION
+    ======================================= -->
 
-    <a href="shop.html" class="mobile-nav-link">
-        <span>▤</span> Shop
-    </a>
+    <nav class="mobile-dashboard-nav">
 
-    <a href="orders.html" class="mobile-nav-link">
-        <span>▣</span> Orders
-    </a>
+        <a href="dashboard.html" class="mobile-nav-link">
+            <span>⌂</span>
+            Home
+        </a>
 
-    <a href="wallet.html" class="mobile-nav-link">
-        <span>▣</span> Wallet
-    </a>
+        <a href="shop.html" class="mobile-nav-link active">
+            <span>▤</span>
+            Shop
+        </a>
 
-    <a href="more.html" class="mobile-nav-link active">
-        <span>☰</span> More
-    </a>
+        <a href="orders.html" class="mobile-nav-link">
+            <span>▣</span>
+            Orders
+        </a>
 
-</nav>
+        <a href="wallet.html" class="mobile-nav-link">
+            <span>▣</span>
+            Wallet
+        </a>
+
+        <a href="more.html" class="mobile-nav-link">
+            <span>☰</span>
+            More
+        </a>
+
+    </nav>
+
+
+    <!-- ======================================
+         CHECKOUT JAVASCRIPT
+    ======================================= -->
 
     <script>
+
+    (function () {
+
+        "use strict";
+
+
+        // ==========================================
+        // API CONFIGURATION
+        // ==========================================
+
         const API_BASE =
-    window.location.hostname === "localhost" ||
-    window.location.hostname === "127.0.0.1"
-        ? "http://localhost:5000"
-        : "";
+            window.location.hostname === "localhost" ||
+            window.location.hostname === "127.0.0.1"
+                ? "http://localhost:5000"
+                : "";
+
+
+        // ==========================================
+        // CUSTOMER LOGIN
+        // ==========================================
 
         const token = localStorage.getItem("greenbroToken");
+
         const savedUser = localStorage.getItem("greenbroUser");
 
         if (!token || !savedUser) {
-            window.location.href = "login.html";
-        } else {
-            const user = JSON.parse(savedUser);
 
-            if (user.role === "admin") {
-                window.location.href = "admin-dashboard.html";
-            } else {
-                document.getElementById("topCustomerName").textContent =
-                    user.fullName.split(" ")[0];
-            }
+            window.location.href = "login.html";
+            return;
+
         }
 
-        document.getElementById("logoutButton").addEventListener("click", function() {
-            localStorage.removeItem("greenbroToken");
+        let user;
+
+        try {
+
+            user = JSON.parse(savedUser);
+
+        } catch (error) {
+
             localStorage.removeItem("greenbroUser");
             window.location.href = "login.html";
+            return;
+
+        }
+
+        if (!user) {
+
+            window.location.href = "login.html";
+            return;
+
+        }
+
+        if (
+            user.role === "admin" ||
+            user.role === "superadmin"
+        ) {
+
+            window.location.href = "admin-dashboard.html";
+            return;
+
+        }
+
+        document.getElementById("topCustomerName").textContent =
+            user.fullName
+                ? user.fullName.trim().split(/\s+/)[0]
+                : "Customer";
+
+
+        // ==========================================
+        // SIDEBAR TOGGLE
+        // ==========================================
+
+        const sidebarToggle =
+            document.getElementById("sidebarToggle");
+
+        const dashboardSidebar =
+            document.getElementById("dashboardSidebar");
+
+
+        function updateSidebarButton() {
+
+            const isOpen =
+                !dashboardSidebar.classList.contains("sidebar-collapsed");
+
+            sidebarToggle.setAttribute(
+                "aria-expanded",
+                String(isOpen)
+            );
+
+            sidebarToggle.setAttribute(
+                "aria-label",
+                isOpen
+                    ? "Close navigation menu"
+                    : "Open navigation menu"
+            );
+
+        }
+
+
+        // On mobile, start with the sidebar closed.
+
+        if (window.innerWidth <= 650) {
+
+            dashboardSidebar.classList.add("sidebar-collapsed");
+
+            document.body.classList.add("sidebar-closed");
+
+        }
+
+
+        updateSidebarButton();
+
+
+        sidebarToggle.addEventListener("click", function () {
+
+            dashboardSidebar.classList.toggle("sidebar-collapsed");
+
+            document.body.classList.toggle("sidebar-closed");
+
+            updateSidebarButton();
+
         });
 
 
+        // ==========================================
+        // LOGOUT
+        // ==========================================
+
+        document.getElementById("logoutButton")
+            .addEventListener("click", function () {
+
+                localStorage.removeItem("greenbroToken");
+
+                localStorage.removeItem("greenbroUser");
+
+                window.location.href = "login.html";
+
+            });
+
+
+        // ==========================================
         // LOAD SHOPPING CART
+        // ==========================================
 
-        const cart = JSON.parse(localStorage.getItem("greenbroCart")) || [];
+        let cart = [];
 
-        const checkoutItems = document.getElementById("checkoutItems");
-        const checkoutTotal = document.getElementById("checkoutTotal");
+        try {
+
+            const savedCart =
+                JSON.parse(localStorage.getItem("greenbroCart"));
+
+            cart = Array.isArray(savedCart)
+                ? savedCart
+                : [];
+
+        } catch (error) {
+
+            cart = [];
+
+        }
+
+
+        const checkoutItems =
+            document.getElementById("checkoutItems");
+
+        const checkoutTotal =
+            document.getElementById("checkoutTotal");
+
+        const confirmOrderButton =
+            document.getElementById("confirmOrderButton");
+
+        const confirmationMessage =
+            document.getElementById("confirmationMessage");
+
 
         let grandTotal = 0;
 
-        if (cart.length === 0) {
 
-            checkoutItems.textContent = "Your shopping cart is empty.";
+        function formatMoney(amount) {
 
-        } else {
+            const value = Number(amount);
+
+            return "₦" + (
+                Number.isFinite(value) ? value : 0
+            ).toLocaleString("en-NG");
+
+        }
+
+
+        function displayCart() {
+
+            grandTotal = 0;
 
             checkoutItems.innerHTML = "";
 
-            cart.forEach(function(item) {
+            if (cart.length === 0) {
+
+                checkoutItems.textContent =
+                    "Your shopping cart is empty.";
+
+                checkoutTotal.textContent = formatMoney(0);
+
+                confirmOrderButton.disabled = true;
+
+                return;
+
+            }
+
+
+            cart.forEach(function (item) {
 
                 const quantity = Number(item.quantity) || 0;
+
                 const price = Number(item.price) || 0;
+
                 const subtotal = quantity * price;
 
                 grandTotal += subtotal;
+
 
                 const itemDiv = document.createElement("div");
 
                 itemDiv.className = "checkout-item";
 
+
                 const itemName = document.createElement("h4");
 
-                itemName.textContent = item.name +
+                itemName.textContent =
+                    (item.name || "Food item") +
                     (item.brand ? " - " + item.brand : "");
+
 
                 const itemDetails = document.createElement("p");
 
@@ -248,74 +498,140 @@
                     " " + (item.unit || "") +
                     " | Quantity: " + quantity;
 
+
                 const itemPrice = document.createElement("p");
 
                 itemPrice.textContent =
-                    "Subtotal: ₦" + subtotal.toLocaleString();
+                    "Subtotal: " + formatMoney(subtotal);
+
 
                 itemDiv.appendChild(itemName);
+
                 itemDiv.appendChild(itemDetails);
+
                 itemDiv.appendChild(itemPrice);
 
                 checkoutItems.appendChild(itemDiv);
 
             });
 
+
+            checkoutTotal.textContent = formatMoney(grandTotal);
+
         }
 
-        checkoutTotal.textContent = "₦" + grandTotal.toLocaleString();
+
+        displayCart();
 
 
+        // ==========================================
         // LOAD SAVED DELIVERY ADDRESS
+        // ==========================================
+
+        let deliveryAddressLoaded = false;
+
+        let deliveryAddressConfirmed = false;
+
 
         async function loadCheckoutAddress() {
 
+            const addressBox =
+                document.getElementById("checkoutAddress");
+
+            const addressChoice =
+                document.getElementById("addressChoice");
+
+            const checkoutMessage =
+                document.getElementById("checkoutMessage");
+
+
             try {
 
-               const response = await fetch(`${API_BASE}/api/delivery`, {
-                    headers: {
-                        "Authorization": "Bearer " + token
-                    }
-                });
+                const response = await fetch(
+                    `${API_BASE}/api/delivery`,
+                    {
+                        method: "GET",
 
-                const data = await response.json();
+                        headers: {
+                            "Authorization": "Bearer " + token
+                        }
+                    }
+                );
+
+
+                const data = await response.json().catch(() => ({}));
+
 
                 if (!response.ok) {
-                    throw new Error(data.message);
+
+                    if (
+                        response.status === 401 ||
+                        response.status === 403
+                    ) {
+
+                        throw new Error(
+                            data.message ||
+                            "Your login session could not be verified. Please log out and log in again."
+                        );
+
+                    }
+
+                    throw new Error(
+                        data.message ||
+                        "Unable to retrieve your delivery details."
+                    );
+
                 }
 
-                const details = data.deliveryDetails;
 
-                const addressBox = document.getElementById("checkoutAddress");
+                const details = data.deliveryDetails || {};
 
-                if (!details.recipientName || !details.address) {
+
+                if (
+                    !details.recipientName ||
+                    !details.address
+                ) {
 
                     addressBox.textContent =
                         "You have not saved your delivery details yet.";
 
-                    document.getElementById("checkoutMessage").innerHTML =
-                        '<a href="delivery-details.html">Add your delivery details</a>';
+                    checkoutMessage.innerHTML = `
+                        <a href="delivery-details.html">
+                            Add your delivery details
+                        </a>
+                    `;
 
                     return;
 
                 }
 
+
                 addressBox.innerHTML = "";
 
+
                 const addressInfo = [
+
                     details.recipientName,
+
                     details.deliveryPhone,
+
                     details.address,
+
                     details.lga,
+
                     details.state,
+
                     details.landmark
+
                 ];
 
-                addressInfo.forEach(function(value) {
+
+                addressInfo.forEach(function (value) {
 
                     if (value) {
 
                         const line = document.createElement("p");
+
                         line.textContent = value;
 
                         addressBox.appendChild(line);
@@ -324,99 +640,456 @@
 
                 });
 
-                document.getElementById("addressChoice").style.display = "block";
+
+                addressChoice.style.display = "block";
+
+                checkoutMessage.textContent =
+                    "Please confirm that this delivery address is correct.";
+
+                checkoutMessage.style.color = "#647168";
+
+                deliveryAddressLoaded = true;
+
 
             } catch (error) {
 
-                document.getElementById("checkoutAddress").textContent =
-                    error.message;
+                console.error(
+                    "Checkout delivery details error:",
+                    error
+                );
+
+                addressBox.textContent = error.message;
+
+                checkoutMessage.innerHTML = `
+                    <a href="delivery-details.html">
+                        View or update your delivery details
+                    </a>
+                `;
 
             }
 
         }
 
 
-        // CONFIRM SAVED ADDRESS
+        // ==========================================
+        // CONFIRM DELIVERY ADDRESS
+        // ==========================================
 
-        document.getElementById("sameAddressButton").addEventListener("click", function() {
+        document.getElementById("sameAddressButton")
+            .addEventListener("click", function () {
 
-            if (cart.length === 0) {
-                alert("Your cart is empty.");
+                if (cart.length === 0) {
+
+                    alert("Your cart is empty.");
+
+                    return;
+
+                }
+
+                if (!deliveryAddressLoaded) {
+
+                    alert(
+                        "Your delivery details have not loaded successfully."
+                    );
+
+                    return;
+
+                }
+
+
+                deliveryAddressConfirmed = true;
+
+                confirmOrderButton.disabled = false;
+
+                document.getElementById("checkoutMessage").textContent =
+                    "Delivery address confirmed.";
+
+                document.getElementById("checkoutMessage").style.color =
+                    "#238342";
+
+                this.textContent = "Address Confirmed ✓";
+
+            });
+
+
+        // ==========================================
+        // PAYMENT STATUS MESSAGE
+        // ==========================================
+
+        function showShopPaymentMessage(message, color) {
+
+            confirmationMessage.textContent = message;
+
+            confirmationMessage.style.color = color;
+
+        }
+
+
+        // ==========================================
+        // CLEAN PAYMENT RETURN URL
+        // ==========================================
+
+        function cleanPaymentReturnURL() {
+
+            window.history.replaceState(
+                {},
+                document.title,
+                window.location.pathname
+            );
+
+        }
+
+
+        // ==========================================
+        // GET PAYMENT RETURN PARAMETERS
+        // ==========================================
+
+        const paymentParams =
+            new URLSearchParams(window.location.search);
+
+        const returnedTransactionId =
+            paymentParams.get("transaction_id");
+
+        const returnedReference =
+            paymentParams.get("tx_ref");
+
+        const returnedStatus =
+            (paymentParams.get("status") || "").toLowerCase();
+
+
+        // ==========================================
+        // INITIALIZE FLUTTERWAVE SHOP PAYMENT
+        // ==========================================
+
+        let paymentRequestInProgress = false;
+
+
+        async function beginShopPayment() {
+
+            if (paymentRequestInProgress) {
                 return;
             }
 
-            document.getElementById("checkoutMessage").textContent =
-                "Delivery address confirmed.";
 
-            document.getElementById("checkoutMessage").style.color = "green";
+            if (cart.length === 0) {
 
-            document.getElementById("confirmOrderButton").disabled = false;
+                showShopPaymentMessage(
+                    "Your shopping cart is empty.",
+                    "red"
+                );
 
-            this.textContent = "Address Confirmed ✓";
+                return;
 
-        });
+            }
 
 
-        // PLACE CUSTOMER ORDER
+            if (!deliveryAddressConfirmed) {
 
-document.getElementById("confirmOrderButton").addEventListener("click", async function() {
+                showShopPaymentMessage(
+                    "Please confirm your delivery address before continuing.",
+                    "red"
+                );
 
-    const button = this;
-    const message = document.getElementById("confirmationMessage");
+                return;
 
-    if (cart.length === 0) {
-        message.textContent = "Your cart is empty.";
-        return;
-    }
+            }
 
-    button.disabled = true;
-    button.textContent = "Processing...";
-    message.textContent = "";
 
-    try {
+            paymentRequestInProgress = true;
 
-       const response = await fetch(`${API_BASE}/api/orders`, {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json",
-                "Authorization": "Bearer " + token
-            },
-            body: JSON.stringify({
-                items: cart
-            })
-        });
+            confirmOrderButton.disabled = true;
 
-        const data = await response.json();
+            confirmOrderButton.textContent =
+                "Preparing Secure Payment...";
 
-        if (!response.ok) {
-            throw new Error(data.message || "Unable to place your order.");
+            showShopPaymentMessage("", "");
+
+
+            try {
+
+                const response = await fetch(
+                    `${API_BASE}/api/orders`,
+                    {
+                        method: "POST",
+
+                        headers: {
+
+                            "Content-Type": "application/json",
+
+                            "Authorization": "Bearer " + token
+
+                        },
+
+                        body: JSON.stringify({
+
+                            items: cart
+
+                        })
+                    }
+                );
+
+
+                const data = await response.json().catch(() => ({}));
+
+
+                if (!response.ok) {
+
+                    throw new Error(
+                        data.message ||
+                        "Unable to prepare your payment. Please try again."
+                    );
+
+                }
+
+
+                if (!data.checkoutUrl) {
+
+                    throw new Error(
+                        "Flutterwave did not return a payment link. Please contact support."
+                    );
+
+                }
+
+
+                showShopPaymentMessage(
+                    "Your secure payment page is ready. Redirecting to Flutterwave...",
+                    "#176b38"
+                );
+
+
+                // Do not clear the shopping cart here.
+                // The cart is cleared only after payment verification.
+
+                window.location.assign(data.checkoutUrl);
+
+
+            } catch (error) {
+
+                console.error(
+                    "Shop payment initialization error:",
+                    error
+                );
+
+
+                showShopPaymentMessage(
+                    error.message ||
+                    "Unable to start payment. Please try again.",
+                    "red"
+                );
+
+
+                paymentRequestInProgress = false;
+
+                confirmOrderButton.disabled = false;
+
+                confirmOrderButton.textContent =
+                    "Continue to Secure Payment";
+
+            }
+
         }
 
-        localStorage.removeItem("greenbroCart");
 
-        message.style.color = "green";
-        message.textContent = "Your order has been placed successfully!";
+        confirmOrderButton.addEventListener(
+            "click",
+            beginShopPayment
+        );
 
-        button.textContent = "Order Placed ✓";
 
-        alert("Your GREENBRO AGRO order has been placed successfully!");
+        // ==========================================
+        // VERIFY FLUTTERWAVE PAYMENT AFTER RETURN
+        // ==========================================
 
-        window.location.href = "orders.html";
+        async function verifyReturnedShopPayment() {
 
-    } catch (error) {
+            if (
+                !returnedTransactionId &&
+                !returnedReference &&
+                !returnedStatus
+            ) {
 
-        message.style.color = "red";
-        message.textContent = error.message;
+                return;
 
-        button.disabled = false;
-        button.textContent = "Confirm Order";
+            }
 
-    }
 
-});
+            // Cancelled payment.
+            if (
+                returnedStatus === "cancelled" ||
+                returnedStatus === "failed"
+            ) {
+
+                cleanPaymentReturnURL();
+
+                showShopPaymentMessage(
+                    "Payment was not completed. Your cart is still available. You can try again.",
+                    "red"
+                );
+
+                confirmOrderButton.textContent =
+                    "Continue to Secure Payment";
+
+                return;
+
+            }
+
+
+            if (
+                !returnedTransactionId ||
+                !returnedReference
+            ) {
+
+                showShopPaymentMessage(
+                    "Flutterwave did not return the required transaction details. If money was deducted, contact support before attempting another payment.",
+                    "red"
+                );
+
+                confirmOrderButton.disabled = true;
+
+                return;
+
+            }
+
+
+            confirmOrderButton.disabled = true;
+
+            confirmOrderButton.textContent =
+                "Verifying Payment...";
+
+
+            showShopPaymentMessage(
+                "We are verifying your payment securely. Please do not close this page.",
+                "#176b38"
+            );
+
+
+            try {
+
+                const response = await fetch(
+                    `${API_BASE}/api/orders/verify-payment`,
+                    {
+                        method: "POST",
+
+                        headers: {
+
+                            "Content-Type": "application/json",
+
+                            "Authorization": "Bearer " + token
+
+                        },
+
+                        body: JSON.stringify({
+
+                            transactionId: returnedTransactionId,
+
+                            reference: returnedReference
+
+                        })
+                    }
+                );
+
+
+                const data = await response.json().catch(() => ({}));
+
+
+                if (!response.ok) {
+
+                    throw new Error(
+                        data.message ||
+                        "We could not confirm your payment."
+                    );
+
+                }
+
+
+                if (!data.success || !data.order) {
+
+                    throw new Error(
+                        "Payment verification did not return a confirmed order."
+                    );
+
+                }
+
+
+                // Payment successfully verified by our backend.
+
+                localStorage.removeItem("greenbroCart");
+
+                cart.length = 0;
+
+                displayCart();
+
+
+                const orderNumber =
+                    data.order.orderNumber || "";
+
+
+                cleanPaymentReturnURL();
+
+
+                showShopPaymentMessage(
+                    orderNumber
+                        ? `Payment successful! Your order reference is ${orderNumber}.`
+                        : "Payment successful! Your Shop order has been confirmed.",
+                    "#238342"
+                );
+
+
+                confirmOrderButton.style.display = "none";
+
+
+                alert(
+                    orderNumber
+                        ? `Payment successful! Your GREENBRO AGRO order reference is ${orderNumber}.`
+                        : "Payment successful! Your GREENBRO AGRO order is confirmed."
+                );
+
+
+                window.location.href = "orders.html";
+
+
+            } catch (error) {
+
+                console.error(
+                    "Shop payment verification error:",
+                    error
+                );
+
+
+                showShopPaymentMessage(
+                    error.message ||
+                    "Payment verification could not be completed. Do not pay again until your transaction has been checked.",
+                    "red"
+                );
+
+
+                // Keep transaction parameters in the URL.
+                // This allows verification to be retried after refreshing.
+
+                confirmOrderButton.disabled = true;
+
+                confirmOrderButton.textContent =
+                    "Payment Verification Pending";
+
+            }
+
+        }
+
+
+        // ==========================================
+        // START CHECKOUT
+        // ==========================================
+
         loadCheckoutAddress();
 
+        verifyReturnedShopPayment();
+
+
+    })();
+
     </script>
+
+    <script src="script.js"></script>
 
 </body>
 </html>

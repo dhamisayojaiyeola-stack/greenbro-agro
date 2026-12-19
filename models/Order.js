@@ -1,11 +1,15 @@
+
 const mongoose = require("mongoose");
 
 const orderSchema = new mongoose.Schema({
-        orderNumber: {
-        type: String,
-        unique: true,
-        sparse: true
-    },
+
+    // Generated only after successful payment verification
+    orderNumber: {
+    type: String,
+    unique: true,
+    sparse: true,
+    trim: true
+},
 
     customer: {
         type: mongoose.Schema.Types.ObjectId,
@@ -65,21 +69,71 @@ const orderSchema = new mongoose.Schema({
 
     totalAmount: {
         type: Number,
-        required: true
+        required: true,
+        min: 0
+    },
+
+    // Flutterwave payment tracking
+    paymentProvider: {
+        type: String,
+        enum: ["flutterwave"],
+        default: "flutterwave"
+    },
+
+    paymentReference: {
+        type: String,
+        trim: true
+    },
+
+    paymentTransactionId: {
+        type: String,
+        default: ""
+    },
+
+    paymentVerifiedAt: {
+        type: Date,
+        default: null
+    },
+
+    paymentStatus: {
+        type: String,
+        enum: ["Unpaid", "Paid", "Failed", "Refunded"],
+        default: "Unpaid"
     },
 
     orderStatus: {
         type: String,
         default: "Pending"
-    },
-
-    paymentStatus: {
-        type: String,
-        default: "Unpaid"
     }
 
 }, {
     timestamps: true
+});
+
+
+// Unique Flutterwave payment references
+orderSchema.index(
+    { paymentReference: 1 },
+    {
+        unique: true,
+        partialFilterExpression: {
+            paymentReference: { $type: "string" }
+        }
+    }
+);
+
+
+// Customer order history
+orderSchema.index({
+    customer: 1,
+    createdAt: -1
+});
+
+
+// Admin order list
+orderSchema.index({
+    orderStatus: 1,
+    createdAt: -1
 });
 
 module.exports = mongoose.model("Order", orderSchema);
