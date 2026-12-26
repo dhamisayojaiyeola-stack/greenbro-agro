@@ -1,0 +1,453 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Settings | GREENBRO AGRO</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="customer-dashboard settings-page">
+
+    <!-- SIDEBAR -->
+
+    <aside class="dashboard-sidebar">
+
+        <div class="dashboard-logo">
+            <a href="dashboard.html">
+                <img src="image/logo.png" alt="GREENBRO AGRO">
+            </a>
+        </div>
+
+        <div class="sidebar-menu">
+
+            <p class="menu-heading">MAIN MENU</p>
+
+            <a href="dashboard.html" class="sidebar-link">
+                <span>⌂</span> Home
+            </a>
+
+            <a href="shop.html" class="sidebar-link">
+                <span>▤</span> Shop
+            </a>
+
+            <a href="orders.html" class="sidebar-link">
+                <span>▣</span> My Orders
+            </a>
+
+            <a href="contributions.html" class="sidebar-link">
+                <span>◉</span> My Contributions
+            </a>
+
+            <a href="wallet.html" class="sidebar-link">
+                <span>▣</span> My Wallet
+            </a>
+
+            <p class="menu-heading account-heading">ACCOUNT</p>
+
+            <a href="profile.html" class="sidebar-link">
+                <span>♙</span> My Profile
+            </a>
+
+            <a href="delivery-details.html" class="sidebar-link">
+                <span>⌖</span> Delivery Details
+            </a>
+
+            <a href="settings.html" class="sidebar-link active">
+                <span>⚙</span> Settings
+            </a>
+
+        </div>
+
+        <button id="logoutButton" class="sidebar-logout">
+            ⇥ Logout
+        </button>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="dashboard-main">
+
+        <header class="dashboard-topbar">
+
+            <button
+                type="button"
+                id="sidebarToggle"
+                class="sidebar-toggle"
+                aria-label="Open navigation menu"
+                aria-expanded="true">
+
+                ☰
+
+            </button>
+
+            <div>
+                <h2>Settings</h2>
+                <p>Manage your account preferences and security.</p>
+            </div>
+
+            <div class="dashboard-user">
+                <span id="topCustomerName">Customer</span>
+            </div>
+
+        </header>
+
+
+        <!-- SETTINGS CONTENT -->
+
+        <section class="settings-content">
+
+            <div class="section-heading">
+
+                <p class="section-tagline">ACCOUNT MANAGEMENT</p>
+
+                <h2>Settings & Preferences</h2>
+
+                <p>
+                    Manage your personal information, security,
+                    notifications and account preferences.
+                </p>
+
+            </div>
+
+
+            <!-- ACCOUNT SETTINGS -->
+
+            <section class="settings-section">
+
+                <div class="settings-section-heading">
+                    <h3>Account Settings</h3>
+                    <p>Manage your personal account information.</p>
+                </div>
+
+                <div class="settings-options">
+
+                    <a href="profile.html" class="settings-option">
+
+                        <div class="settings-option-icon">
+                            ♙
+                        </div>
+
+                        <div class="settings-option-info">
+                            <h4>Personal Information</h4>
+                            <p>Manage your name, email address and phone number.</p>
+                        </div>
+
+                        <span class="settings-arrow">›</span>
+
+                    </a>
+
+
+                    <a href="delivery-details.html" class="settings-option">
+
+                        <div class="settings-option-icon">
+                            ⌖
+                        </div>
+
+                        <div class="settings-option-info">
+                            <h4>Delivery Preferences</h4>
+                            <p>Manage your delivery address and instructions.</p>
+                        </div>
+
+                        <span class="settings-arrow">›</span>
+
+                    </a>
+
+                </div>
+
+            </section>
+
+
+            <!-- SECURITY -->
+
+            <section class="settings-section">
+
+                <div class="settings-section-heading">
+                    <h3>Security</h3>
+                    <p>Keep your GREENBRO AGRO account secure.</p>
+                </div>
+
+                <div class="settings-options">
+
+                    <a href="change-password.html" class="settings-option">
+
+                        <div class="settings-option-icon">
+                            ♧
+                        </div>
+
+                        <div class="settings-option-info">
+                            <h4>Change Password</h4>
+                            <p>Update your account password.</p>
+                        </div>
+
+                        <span class="settings-arrow">›</span>
+
+                    </a>
+
+
+                    <a href="login-security.html" class="settings-option">
+
+                        <div class="settings-option-icon">
+                            ◈
+                        </div>
+
+                        <div class="settings-option-info">
+                            <h4>Login & Security</h4>
+                            <p>Manage your account login and security preferences.</p>
+                        </div>
+
+                        <span class="settings-arrow">›</span>
+
+                    </a>
+
+                </div>
+
+            </section>
+
+
+            <!-- NOTIFICATIONS -->
+
+            <section class="settings-section">
+
+                <div class="settings-section-heading">
+                    <h3>Notifications</h3>
+                    <p>Manage the updates you receive from GREENBRO AGRO.</p>
+                </div>
+
+                <div class="settings-options">
+
+                    <a href="notifications.html" class="settings-option">
+
+                        <div class="settings-option-icon">
+                            ♧
+                        </div>
+
+                        <div class="settings-option-info">
+                            <h4>Notification Preferences</h4>
+                            <p>Manage order updates, contribution reminders and payment notifications.</p>
+                        </div>
+
+                        <span class="settings-arrow">›</span>
+
+                    </a>
+
+                </div>
+
+            </section>
+
+
+            <!-- COMMUNICATION -->
+
+            <section class="settings-section">
+
+                <div class="settings-section-heading">
+                    <h3>Communication Preferences</h3>
+                    <p>Choose how GREENBRO AGRO communicates with you.</p>
+                </div>
+
+                <div class="settings-options">
+
+                    <a href="communication-preferences.html" class="settings-option">
+
+                        <div class="settings-option-icon">
+                            ✉
+                        </div>
+
+                        <div class="settings-option-info">
+                            <h4>Email & SMS Preferences</h4>
+                            <p>Manage your email and SMS communication preferences.</p>
+                        </div>
+
+                        <span class="settings-arrow">›</span>
+
+                    </a>
+
+                </div>
+
+            </section>
+
+
+            <!-- OTHER SETTINGS -->
+
+            <section class="settings-section">
+
+                <div class="settings-section-heading">
+                    <h3>Other</h3>
+                    <p>More information and account options.</p>
+                </div>
+
+                <div class="settings-options">
+
+                    <a href="terms.html" class="settings-option">
+
+                        <div class="settings-option-icon">
+                            ▤
+                        </div>
+
+                        <div class="settings-option-info">
+                            <h4>Terms & Privacy</h4>
+                            <p>Read our terms of service and privacy policy.</p>
+                        </div>
+
+                        <span class="settings-arrow">›</span>
+
+                    </a>
+
+
+                    <a href="delete-account.html" class="settings-option">
+
+                        <div class="settings-option-icon danger-icon">
+                            ×
+                        </div>
+
+                        <div class="settings-option-info">
+                            <h4>Delete Account</h4>
+                            <p>Request permanent deletion of your account.</p>
+                        </div>
+
+                        <span class="settings-arrow">›</span>
+
+                    </a>
+
+                </div>
+
+            </section>
+
+        </section>
+
+    </main>
+
+
+    <!-- MOBILE NAVIGATION -->
+
+    <nav class="mobile-dashboard-nav">
+
+        <a href="dashboard.html" class="mobile-nav-link">
+            <span>⌂</span> Home
+        </a>
+
+        <a href="shop.html" class="mobile-nav-link">
+            <span>▤</span> Shop
+        </a>
+
+        <a href="orders.html" class="mobile-nav-link">
+            <span>▣</span> Orders
+        </a>
+
+        <a href="wallet.html" class="mobile-nav-link">
+            <span>▣</span> Wallet
+        </a>
+
+        <a href="more.html" class="mobile-nav-link">
+            <span>☰</span> More
+        </a>
+
+    </nav>
+
+
+    <!-- AUTHENTICATION AND NAVIGATION -->
+
+    <script>
+
+        const token = localStorage.getItem("greenbroToken");
+        const savedUser = localStorage.getItem("greenbroUser");
+
+        if (!token || !savedUser) {
+
+            window.location.href = "login.html";
+
+        } else {
+
+            try {
+
+                const user = JSON.parse(savedUser);
+
+                if (user.role === "admin" || user.role === "superadmin") {
+
+                    window.location.href = "admin-dashboard.html";
+
+                } else {
+
+                    const firstName = user.fullName.split(" ")[0];
+
+                    document.getElementById("topCustomerName").textContent =
+                        firstName;
+
+                }
+
+            } catch (error) {
+
+                localStorage.removeItem("greenbroToken");
+                localStorage.removeItem("greenbroUser");
+
+                window.location.href = "login.html";
+
+            }
+
+        }
+
+
+        // SIDEBAR TOGGLE
+
+        const sidebarToggle = document.getElementById("sidebarToggle");
+
+        const dashboardSidebar =
+            document.querySelector(".dashboard-sidebar");
+
+        if (window.innerWidth <= 650) {
+
+            dashboardSidebar.classList.add("sidebar-collapsed");
+
+            document.body.classList.add("sidebar-closed");
+
+            sidebarToggle.setAttribute("aria-expanded", "false");
+
+        }
+
+        sidebarToggle.addEventListener("click", function() {
+
+            dashboardSidebar.classList.toggle("sidebar-collapsed");
+
+            document.body.classList.toggle("sidebar-closed");
+
+            const isOpen =
+                !dashboardSidebar.classList.contains("sidebar-collapsed");
+
+            sidebarToggle.setAttribute("aria-expanded", isOpen);
+
+            sidebarToggle.setAttribute(
+                "aria-label",
+                isOpen ? "Close navigation menu" : "Open navigation menu"
+            );
+
+        });
+
+
+        // LOGOUT
+
+        document.getElementById("logoutButton").addEventListener(
+            "click",
+            function() {
+
+                localStorage.removeItem("greenbroToken");
+
+                localStorage.removeItem("greenbroUser");
+
+                window.location.href = "login.html";
+
+            }
+        );
+
+    </script>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>

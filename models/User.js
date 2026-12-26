@@ -80,9 +80,45 @@ const userSchema = new mongoose.Schema(
     default: "customer"
 },
 
-        isVerified: {
+   isVerified: {
     type: Boolean,
     default: false
+},
+
+emailVerificationRequired: {
+    type: Boolean,
+    default: false
+},
+
+emailVerificationCode: {
+    type: String,
+    default: null
+},
+
+emailVerificationExpires: {
+    type: Date,
+    default: null
+},
+
+emailVerificationLastSentAt: {
+    type: Date,
+    default: null
+},
+
+// PASSWORD CHANGE VERIFICATION
+passwordChangeCode: {
+    type: String,
+    default: null
+},
+
+passwordChangeCodeExpires: {
+    type: Date,
+    default: null
+},
+
+passwordChangePendingHash: {
+    type: String,
+    default: null
 },
 
 isActive: {

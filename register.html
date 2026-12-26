@@ -21,13 +21,11 @@
     </header>
 
     <main class="auth-container">
-
         <div class="auth-card">
 
             <h1>Create Your Account</h1>
             <p>Join GREENBRO AGRO and shop with ease.</p>
 
-            <!-- GOOGLE SIGN UP -->
             <a href="/api/auth/google" class="google-auth-btn">
                 <span class="google-icon">G</span>
                 Continue with Google
@@ -37,50 +35,27 @@
                 <span>OR</span>
             </div>
 
-            <!-- NORMAL REGISTRATION -->
             <form id="registerForm">
 
                 <label for="fullName">Full Name</label>
-                <input
-                    type="text"
-                    id="fullName"
-                    placeholder="Enter your full name"
-                    required
-                >
+                <input type="text" id="fullName"
+                    placeholder="Enter your full name" required>
 
                 <label for="email">Email Address</label>
-                <input
-                    type="email"
-                    id="email"
-                    placeholder="Enter your email address"
-                    required
-                >
+                <input type="email" id="email"
+                    placeholder="Enter your email address" required>
 
                 <label for="phone">Phone Number</label>
-                <input
-                    type="tel"
-                    id="phone"
-                    placeholder="Enter your phone number"
-                    required
-                >
+                <input type="tel" id="phone"
+                    placeholder="Enter your phone number" required>
 
                 <label for="password">Password</label>
-                <input
-                    type="password"
-                    id="password"
-                    placeholder="Create a password"
-                    minlength="8"
-                    required
-                >
+                <input type="password" id="password"
+                    placeholder="Create a password" minlength="8" required>
 
                 <label for="confirmPassword">Confirm Password</label>
-                <input
-                    type="password"
-                    id="confirmPassword"
-                    placeholder="Enter your password again"
-                    minlength="8"
-                    required
-                >
+                <input type="password" id="confirmPassword"
+                    placeholder="Enter your password again" minlength="8" required>
 
                 <button type="submit" id="registerButton">
                     Create Account
@@ -96,7 +71,6 @@
             </p>
 
         </div>
-
     </main>
 
     <script>
@@ -125,13 +99,12 @@
 
             try {
                 const apiBase =
-    window.location.hostname === "localhost" ||
-    window.location.hostname === "127.0.0.1"
-        ? "http://localhost:5000"
-        : "";
+                    window.location.hostname === "localhost" ||
+                    window.location.hostname === "127.0.0.1"
+                        ? "http://localhost:5000"
+                        : "";
 
-const response = await fetch(`${apiBase}/api/auth/register`, {
-    
+                const response = await fetch(`${apiBase}/api/auth/register`, {
                     method: "POST",
                     headers: {
                         "Content-Type": "application/json"
@@ -151,11 +124,16 @@ const response = await fetch(`${apiBase}/api/auth/register`, {
                     throw new Error(data.message || "Registration failed.");
                 }
 
-                registerMessage.textContent =
-                    data.message + " You can now log in.";
+                registerMessage.textContent = data.message;
                 registerMessage.style.color = "green";
 
+                sessionStorage.setItem("greenbroVerificationEmail", email);
+
                 registerForm.reset();
+
+                setTimeout(() => {
+                    window.location.href = "verify-email.html";
+                }, 1200);
 
             } catch (error) {
                 registerMessage.textContent = error.message;

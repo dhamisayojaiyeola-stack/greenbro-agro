@@ -98,20 +98,21 @@
                 <p>Choose a foodstuff, select the available product and size, enter your quantity and add it to your shopping list.</p>
             </div>
 
-            <section class="food-picker">
-                <label for="foodSelector">SELECT FOODSTUFF</label>
-                <select id="foodSelector">
-                    <option value="">Choose a foodstuff...</option>
-                </select>
-            </section>
+           <!-- CUSTOMER PRODUCT CATALOGUE -->
 
-            <section id="foodOptions" class="food-options" hidden>
-                <h2 id="selectedFoodTitle"></h2>
-                <div id="foodFields" class="food-fields"></div>
+            <section class="shop-catalogue">
 
-                <button type="button" id="addFoodButton">
-                    + Add to My Shopping List
-                </button>
+                <div class="catalogue-heading">
+                    <h2>Available Foodstuffs</h2>
+                    <p>Browse our products and add your preferred items to your shopping list.</p>
+                </div>
+
+                <div id="productCatalogue" class="product-catalogue-grid">
+
+                    <p class="catalogue-loading">Loading products...</p>
+
+                </div>
+
             </section>
 
             <section class="selected-package">

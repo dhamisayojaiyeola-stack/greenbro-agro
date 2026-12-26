@@ -1,4 +1,4 @@
-
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -8,67 +8,61 @@
     <link rel="stylesheet" href="style.css">
 </head>
 
-<body class="customer-dashboard">
+<body class="customer-dashboard cart-page">
 
-    
-<aside class="dashboard-sidebar">
+    <aside class="dashboard-sidebar">
 
-    <div class="dashboard-logo">
-        <a href="dashboard.html">
-            <img src="image/logo.png" alt="GREENBRO AGRO">
-        </a>
-    </div>
+        <div class="dashboard-logo">
+            <a href="dashboard.html">
+                <img src="image/logo.png" alt="GREENBRO AGRO">
+            </a>
+        </div>
 
-    <div class="sidebar-menu">
+        <div class="sidebar-menu">
 
-        <p class="menu-heading">MAIN MENU</p>
+            <p class="menu-heading">MAIN MENU</p>
 
-        <a href="dashboard.html" class="sidebar-link">
-            <span>⌂</span> Home
-        </a>
+            <a href="dashboard.html" class="sidebar-link">
+                <span>⌂</span> Home
+            </a>
 
-        <a href="wallet.html" class="sidebar-link">
-            <span>▣</span> My Wallet
-        </a>
+            <a href="wallet.html" class="sidebar-link">
+                <span>▣</span> My Wallet
+            </a>
 
-        <a href="shop.html" class="sidebar-link">
-            <span>▤</span> List of Items
-        </a>
+            <a href="shop.html" class="sidebar-link">
+                <span>▤</span> List of Items
+            </a>
 
-        <a href="cart.html" class="sidebar-link active">
-            <span>🛒</span> My Cart
-            (<span id="cart-count" class="cart-count">0</span>)
-        </a>
+            <a href="orders.html" class="sidebar-link">
+                <span>▣</span> My Orders
+            </a>
 
-        <a href="orders.html" class="sidebar-link">
-            <span>▣</span> My Orders
-        </a>
+            <a href="contributions.html" class="sidebar-link">
+                <span>◉</span> My Contributions
+            </a>
 
-        <a href="contributions.html" class="sidebar-link">
-            <span>◉</span> My Contributions
-        </a>
+            <p class="menu-heading account-heading">ACCOUNT</p>
 
-        <p class="menu-heading account-heading">ACCOUNT</p>
+            <a href="profile.html" class="sidebar-link">
+                <span>♙</span> My Profile
+            </a>
 
-        <a href="profile.html" class="sidebar-link">
-            <span>♙</span> My Profile
-        </a>
+            <a href="delivery-details.html" class="sidebar-link">
+                <span>⌖</span> Delivery Details
+            </a>
 
-        <a href="delivery-details.html" class="sidebar-link">
-            <span>⌖</span> Delivery Details
-        </a>
+            <a href="settings.html" class="sidebar-link">
+                <span>⚙</span> Settings
+            </a>
 
-        <a href="settings.html" class="sidebar-link">
-            <span>⚙</span> Settings
-        </a>
+        </div>
 
-    </div>
+        <button id="logoutButton" class="sidebar-logout">
+            ⇥ Logout
+        </button>
 
-    <button id="logoutButton" class="sidebar-logout">
-        ⇥ Logout
-    </button>
-
-</aside>
+    </aside>
 
     <main class="dashboard-main">
 
@@ -83,68 +77,109 @@
             </div>
         </header>
 
-        <section class="cart-page">
+        <section class="shop-cart">
 
-            <div class="section-heading">
-                <p class="section-tagline">YOUR SHOPPING LIST</p>
-                <h2>My Cart</h2>
-                <p>Review your products, quantities and prices.</p>
+            <div class="shop-cart-heading">
+                <div>
+                    <span class="shop-cart-eyebrow">YOUR SHOPPING LIST</span>
+                    <h1>My Cart</h1>
+                    <p>Manage your selected foodstuffs before placing your order.</p>
+                </div>
+
+                <div class="shop-cart-item-count">
+                    <span id="cart-header-count">0</span>
+                    <small>Items in cart</small>
+                </div>
             </div>
 
-            <div id="cart-items">
-                <!-- Cart products will appear here -->
+            <div class="shop-cart-layout">
+
+                <div class="shop-cart-products">
+
+                    <div class="shop-cart-products-heading">
+                        <h3>Cart Items</h3>
+                        <span>Review your selection</span>
+                    </div>
+
+                    <div id="cart-items">
+                        <!-- Cart products load here -->
+                    </div>
+
+                    <a href="shop.html" class="shop-cart-continue">
+                        <span>←</span> Continue Shopping
+                    </a>
+
+                </div>
+
+                <aside class="shop-cart-summary">
+
+                    <div class="shop-cart-summary-heading">
+                        <span>ORDER SUMMARY</span>
+                        <h3>Shopping Summary</h3>
+                    </div>
+
+                    <div class="shop-cart-summary-row">
+                        <span>Total Items</span>
+                        <strong id="total-items">0</strong>
+                    </div>
+
+                    <div class="shop-cart-summary-row">
+                        <span>Foodstuff Subtotal</span>
+                        <strong id="cart-total">₦0.00</strong>
+                    </div>
+
+                    <div class="shop-cart-summary-divider"></div>
+
+                    <div class="shop-cart-grand-total">
+                        <span>Shopping Total</span>
+                        <strong id="cart-summary-total">₦0.00</strong>
+                    </div>
+
+                    <p class="shop-cart-summary-note">
+                        Delivery charges, where applicable, will be calculated using your saved delivery details.
+                    </p>
+
+                    <a href="checkout.html" class="shop-cart-checkout" id="cartCheckoutButton">
+                        Proceed to Checkout <span>→</span>
+                    </a>
+
+                    <div class="shop-cart-secure-note">
+                        <span>✓</span>
+                        Your order is processed securely.
+                    </div>
+
+                </aside>
+
             </div>
-
-          <div class="cart-summary">
-
-    <h3>
-        Total Items:
-        <span id="total-items">0</span>
-    </h3>
-
-    <h2>
-        Shopping Total:
-        <span id="cart-total">₦0.00</span>
-    </h2>
-
-    <a href="checkout.html" class="checkout-button">
-        Proceed to Checkout →
-    </a>
-
-</div>
-
-            <a href="shop.html" class="continue-shopping">
-                Continue Shopping
-            </a>
 
         </section>
 
     </main>
 
-<!-- MOBILE NAVIGATION -->
-<nav class="mobile-dashboard-nav">
+    <!-- MOBILE NAVIGATION -->
+    <nav class="mobile-dashboard-nav">
 
-    <a href="dashboard.html" class="mobile-nav-link">
-        <span>⌂</span> Home
-    </a>
+        <a href="dashboard.html" class="mobile-nav-link">
+            <span>⌂</span> Home
+        </a>
 
-    <a href="shop.html" class="mobile-nav-link">
-        <span>▤</span> Shop
-    </a>
+        <a href="shop.html" class="mobile-nav-link">
+            <span>▤</span> Shop
+        </a>
 
-    <a href="orders.html" class="mobile-nav-link">
-        <span>▣</span> Orders
-    </a>
+        <a href="orders.html" class="mobile-nav-link">
+            <span>▣</span> Orders
+        </a>
 
-    <a href="wallet.html" class="mobile-nav-link">
-        <span>▣</span> Wallet
-    </a>
+        <a href="wallet.html" class="mobile-nav-link">
+            <span>▣</span> Wallet
+        </a>
 
-    <a href="more.html" class="mobile-nav-link active">
-        <span>☰</span> More
-    </a>
+        <a href="more.html" class="mobile-nav-link active">
+            <span>☰</span> More
+        </a>
 
-</nav>
+    </nav>
 
     <script>
         const token = localStorage.getItem("greenbroToken");
@@ -155,7 +190,7 @@
         } else {
             const user = JSON.parse(savedUser);
 
-            if (user.role === "admin") {
+            if (user.role === "admin" || user.role === "superadmin") {
                 window.location.href = "admin-dashboard.html";
             } else {
                 const firstName = user.fullName.split(" ")[0];
@@ -174,3 +209,4 @@
 
 </body>
 </html>
+```

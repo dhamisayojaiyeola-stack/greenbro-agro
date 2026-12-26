@@ -1,0 +1,529 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verify Email | GREENBRO AGRO</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: "Plus Jakarta Sans", Arial, sans-serif;
+            background: #f5f8f5;
+            color: #24352a;
+        }
+
+        .verify-page {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .verify-header {
+            height: 85px;
+            background: #fff;
+            border-bottom: 1px solid #e7eee8;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 7%;
+        }
+
+        .verify-logo img {
+            width: 155px;
+            max-height: 58px;
+            object-fit: contain;
+        }
+
+        .back-home {
+            color: #176b3a;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .verify-main {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 45px 20px;
+        }
+
+        .verify-card {
+            width: 100%;
+            max-width: 480px;
+            background: #fff;
+            border: 1px solid #e5eee6;
+            border-radius: 22px;
+            padding: 42px 38px;
+            text-align: center;
+            box-shadow: 0 15px 45px rgba(23, 107, 58, 0.07);
+        }
+
+        .email-icon {
+            width: 82px;
+            height: 82px;
+            margin: 0 auto 23px;
+            border-radius: 50%;
+            background: #eaf5ed;
+            border: 1px solid #d5ead9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+        }
+
+        .verify-tag {
+            color: #b48a35;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .verify-card h1 {
+            color: #14552f;
+            font-size: 27px;
+            margin: 0 0 13px;
+            font-weight: 800;
+        }
+
+        .verify-description {
+            color: #718075;
+            font-size: 14px;
+            line-height: 1.8;
+            margin: 0 auto 27px;
+        }
+
+        .otp-label {
+            display: block;
+            text-align: left;
+            font-size: 13px;
+            font-weight: 700;
+            color: #34483a;
+            margin-bottom: 12px;
+        }
+
+        .otp-inputs {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 22px;
+        }
+
+        .otp-inputs input {
+            width: 49px;
+            height: 57px;
+            border: 1.5px solid #dce7de;
+            border-radius: 10px;
+            background: #fbfdfb;
+            color: #176b3a;
+            text-align: center;
+            font-size: 23px;
+            font-weight: 800;
+            outline: none;
+            transition: 0.2s;
+        }
+
+        .otp-inputs input:focus {
+            border-color: #176b3a;
+            background: #fff;
+            box-shadow: 0 0 0 3px rgba(23, 107, 58, 0.09);
+        }
+
+        .verify-button {
+            width: 100%;
+            padding: 16px;
+            border: none;
+            border-radius: 10px;
+            background: #176b3a;
+            color: #fff;
+            font-size: 15px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .verify-button:hover {
+            background: #104e29;
+        }
+
+        .verify-button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        #verificationMessage {
+            font-size: 13px;
+            line-height: 1.6;
+            margin: 15px 0 0;
+        }
+
+        .resend-section {
+            border-top: 1px solid #edf1ed;
+            margin-top: 27px;
+            padding-top: 22px;
+        }
+
+        .resend-section p {
+            font-size: 13px;
+            color: #78857b;
+            margin: 0 0 12px;
+        }
+
+        .resend-button {
+            border: none;
+            background: transparent;
+            color: #176b3a;
+            font-size: 13px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .resend-button:disabled {
+            color: #9ba89e;
+            cursor: not-allowed;
+        }
+
+        .verify-footer {
+            text-align: center;
+            padding: 18px;
+            color: #87938a;
+            font-size: 12px;
+        }
+
+        @media (max-width: 480px) {
+            .verify-header {
+                height: 72px;
+                padding: 0 18px;
+            }
+
+            .verify-logo img {
+                width: 125px;
+            }
+
+            .verify-card {
+                padding: 35px 20px;
+            }
+
+            .verify-card h1 {
+                font-size: 23px;
+            }
+
+            .otp-inputs {
+                gap: 7px;
+            }
+
+            .otp-inputs input {
+                width: 43px;
+                height: 52px;
+                font-size: 21px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="verify-page">
+
+    <header class="verify-header">
+        <a href="index.html" class="verify-logo">
+            <img src="image/logo.png" alt="GREENBRO AGRO">
+        </a>
+
+        <a href="index.html" class="back-home">← Back to Home</a>
+    </header>
+
+    <main class="verify-main">
+
+        <div class="verify-card">
+
+            <div class="email-icon">✉️</div>
+
+            <div class="verify-tag">Account Security</div>
+
+            <h1>Verify Your Email</h1>
+
+            <p class="verify-description">
+                You're almost there! We've sent a six-digit verification
+                code to your email address. Enter the code below to
+                activate your GREENBRO AGRO account.
+            </p>
+
+            <form id="verifyForm">
+
+                <label class="otp-label">
+                    Enter your verification code
+                </label>
+
+                <div class="otp-inputs">
+                    <input type="text" maxlength="1" inputmode="numeric" autocomplete="one-time-code" required>
+                    <input type="text" maxlength="1" inputmode="numeric" required>
+                    <input type="text" maxlength="1" inputmode="numeric" required>
+                    <input type="text" maxlength="1" inputmode="numeric" required>
+                    <input type="text" maxlength="1" inputmode="numeric" required>
+                    <input type="text" maxlength="1" inputmode="numeric" required>
+                </div>
+
+                <button type="submit" class="verify-button" id="verifyButton">
+                    Verify Email Address
+                </button>
+
+                <p id="verificationMessage"></p>
+
+            </form>
+
+            <div class="resend-section">
+
+                <p>Didn't receive the code?</p>
+
+                <button
+                    type="button"
+                    class="resend-button"
+                    id="resendCodeButton">
+                    Resend Verification Code
+                </button>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <footer class="verify-footer">
+        © 2026 GREENBRO AGRO. All rights reserved.
+    </footer>
+
+</div>
+
+<script>
+    const verifyForm = document.getElementById("verifyForm");
+    const otpInputs = document.querySelectorAll(".otp-inputs input");
+    const verifyButton = document.getElementById("verifyButton");
+    const resendCodeButton = document.getElementById("resendCodeButton");
+    const verificationMessage = document.getElementById("verificationMessage");
+
+    const email = sessionStorage.getItem("greenbroVerificationEmail");
+
+    let resendCountdown;
+
+    const apiBase =
+        window.location.hostname === "localhost" ||
+        window.location.hostname === "127.0.0.1"
+            ? "http://localhost:5000"
+            : "";
+
+    // CHECK REGISTRATION EMAIL
+    if (!email) {
+        verificationMessage.textContent =
+            "No registration email found. Please create an account first.";
+
+        verificationMessage.style.color = "red";
+        verifyButton.disabled = true;
+        resendCodeButton.disabled = true;
+
+        otpInputs.forEach(input => input.disabled = true);
+    }
+
+    // OTP INPUT HANDLING
+    otpInputs.forEach((input, index) => {
+
+        input.addEventListener("input", function () {
+            this.value = this.value.replace(/\D/g, "").slice(0, 1);
+
+            if (this.value && index < otpInputs.length - 1) {
+                otpInputs[index + 1].focus();
+            }
+        });
+
+        input.addEventListener("keydown", function (event) {
+            if (event.key === "Backspace" && !this.value && index > 0) {
+                otpInputs[index - 1].focus();
+            }
+
+            if (event.key === "ArrowLeft" && index > 0) {
+                otpInputs[index - 1].focus();
+            }
+
+            if (event.key === "ArrowRight" && index < otpInputs.length - 1) {
+                otpInputs[index + 1].focus();
+            }
+        });
+
+        input.addEventListener("paste", function (event) {
+            event.preventDefault();
+
+            const pastedCode = event.clipboardData
+                .getData("text")
+                .replace(/\D/g, "")
+                .slice(0, 6);
+
+            pastedCode.split("").forEach((digit, i) => {
+                otpInputs[i].value = digit;
+            });
+
+            const nextEmpty = [...otpInputs].find(input => !input.value);
+
+            if (nextEmpty) {
+                nextEmpty.focus();
+            } else {
+                otpInputs[5].focus();
+            }
+        });
+
+    });
+
+    // VERIFY EMAIL
+    verifyForm.addEventListener("submit", async function(event) {
+        event.preventDefault();
+
+        if (!email) return;
+
+        const verificationCode = [...otpInputs]
+            .map(input => input.value)
+            .join("");
+
+        if (!/^\d{6}$/.test(verificationCode)) {
+            verificationMessage.textContent =
+                "Please enter all six digits of your verification code.";
+
+            verificationMessage.style.color = "red";
+            return;
+        }
+
+        verifyButton.disabled = true;
+        verifyButton.textContent = "Verifying...";
+        verificationMessage.textContent = "";
+
+        try {
+            const response = await fetch(
+                `${apiBase}/api/auth/verify-email`,
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        email,
+                        verificationCode
+                    })
+                }
+            );
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(data.message || "Email verification failed.");
+            }
+
+            verificationMessage.textContent = data.message;
+            verificationMessage.style.color = "#176b3a";
+
+            sessionStorage.removeItem("greenbroVerificationEmail");
+
+            otpInputs.forEach(input => input.disabled = true);
+            resendCodeButton.disabled = true;
+
+            setTimeout(() => {
+                window.location.href = "login.html";
+            }, 2000);
+
+        } catch (error) {
+            verificationMessage.textContent = error.message;
+            verificationMessage.style.color = "red";
+
+            verifyButton.disabled = false;
+            verifyButton.textContent = "Verify Email Address";
+        }
+    });
+
+    // RESEND COOLDOWN
+    function startResendCooldown(seconds) {
+        clearInterval(resendCountdown);
+
+        let remaining = seconds;
+
+        resendCodeButton.disabled = true;
+        resendCodeButton.textContent = `Resend Code (${remaining}s)`;
+
+        resendCountdown = setInterval(() => {
+            remaining--;
+
+            if (remaining <= 0) {
+                clearInterval(resendCountdown);
+
+                resendCodeButton.disabled = false;
+                resendCodeButton.textContent = "Resend Verification Code";
+            } else {
+                resendCodeButton.textContent = `Resend Code (${remaining}s)`;
+            }
+
+        }, 1000);
+    }
+
+    // RESEND VERIFICATION CODE
+    resendCodeButton.addEventListener("click", async function() {
+
+        if (!email) return;
+
+        resendCodeButton.disabled = true;
+        resendCodeButton.textContent = "Sending...";
+
+        verificationMessage.textContent = "";
+
+        try {
+            const response = await fetch(
+                `${apiBase}/api/auth/resend-verification-code`,
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({ email })
+                }
+            );
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                const waitMatch = data.message.match(/wait (\d+) seconds/i);
+
+                if (waitMatch) {
+                    startResendCooldown(Number(waitMatch[1]));
+                } else {
+                    resendCodeButton.disabled = false;
+                    resendCodeButton.textContent = "Resend Verification Code";
+                }
+
+                throw new Error(data.message || "Unable to resend code.");
+            }
+
+            verificationMessage.textContent = data.message;
+            verificationMessage.style.color = "#176b3a";
+
+            otpInputs.forEach(input => input.value = "");
+
+            otpInputs[0].focus();
+
+            startResendCooldown(60);
+
+        } catch (error) {
+            verificationMessage.textContent = error.message;
+            verificationMessage.style.color = "red";
+        }
+
+    });
+</script>
+
+</body>
+</html>

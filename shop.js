@@ -4,258 +4,369 @@
 let allProducts = [];
 let selectedShoppingItems = [];
 
-const foodSelector = document.getElementById("foodSelector");
-const foodOptions = document.getElementById("foodOptions");
-const foodFields = document.getElementById("foodFields");
-const selectedFoodTitle = document.getElementById("selectedFoodTitle");
+const productCatalogue = document.getElementById("productCatalogue");
 const selectedItemsContainer = document.getElementById("selectedItems");
 const itemCount = document.getElementById("itemCount");
 const shoppingTotal = document.getElementById("shoppingTotal");
-const addFoodButton = document.getElementById("addFoodButton");
 const proceedToCart = document.getElementById("proceedToCart");
 
+// API BASE URL
 
+const API_BASE =
+    window.location.hostname === "localhost" ||
+    window.location.hostname === "127.0.0.1"
+        ? "http://localhost:5000"
+        : "https://greenbro-agro.onrender.com";
+
+// FORMAT CURRENCY
+
+function formatPrice(amount) {
+    return "₦" + Number(amount).toLocaleString("en-NG", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+    });
+}
 
 // LOAD PRODUCTS FROM DATABASE
 
 async function loadShopProducts() {
+
     try {
-        const API_BASE =
-            window.location.hostname === "localhost" ||
-            window.location.hostname === "127.0.0.1"
-                ? "http://localhost:5000"
-                : "https://greenbro-agro.onrender.com";
+
+        productCatalogue.textContent = "Loading products...";
 
         const response = await fetch(`${API_BASE}/api/products`);
-
         const products = await response.json();
 
         if (!response.ok) {
-            throw new Error(
-                "Unable to load products."
-            );
+            throw new Error(products.message || "Unable to load products.");
+        }
+
+        if (!Array.isArray(products)) {
+            throw new Error("Invalid product data received.");
         }
 
         allProducts = products.filter(function(product) {
+
             return product.isAvailable !== false &&
-                product.variants &&
+                Array.isArray(product.variants) &&
                 product.variants.length > 0;
+
         });
 
-        foodSelector.innerHTML =
-            '<option value="">Choose a foodstuff...</option>';
-
-        allProducts.forEach(function(product, index) {
-            const option = document.createElement("option");
-            option.value = index;
-
-            option.textContent = product.name +
-                (product.brand ? " - " + product.brand : "");
-
-            foodSelector.appendChild(option);
-        });
-
-        if (allProducts.length === 0) {
-            foodSelector.innerHTML =
-                '<option value="">No products available</option>';
-        }
+        renderProductCatalogue();
 
     } catch (error) {
-        foodSelector.innerHTML =
-            '<option value="">Unable to load products</option>';
 
         console.error("Product loading error:", error);
 
-        alert("Could not load products. Please refresh the page.");
+        productCatalogue.textContent =
+            "Unable to load products. Please refresh the page.";
+
     }
+
 }
 
-// SHOW PRODUCT OPTIONS
+// DISPLAY ALL PRODUCTS
 
-function showFoodOptions() {
+function renderProductCatalogue() {
 
-    const productIndex = foodSelector.value;
+    productCatalogue.innerHTML = "";
 
-    foodFields.innerHTML = "";
+    if (allProducts.length === 0) {
 
-    if (productIndex === "") {
-        foodOptions.hidden = true;
+        productCatalogue.textContent =
+            "No products are currently available. Please check back later.";
+
         return;
+
     }
 
-    const product = allProducts[Number(productIndex)];
+    allProducts.forEach(function(product) {
 
-    selectedFoodTitle.textContent =
-        product.name + (product.brand ? " - " + product.brand : "");
+        const card = document.createElement("article");
+        card.className = "shop-product-card";
 
-    // SIZE SELECTOR
+        // PRODUCT NAME
 
-    const sizeWrapper = document.createElement("div");
-    sizeWrapper.className = "food-field";
+        const productName = document.createElement("h3");
+        productName.className = "shop-product-name";
+        productName.textContent = product.name;
 
-    const sizeLabel = document.createElement("label");
-    sizeLabel.textContent = "Choose Size:";
+        card.appendChild(productName);
 
-    const sizeSelect = document.createElement("select");
-    sizeSelect.id = "selectedSize";
+        // BRAND
 
-   product.variants.forEach(function(variant, index) {
+        if (product.brand) {
 
-    const option = document.createElement("option");
-    option.value = index;
+            const brand = document.createElement("p");
+            brand.className = "shop-product-brand";
+            brand.textContent = product.brand;
 
-    const unitValue = variant.unit || product.unit || "unit";
-    const sizeValue = variant.size || "";
+            card.appendChild(brand);
 
-    const unitLabels = {
-        kg: "kg",
-        unit: "unit",
-        carton: "carton",
-        tubers: "tubers",
-        basket: "basket",
-        bag: "bag",
-        litres: "litres",
-        pack: "pack"
-    };
+        }
 
-    option.textContent =
-        (sizeValue ? sizeValue + " " : "") +
-        (unitLabels[unitValue] || unitValue) +
-        " - " +
-        (variant.price === null || variant.price === undefined
-            ? "Price coming soon"
-            : "₦" + Number(variant.price).toLocaleString());
+        // PRODUCT PRICE
 
-    sizeSelect.appendChild(option);
-});
+        const prices = product.variants
+            .map(function(variant) {
+                return Number(variant.price);
+            })
+            .filter(function(price) {
+                return Number.isFinite(price) && price >= 0;
+            });
 
-    sizeWrapper.appendChild(sizeLabel);
-    sizeWrapper.appendChild(sizeSelect);
+        const priceDisplay = document.createElement("p");
+        priceDisplay.className = "shop-product-price";
 
-    foodFields.appendChild(sizeWrapper);
+        if (prices.length > 0) {
 
-    // QUANTITY
+            const lowestPrice = Math.min(...prices);
 
-    const quantityWrapper = document.createElement("div");
-    quantityWrapper.className = "food-field";
+            priceDisplay.textContent =
+                "From " + formatPrice(lowestPrice);
 
-    const quantityLabel = document.createElement("label");
-    quantityLabel.textContent = "Quantity:";
+        } else {
 
-    const quantityInput = document.createElement("input");
-    quantityInput.type = "number";
-    quantityInput.id = "selectedQuantity";
-    quantityInput.min = "1";
-    quantityInput.step = "1";
-    quantityInput.value = "1";
+            priceDisplay.textContent = "Price coming soon";
 
-    quantityWrapper.appendChild(quantityLabel);
-    quantityWrapper.appendChild(quantityInput);
+        }
 
-    foodFields.appendChild(quantityWrapper);
+        card.appendChild(priceDisplay);
 
-    // PRICE INFORMATION
+        // PRODUCT DESCRIPTION
 
-    const priceDisplay = document.createElement("p");
-    priceDisplay.id = "selectedPrice";
+        const description = document.createElement("p");
+        description.className = "shop-product-description";
+        description.textContent =
+            product.description || "Quality foodstuffs for your everyday needs.";
 
-    foodFields.appendChild(priceDisplay);
+        card.appendChild(description);
 
-    function updatePrice() {
+        // PRODUCT IMAGE - UNDER THE DESCRIPTION
 
-        const variant = product.variants[Number(sizeSelect.value)];
+        const imageWrapper = document.createElement("div");
+        imageWrapper.className = "shop-product-image";
 
-        if (!variant) return;
+        const image = document.createElement("img");
 
-        priceDisplay.textContent =
-            variant.price === null || variant.price === undefined
-                ? "Price coming soon"
-                : "Unit Price: ₦" +
-                    Number(variant.price).toLocaleString();
-    }
+        image.src = product.image || "image/logo.png";
+        image.alt = product.name;
+        image.loading = "lazy";
 
-    sizeSelect.addEventListener("change", updatePrice);
+        image.onerror = function() {
 
-    updatePrice();
+            if (!this.dataset.fallback) {
 
-    foodOptions.hidden = false;
+                this.dataset.fallback = "true";
+                this.src = "image/logo.png";
+
+            } else {
+
+                this.style.display = "none";
+
+            }
+
+        };
+
+        imageWrapper.appendChild(image);
+        card.appendChild(imageWrapper);
+
+        // VARIANT SELECTION
+
+        const variantLabel = document.createElement("label");
+        variantLabel.textContent = "Choose Size / Variant";
+        variantLabel.className = "shop-control-label";
+
+        const variantSelect = document.createElement("select");
+        variantSelect.className = "shop-variant-select";
+
+        product.variants.forEach(function(variant, index) {
+
+            const option = document.createElement("option");
+
+            option.value = index;
+
+            const size = variant.size ? variant.size + " " : "";
+            const unit = variant.unit || "unit";
+
+            const price =
+                variant.price === null ||
+                variant.price === undefined ||
+                !Number.isFinite(Number(variant.price))
+                    ? "Price coming soon"
+                    : formatPrice(variant.price);
+
+            option.textContent =
+                size + unit + " - " + price;
+
+            variantSelect.appendChild(option);
+
+        });
+
+        card.appendChild(variantLabel);
+        card.appendChild(variantSelect);
+
+        // QUANTITY
+
+        const quantityLabel = document.createElement("label");
+        quantityLabel.textContent = "Quantity";
+        quantityLabel.className = "shop-control-label";
+
+        const quantityInput = document.createElement("input");
+
+        quantityInput.type = "number";
+        quantityInput.min = "1";
+        quantityInput.step = "1";
+        quantityInput.value = "1";
+        quantityInput.className = "shop-quantity-input";
+
+        card.appendChild(quantityLabel);
+        card.appendChild(quantityInput);
+
+        // SELECTED VARIANT PRICE
+
+        const selectedPrice = document.createElement("p");
+        selectedPrice.className = "shop-selected-price";
+
+        card.appendChild(selectedPrice);
+
+        // ADD TO SHOPPING LIST BUTTON
+
+        const addButton = document.createElement("button");
+
+        addButton.type = "button";
+        addButton.className = "shop-add-button";
+        addButton.textContent = "Add to My Shopping List";
+
+        card.appendChild(addButton);
+
+        // UPDATE PRICE WHEN VARIANT CHANGES
+
+        function updateSelectedPrice() {
+
+            const variant = product.variants[
+                Number(variantSelect.value)
+            ];
+
+            if (
+                !variant ||
+                variant.price === null ||
+                variant.price === undefined ||
+                !Number.isFinite(Number(variant.price))
+            ) {
+
+                selectedPrice.textContent = "Price coming soon";
+                addButton.disabled = true;
+
+            } else {
+
+                selectedPrice.textContent =
+                    "Unit Price: " + formatPrice(variant.price);
+
+                addButton.disabled = false;
+
+            }
+
+        }
+
+        variantSelect.addEventListener("change", updateSelectedPrice);
+
+        updateSelectedPrice();
+
+        // ADD PRODUCT TO SHOPPING LIST
+
+        addButton.addEventListener("click", function() {
+
+            const variantIndex = Number(variantSelect.value);
+            const variant = product.variants[variantIndex];
+            const quantity = Number(quantityInput.value);
+
+            if (!variant || !Number.isInteger(quantity) || quantity < 1) {
+
+                alert("Please enter a valid quantity.");
+                return;
+
+            }
+
+            if (
+                variant.price === null ||
+                variant.price === undefined ||
+                !Number.isFinite(Number(variant.price))
+            ) {
+
+                alert("This product has not been priced yet.");
+                return;
+
+            }
+
+            const existingItem = selectedShoppingItems.find(function(item) {
+
+                return item.productId === product._id &&
+                    item.variantIndex === variantIndex;
+
+            });
+
+            if (existingItem) {
+
+                existingItem.quantity += quantity;
+
+            } else {
+
+                selectedShoppingItems.push({
+
+                    productId: product._id,
+                    name: product.name,
+                    brand: product.brand || "",
+                    category: product.category,
+                    size: variant.size || "",
+                    unit: variant.unit || "unit",
+                    quantity: quantity,
+                    price: Number(variant.price),
+                    variantIndex: variantIndex,
+                    image: product.image || "image/logo.png"
+
+                });
+
+            }
+
+            renderShoppingList();
+
+            quantityInput.value = "1";
+
+            alert(product.name + " added to your shopping list.");
+
+        });
+
+        productCatalogue.appendChild(card);
+
+    });
+
 }
 
-
-// SHOW SELECTED PRODUCT OPTIONS
-
-foodSelector.addEventListener("change", showFoodOptions);
-
-
-// ADD PRODUCT TO SHOPPING LIST
-
-function addFoodToShoppingList() {
-
-    const productIndex = foodSelector.value;
-
-    if (productIndex === "") {
-        alert("Please select a foodstuff.");
-        return;
-    }
-
-    const product = allProducts[Number(productIndex)];
-
-    const sizeSelect = document.getElementById("selectedSize");
-    const quantityInput = document.getElementById("selectedQuantity");
-
-    const variantIndex = Number(sizeSelect.value);
-    const variant = product.variants[variantIndex];
-
-    const quantity = Number(quantityInput.value);
-
-    if (!variant || !Number.isInteger(quantity) || quantity < 1) {
-        alert("Please enter a valid quantity.");
-        return;
-    }
-
-    if (variant.price === null || variant.price === undefined) {
-        alert("This product has not been priced yet.");
-        return;
-    }
-
-    selectedShoppingItems.push({
-    productId: product._id,
-    name: product.name,
-    brand: product.brand || "",
-    category: product.category,
-    size: variant.size || "",
-    unit: variant.unit || product.unit || "unit",
-    quantity: quantity,
-    price: Number(variant.price),
-    variantIndex: variantIndex,
-    image: product.image || "image/logo.png"
-});
-
-    renderShoppingList();
-
-    foodSelector.value = "";
-    foodOptions.hidden = true;
-}
-
-
-// DISPLAY SELECTED ITEMS
-
+// DISPLAY SHOPPING LIST
 
 function renderShoppingList() {
 
     selectedItemsContainer.innerHTML = "";
 
     let grandTotal = 0;
-    let totalQuantity = 0;
 
     if (selectedShoppingItems.length === 0) {
+
         selectedItemsContainer.innerHTML =
             '<p class="empty-package">Your selected foodstuffs will appear here.</p>';
 
         shoppingTotal.textContent = "₦0.00";
         itemCount.textContent = "0 items";
+        proceedToCart.disabled = true;
+
         return;
+
     }
+
+    proceedToCart.disabled = false;
 
     const table = document.createElement("table");
     table.className = "shopping-list-table";
@@ -278,39 +389,29 @@ function renderShoppingList() {
     selectedShoppingItems.forEach(function(item, index) {
 
         const lineTotal = item.price * item.quantity;
-
         grandTotal += lineTotal;
-        totalQuantity += item.quantity;
 
         const row = document.createElement("tr");
 
         const productCell = document.createElement("td");
-        productCell.textContent = item.name +
-            (item.brand ? " - " + item.brand : "");
+
+        productCell.textContent =
+            item.name + (item.brand ? " - " + item.brand : "");
 
         const quantityCell = document.createElement("td");
         quantityCell.textContent = item.quantity;
 
         const sizeCell = document.createElement("td");
-        const unitLabels = {
-    kg: "Kilogram (kg)",
-    unit: "Unit",
-    carton: "Carton",
-    tubers: "Tubers",
-    basket: "Basket",
-    bag: "Bag",
-    litres: "Litres",
-    pack: "Pack"
-};
 
-sizeCell.textContent =
-    (item.size ? item.size + " " : "") +
-    (unitLabels[item.unit] || item.unit || "Unit");
+        sizeCell.textContent =
+            (item.size ? item.size + " " : "") +
+            (item.unit || "unit");
 
         const priceCell = document.createElement("td");
-        priceCell.textContent = "₦" + lineTotal.toLocaleString();
+        priceCell.textContent = formatPrice(lineTotal);
 
         const actionCell = document.createElement("td");
+
         const removeButton = document.createElement("button");
 
         removeButton.type = "button";
@@ -318,8 +419,10 @@ sizeCell.textContent =
         removeButton.className = "remove-shopping-item";
 
         removeButton.addEventListener("click", function() {
+
             selectedShoppingItems.splice(index, 1);
             renderShoppingList();
+
         });
 
         actionCell.appendChild(removeButton);
@@ -331,63 +434,100 @@ sizeCell.textContent =
         row.appendChild(actionCell);
 
         tbody.appendChild(row);
+
     });
 
-    selectedItemsContainer.appendChild(table);
+    const tableWrapper = document.createElement("div");
 
-    itemCount.textContent = totalQuantity + " units selected";
-    shoppingTotal.textContent = "₦" + grandTotal.toLocaleString();
+    tableWrapper.className = "customer-shopping-table-wrapper";
+    tableWrapper.appendChild(table);
+
+    selectedItemsContainer.appendChild(tableWrapper);
+
+    itemCount.textContent =
+        selectedShoppingItems.length +
+        (selectedShoppingItems.length === 1 ? " product" : " products");
+
+    shoppingTotal.textContent = formatPrice(grandTotal);
+
 }
-
-// ADD BUTTON
-
-addFoodButton.addEventListener("click", addFoodToShoppingList);
-
 
 // PROCEED TO CART
 
 proceedToCart.addEventListener("click", function() {
 
     if (selectedShoppingItems.length === 0) {
+
         alert("Please add at least one foodstuff to your shopping list.");
         return;
+
     }
 
-    let cart = JSON.parse(localStorage.getItem("greenbroCart")) || [];
+    let cart = [];
+
+    try {
+
+        cart = JSON.parse(
+            localStorage.getItem("greenbroCart")
+        ) || [];
+
+        if (!Array.isArray(cart)) {
+            cart = [];
+        }
+
+    } catch (error) {
+
+        cart = [];
+
+    }
 
     selectedShoppingItems.forEach(function(selectedItem) {
 
-       const existingItem = cart.find(function(item) {
-    return item.productId === selectedItem.productId &&
-        item.variantIndex === selectedItem.variantIndex;
-});
+        const existingItem = cart.find(function(item) {
+
+            return item.productId === selectedItem.productId &&
+                item.variantIndex === selectedItem.variantIndex;
+
+        });
 
         if (existingItem) {
 
             existingItem.quantity += selectedItem.quantity;
 
+            existingItem.image =
+                existingItem.image || selectedItem.image;
+
         } else {
 
             cart.push({
-    productId: selectedItem.productId,
-    name: selectedItem.name,
-    brand: selectedItem.brand,
-    size: selectedItem.size,
-    unit: selectedItem.unit,
-    quantity: selectedItem.quantity,
-    price: selectedItem.price,
-    variantIndex: selectedItem.variantIndex,
-    image: selectedItem.image
-});
+
+                productId: selectedItem.productId,
+                name: selectedItem.name,
+                brand: selectedItem.brand,
+                category: selectedItem.category,
+                size: selectedItem.size,
+                unit: selectedItem.unit,
+                quantity: selectedItem.quantity,
+                price: selectedItem.price,
+                variantIndex: selectedItem.variantIndex,
+                image: selectedItem.image
+
+            });
+
         }
+
     });
 
-    localStorage.setItem("greenbroCart", JSON.stringify(cart));
+    localStorage.setItem(
+        "greenbroCart",
+        JSON.stringify(cart)
+    );
 
     window.location.href = "cart.html";
-});
 
+});
 
 // START SHOPPING
 
+renderShoppingList();
 loadShopProducts();

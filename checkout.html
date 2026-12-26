@@ -115,86 +115,161 @@
 
         <!-- ======================================
              CHECKOUT CONTENT
-        ======================================= -->
+         ======================================= -->
+<section class="shop-checkout">
 
-        <section class="cart-page">
+    <!-- CHECKOUT HEADING -->
 
-            <div class="section-heading">
+    <div class="shop-checkout-heading">
+        <div>
+            <span class="shop-checkout-tag">GREENBRO AGRO • SECURE CHECKOUT</span>
+            <h1>Almost there!</h1>
+            <p>Review your items and delivery details to complete your order.</p>
+        </div>
 
-                <p class="section-tagline">
-                    COMPLETE YOUR ORDER
-                </p>
+        <div class="shop-checkout-trust">
+            <span>🔒</span>
+            Secure payment powered by Flutterwave
+        </div>
+    </div>
 
-                <h2>Checkout</h2>
 
-                <p>
-                    Review your shopping list and confirm your
-                    saved delivery information.
-                </p>
+    <!-- CHECKOUT PROGRESS -->
 
+    <div class="shop-checkout-progress">
+
+        <div class="checkout-progress-step completed">
+            <span>✓</span>
+            <div>
+                <strong>Shopping Cart</strong>
+                <small>Items selected</small>
             </div>
+        </div>
+
+        <div class="checkout-progress-line active"></div>
+
+        <div class="checkout-progress-step active">
+            <span>2</span>
+            <div>
+                <strong>Checkout</strong>
+                <small>Confirm your details</small>
+            </div>
+        </div>
+
+        <div class="checkout-progress-line"></div>
+
+        <div class="checkout-progress-step">
+            <span>3</span>
+            <div>
+                <strong>Payment</strong>
+                <small>Complete your order</small>
+            </div>
+        </div>
+
+    </div>
 
 
-            <!-- ORDER SUMMARY -->
+    <!-- MAIN CHECKOUT LAYOUT -->
 
-            <div class="checkout-section">
+    <div class="shop-checkout-grid">
 
-                <h3>Order Summary</h3>
+        <div class="shop-checkout-main">
 
-                <div id="checkoutItems">
+            <!-- ORDER ITEMS -->
+
+            <section class="shop-checkout-card">
+
+                <div class="shop-checkout-card-heading">
+                    <div class="shop-checkout-number">01</div>
+
+                    <div>
+                        <h2>Your Shopping List</h2>
+                        <p>Check the foodstuff and quantities in your order.</p>
+                    </div>
+                </div>
+
+                <div id="checkoutItems" class="shop-checkout-items">
                     Loading your items...
                 </div>
 
-                <div class="checkout-total">
-
-                    <h3>
-                        Shopping Total:
-                        <span id="checkoutTotal">₦0</span>
-                    </h3>
-
-                </div>
-
-            </div>
+            </section>
 
 
             <!-- DELIVERY INFORMATION -->
 
-            <div class="checkout-section">
+            <section class="shop-checkout-card">
 
-                <h3>Delivery Information</h3>
+                <div class="shop-checkout-card-heading">
+                    <div class="shop-checkout-number">02</div>
 
-                <p>
-                    Is your saved delivery information still correct?
-                </p>
+                    <div>
+                        <h2>Delivery Information</h2>
+                        <p>Confirm where your order should be delivered.</p>
+                    </div>
+                </div>
 
-                <div id="checkoutAddress">
+                <div class="shop-delivery-intro">
+                    <span>📍</span>
+                    <div>
+                        <strong>Your saved delivery address</strong>
+                        <p>Is this information still correct?</p>
+                    </div>
+                </div>
+
+                <div id="checkoutAddress" class="shop-checkout-address">
                     Loading your delivery details...
                 </div>
 
-                <div
-                    id="addressChoice"
-                    style="display:none;"
-                >
+                <div id="addressChoice" class="shop-address-actions" style="display:none;">
 
-                    <button
-                        type="button"
-                        id="sameAddressButton"
-                    >
-                        Yes, use this address
+                    <button type="button" id="sameAddressButton">
+                        ✓ Yes, use this address
                     </button>
 
                     <a href="delivery-details.html">
-                        No, I want to change my address
+                        Edit delivery details
                     </a>
 
                 </div>
 
-                <p id="checkoutMessage"></p>
+                <p id="checkoutMessage" class="shop-checkout-message"></p>
 
+            </section>
+
+        </div>
+
+
+        <!-- ORDER SUMMARY -->
+
+        <aside class="shop-checkout-summary">
+
+            <div class="shop-checkout-summary-heading">
+                <span>YOUR ORDER</span>
+                <h2>Order Summary</h2>
+                <p>One final review before payment.</p>
             </div>
 
+            <div class="shop-checkout-total-row">
+                <span>Foodstuff Subtotal</span>
+                <strong id="checkoutTotal">₦0</strong>
+            </div>
 
-            <!-- PAYMENT BUTTON -->
+            <div class="shop-checkout-total-row">
+                <span>Delivery</span>
+                <strong>As saved in your delivery details</strong>
+            </div>
+
+            <div class="shop-checkout-payment-note">
+                <div class="shop-payment-icon">🔐</div>
+
+                <div>
+                    <strong>Safe and secure payment</strong>
+                    <p>
+                        You will be redirected to Flutterwave
+                        to complete your payment securely.
+                    </p>
+                </div>
+            </div>
 
             <button
                 type="button"
@@ -202,19 +277,29 @@
                 class="checkout-button"
                 disabled
             >
-                Continue to Secure Payment
+                Continue to Secure Payment →
             </button>
 
             <p
                 id="confirmationMessage"
+                class="shop-confirmation-message"
                 aria-live="polite"
             ></p>
 
-            <a href="cart.html" class="continue-shopping">
-                Back to Cart
+            <a href="cart.html" class="shop-back-to-cart">
+                ← Return to Shopping Cart
             </a>
 
-        </section>
+            <div class="shop-checkout-footer">
+                <span>✓</span>
+                Your order is only confirmed after successful payment verification.
+            </div>
+
+        </aside>
+
+    </div>
+
+</section>
 
     </main>
 
